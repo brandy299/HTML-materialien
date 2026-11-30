@@ -176,7 +176,16 @@
     });
   }).observe(document.body, { childList: true, subtree: true, characterData: true });
   const findSubject = (id) => Lsub(DATA.subjects.find((s) => s.id === id));
-  const findTopic = (s, id) => s && s.topics.find((t) => t.id === id);
+  /* Generierte Klausur (Thema-Feld gen): gen(seed) liefert { steps, situation }. Der Startwert steht im Fortschritt (p.seed, 0 = Original),
+     so bleiben die Aufgaben nach dem Neuladen gleich. Anzahl und Punkte der Aufgaben sind in jeder Variante gleich. */
+  function useGen(s, t) {
+    if (!t || typeof t.gen !== "function") return t;
+    const seed = progress.of(s.id, t.id).seed || 0;
+    if (t._seed !== seed) { const g = t.gen(seed); t.steps = g.steps; if (t.exam) t.exam.situation = g.situation; t._seed = seed; }
+    return t;
+  }
+  const newVariant = (s, t, seed) => { progress.resetTopic(s, t); progress.save(s.id, t.id, { done: {}, last: 0, seed }); };
+  const findTopic = (s, id) => useGen(s, s && s.topics.find((t) => t.id === id));
   const firstName = () => store.get("name", "");
   /* QR-Knöpfe sind für alle sichtbar (Entscheidung der Lehrkraft, 14.10.2026: Schüler/innen dürfen sie sehen).
      Der Lehrkraft-Modus aus Bündel D ist damit abgeschaltet; die Funktion bleibt, falls er später wieder gewünscht wird. */
@@ -872,6 +881,25 @@
     return v;
   }
 
+  /* Variante einer generierten Klausur: gleiche Nummer = gleiche Zahlen (z. B. für eine ganze Klasse) */
+  function variantBox(p, locked) {
+    const nr = p.seed || 0;
+    return `<div class="win variant" style="margin-top:22px"><div class="bar"><span class="d"></span>Variante<span class="r">${nr ? "Nr. " + nr : "Original"}</span></div>
+      <div class="body"><p class="hint" style="margin:0 0 10px">Aufbau und Punkte bleiben gleich, nur Zahlen und Namen wechseln. ${nr ? "" : "Das ist die Papier-Übungsklausur. "}Gleiche Nummer = gleiche Klausur.</p>
+      ${locked ? `<p class="hint" style="margin:0">Du hast diese Variante schon begonnen. Eine andere Variante wählst du nach dem Ergebnis.</p>` : `<div class="variant-row" style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn ghost small" type="button" id="vNew" style="min-height:44px">Neue Variante</button>
+        ${nr ? `<button class="btn ghost small" type="button" id="vOrig" style="min-height:44px">Original</button>` : ""}
+        <input class="input" id="vNr" inputmode="numeric" maxlength="4" placeholder="Nr." aria-label="Variantennummer" style="width:84px;min-height:44px">
+        <button class="btn ghost small" type="button" id="vGo" style="min-height:44px">Laden</button></div>`}</div></div>`;
+  }
+  function wireVariant(v, s, t) {
+    const set = (seed) => { newVariant(s, t, seed); render(); };
+    const q = (id) => v.querySelector(id);
+    if (q("#vNew")) q("#vNew").onclick = () => set(1 + Math.floor(Math.random() * 9999));
+    if (q("#vOrig")) q("#vOrig").onclick = () => set(0);
+    if (q("#vGo")) q("#vGo").onclick = () => { const n = parseInt(q("#vNr").value, 10); if (n >= 0 && n <= 9999) set(n); else toast("› Bitte eine Nummer von 0 bis 9999 eintragen"); };
+  }
+
   function viewExamIntro(s, t) {
     if (t.exam.guided) return viewGuidedIntro(s, t);
     const p = progress.of(s.id, t.id);
@@ -888,6 +916,7 @@
         <div class="stat"><div class="v">${examPoints(t)}</div><div class="k">Punkte</div></div>
         <div class="stat"><div class="v">${t.steps.length}</div><div class="k">Aufgaben</div></div>
       </div>
+      ${t.exam.situation ? `<div class="win" style="margin-top:22px"><div class="bar"><span class="d"></span>Ausgangssituation<span class="r">für alle Aufgaben</span></div><div class="body merk" style="background:var(--paper)">${t.exam.situation}</div></div>` : ""}
       <div class="win" style="margin-top:22px">
         <div class="bar"><span class="d"></span>Klausurbedingungen<span class="r">bitte lesen</span></div>
         <div class="body merk" style="background:var(--paper)">
@@ -906,14 +935,17 @@
           <span style="flex:none;width:30px;height:30px;display:grid;place-items:center;border:2px solid var(--ink);font:700 13px/1 var(--mono);${p.done[k] ? "background:var(--ink);color:var(--paper)" : ""}">${p.done[k] ? "✓" : String(k + 1).padStart(2, "0")}</span>
           <span style="flex:1;font-weight:600;line-height:1.25">${esc(st.title)}</span><span class="v">${fmtP(st.points || 0)} P</span></li>`).join("")}</ol>
       </div>
+      ${typeof t.gen === "function" ? variantBox(p, running || done) : ""}
       <div class="dock"><div class="dock-inner col"></div></div>
     </main>`);
     const dock = v.querySelector(".dock-inner");
+    if (typeof t.gen === "function") wireVariant(v, s, t);
     if (done) {
       dock.append(h(`<a class="btn block" href="#/f/${s.id}/${t.id}/fertig">Ergebnis ansehen ${ICON.arrow}</a>`));
-      const again = h(`<button class="btn ghost block">Neu schreiben</button>`);
+      const again = h(`<button class="btn ghost block">${typeof t.gen === "function" ? "Neue Variante schreiben" : "Neu schreiben"}</button>`);
       again.onclick = () => {
         if (!again.dataset.armed) { again.dataset.armed = "1"; again.textContent = "Ergebnis löschen und neu starten?"; return; }
+        if (typeof t.gen === "function") { newVariant(s, t, 1 + Math.floor(Math.random() * 9999)); render(); return; }
         progress.resetTopic(s, t); location.hash = `#/f/${s.id}/${t.id}/0`;
       };
       dock.append(again);
@@ -1013,6 +1045,7 @@
         <p class="eyebrow" id="stepEyebrow">${eyebrowText()}</p>
         <h1 class="h1">${esc(step.title)}</h1>
       </header>
+      ${exam && t.exam.situation ? `<details class="win fold exam-situation"><summary class="bar"><span class="d"></span>Ausgangssituation<span class="r">antippen</span></summary><div class="body merk" style="background:var(--paper)">${t.exam.situation}</div></details>` : ""}
       <section class="player-body"></section>
       <div class="dock"><div class="dock-inner"><button class="btn block" id="act"></button></div></div>
     </main>`);
@@ -3305,7 +3338,7 @@
         ${parseFloat(String(note).replace(",", ".")) <= 3 ? bigArt("finish-trophy", "finish-art") : ""}
         <p class="finish-num">${fmtP(got)}<small>/${total} P</small></p>
         <p class="h2" style="margin-top:16px">Note ${note} · ${word}</p>
-        <p class="eyebrow" style="margin-top:10px">${Math.round(pct)} %${gd ? "" : ` · Zeit ${clock(used).replace("+", "")} min`}${over ? ` · <span style="color:var(--bad)">${clock(t.exam.minutes * 60 - used)} über der Zeit</span>` : ""}</p>
+        <p class="eyebrow" style="margin-top:10px">${Math.round(pct)} %${gd ? "" : ` · Zeit ${clock(used).replace("+", "")} min`}${over ? ` · <span style="color:var(--bad)">${clock(t.exam.minutes * 60 - used)} über der Zeit</span>` : ""}${typeof t.gen === "function" ? ` · ${p.seed ? "Variante Nr. " + p.seed : "Original"}` : ""}</p>
       </section>
       ${t.exam.graded && p.alias ? `<div class="win" style="margin-top:22px"><div class="bar"><span class="d"></span>Ergebnis-Code<span class="r">für die Lehrkraft</span></div>
         <div class="body"><p class="hint" style="margin:0 0 10px">Kürzel <b>${esc(p.alias)}</b>. Gib diesen Code deiner Lehrkraft (kopieren und schicken oder vorzeigen). Er enthält nur Kürzel, Punkte und Datum.</p>
@@ -3317,9 +3350,12 @@
       ${review.length ? `<p class="section-head">Das solltest du wiederholen</p><div class="topics" id="review"></div>` : ""}
       <p class="hint" style="margin-top:18px">Notenschlüssel: ${(t.exam.grading || GRADING).map(([m, n]) => `${n} ab ${m} %`).join(" · ")}</p>
       <div class="dock"><div class="dock-inner col">
-        <a class="btn block" href="${backOf(s, t)}">Zur Übersicht</a>
+        ${typeof t.gen === "function" ? `<button class="btn block" type="button" id="vAgain">Nochmal mit neuen Zahlen ${ICON.arrow}</button>` : ""}
+        <a class="btn ${typeof t.gen === "function" ? "ghost " : ""}block" href="${backOf(s, t)}">Zur Übersicht</a>
       </div></div>
     </main>`);
+    const vAgain = v.querySelector("#vAgain");
+    if (vAgain) vAgain.onclick = () => { newVariant(s, t, 1 + Math.floor(Math.random() * 9999)); location.hash = `#/f/${s.id}/${t.id}`; render(); };
     const tasks = v.querySelector("#tasks");
     let taskNo = 0;
     t.steps.forEach((st, k) => {
