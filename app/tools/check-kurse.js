@@ -364,6 +364,23 @@ for (const [file, subjects] of Object.entries(subjectsByFile)) {
       }
       if (!t.help && !t.exam && !t.steps.every((x) => x.type === "cards")) warn(WT, "kein Merkkasten (help) für den ?-Knopf");
       t.steps.forEach((st, k) => checkStep(`${WT} Schritt ${k + 1}`, st, t));
+      if (t.gen !== undefined) {
+        /* Generierte Klausur: viele Varianten durchspielen. Aufbau und Punkte müssen immer gleich sein (ausführlich: node app/tools/test-klausur-gen.js) */
+        if (typeof t.gen !== "function") err(WT, "gen muss eine Funktion gen(seed) → { steps, situation } sein");
+        else if (!t.exam) err(WT, "gen gibt es nur zusammen mit exam");
+        else {
+          const sig = (steps) => steps.map((x) => `${x.type}:${x.points}`).join(",");
+          for (let seed = 0; seed < 300; seed++) {
+            const before = errors.length;
+            let g;
+            try { g = t.gen(seed); } catch (e) { err(WT, `gen(${seed}) wirft einen Fehler: ${e.message}`); break; }
+            if (!g || !Array.isArray(g.steps) || !g.steps.length) { err(WT, `gen(${seed}) liefert keine steps`); break; }
+            if (sig(g.steps) !== sig(t.steps)) err(`${WT} Variante ${seed}`, "Aufgaben oder Punkte weichen von der Grundvariante ab");
+            g.steps.forEach((st, k) => checkStep(`${WT} Variante ${seed} Schritt ${k + 1}`, st, t));
+            if (errors.length > before) break;
+          }
+        }
+      }
       if (t.exam) {
         if (!Number.isInteger(t.exam.minutes)) err(WT, "exam.minutes fehlt");
         if (t.exam.guided !== undefined && typeof t.exam.guided !== "boolean") err(WT, "exam.guided muss true/false sein");
