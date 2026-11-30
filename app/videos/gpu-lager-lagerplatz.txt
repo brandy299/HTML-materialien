@@ -1,0 +1,40 @@
+Welcher Platz passt zur Ware?
+=============================
+
+GPU · Lagerung
+Wohin mit der Ware?
+Böckler-Office, in einer Minute.
+
+01 · Die Frage
+Die Lieferung ist geprüft.
+Doch die Arbeit ist nicht fertig.
+Jetzt braucht die Ware einen Platz.
+
+02 · Vier Fragen
+Stelle diese Fragen:
+1: Witterung?
+2: Gewicht?
+3: Häufigkeit?
+4: Auffindbarkeit?
+
+03 · Zwei Lagerarten
+offenes Lager: ohne Dach
+gedecktes Lager: Dach und Wände
+Nässe: immer gedeckt.
+
+04 · Die Last prüfen
+Belastung
+Kartons: 12
+× Gewicht je Karton: 25 kg
+= Gesamtgewicht: 300 kg
+Grenze der Palette: 400 kg.
+300 ist weniger: passt.
+
+05 · Kurz testen
+Wohin gehört schwere Ware im Regal?
+A) Nach oben
+B) Nach unten
+C) In den Gang
+Antwort: Nach unten
+
+Jetzt selbst einlagern.
