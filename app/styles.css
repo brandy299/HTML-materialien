@@ -1390,3 +1390,12 @@ body.sim-win { --sim-blue: #0067c0; --sim-blue-soft: #dbeafa; --sim-sel: #cce4f7
 /* Fehler-Stapel: Karte „Deine N Baustellen“ */
 .fehler-card { margin-top: 22px; }
 .fehler-list { margin-top: 18px; }
+
+/* Desktop: Startseite der App breiter mit 2-Spalten-Kursraster (Handy bleibt einspaltig) */
+@media (min-width: 860px) {
+  .view.home-view { max-width: 900px; }
+  .view.home-view .topics { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+  .view.home-view .topics > .topic-win { display: flex; flex-direction: column; }
+  .view.home-view .topics > .topic-win > .body { flex: 1; align-content: start; }
+  .view.home-view .topics > .topic-win:only-child { grid-column: 1 / -1; }
+}
