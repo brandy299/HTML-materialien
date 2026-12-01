@@ -10,6 +10,7 @@ window.LERNRAUM_I18N = {
 
   /* ─────────────────────────── English ─────────────────────────── */
   en: {
+    "Meine Klasse": "My class", "keine": "none", "Meine Klasse.": "My class.", "Tippe deine Klasse an. Auf der Startseite stehen dann zuerst deine Kurse. Alle anderen findest du unter „Alle Fächer“.": "Tap your class. Your courses will then appear first on the home page. You can find all others under “All subjects”.", "Keine Klasse – alles zeigen": "No class – show everything", "Deine Klasse ist gespeichert": "Your class is saved", "heute": "today", "morgen": "tomorrow", "in {n} Tagen": "in {n} days", "Nächste KA": "Next test", "Direkt zum Training": "Go straight to training", "Klasse auswählen": "Choose class", "Klasse ändern": "Change class", "In welcher Klasse bist du?": "Which class are you in?", "Einmal tippen: Danach siehst du oben nur deine Kurse.": "Tap once: then you only see your courses at the top.", "Alle Fächer": "All subjects",
     "Fehler-Stapel": "Mistakes pile",
     "Deine 1 Baustelle": "Your 1 weak spot",
     "Deine {n} Baustellen": "Your {n} weak spots",
@@ -149,6 +150,7 @@ window.LERNRAUM_I18N = {
   /* ─────────────────────────── العربية ───────────────────────────
      Bitte von einer muttersprachlichen Person gegenlesen lassen. */
   ar: {
+    "Meine Klasse": "صفي", "keine": "لا شيء", "Meine Klasse.": "صفي.", "Tippe deine Klasse an. Auf der Startseite stehen dann zuerst deine Kurse. Alle anderen findest du unter „Alle Fächer“.": "اضغط على صفك. ستظهر دوراتك أولًا في الصفحة الرئيسية. تجد كل الباقي تحت «كل المواد».", "Keine Klasse – alles zeigen": "بدون صف – عرض كل شيء", "Deine Klasse ist gespeichert": "تم حفظ صفك", "heute": "اليوم", "morgen": "غدًا", "in {n} Tagen": "بعد {n} أيام", "Nächste KA": "الاختبار القادم", "Direkt zum Training": "مباشرة إلى التدريب", "Klasse auswählen": "اختر الصف", "Klasse ändern": "تغيير الصف", "In welcher Klasse bist du?": "في أي صف أنت؟", "Einmal tippen: Danach siehst du oben nur deine Kurse.": "اضغط مرة واحدة: ثم ترى دوراتك فقط في الأعلى.", "Alle Fächer": "كل المواد",
     "Fehler-Stapel": "كومة الأخطاء",
     "Deine 1 Baustelle": "نقطة ضعف واحدة عندك",
     "Deine {n} Baustellen": "عندك {n} نقاط ضعف",

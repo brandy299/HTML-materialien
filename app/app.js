@@ -437,6 +437,7 @@
     [/^#?\/?$/, viewHome, "home"],
     [/^#\/profil$/, viewProfile, "profil"],
     [/^#\/faecher$/, () => viewPickFach(false), "home"],
+    [/^#\/klasse$/, viewPickKlasse, "home"],
     [/^#\/hilfe$/, viewHelp, "hilfe"],
     [/^#\/fehler$/, viewFehler, null],
     [/^#\/sichern$/, () => viewBackup(), "profil"],
@@ -698,6 +699,58 @@
   }
   const courseTopics = (x) => x.topics.filter((t) => t.steps.length || t.drill);
 
+  /* ── Meine Klasse: eigene Kurse oben, Rest unter „Alle Fächer“ ──
+     Klasse = Kürzel im Kursnamen („GPU · HS1Y“ → HS1Y, „VW · HHOF/KAOA“ → HHOF und KAOA).
+     DATA.klassenAlias: Kürzel → Klassen, wenn ein Kurs für mehrere Klassen gilt (HS1 → HS1X, HS1Z).
+     Zusätzlich möglich: `klassen: ["HS1X"]` direkt am Kurs. Speicher: lernraum.klasse (Text oder null). */
+  const klassenOf = (x) => {
+    if (x.materials) return [];
+    const alias = DATA.klassenAlias || {};
+    const out = [...(x.klassen || [])];
+    String(x.course || "").split(/[·\/]/).map((z) => z.trim()).forEach((z) => {
+      if (z === x.fach || (DATA.faecher && DATA.faecher[z]) || !/^[A-ZÄÖÜ]{2,5}\d?[A-Z]?$/.test(z) || !(/\d/.test(z) || z.length >= 3)) return;
+      out.push(...(alias[z] || [z]));
+    });
+    return [...new Set(out)];
+  };
+  const allKlassen = () => [...new Set(allSubjects().flatMap(klassenOf))].sort((a, b) => a.localeCompare(b, "de"));
+  const myKlasse = () => { const k = store.get("klasse", null); return typeof k === "string" && allKlassen().includes(k) ? k : null; };
+  const klasseCourses = (k) => allSubjects().filter((x) => klassenOf(x).includes(k));
+  const courseRatio = (x) => { const t = courseTopics(x).filter((t) => t.steps.length); return t.length ? t.reduce((a, b) => a + progress.ratio(x, b), 0) / t.length : 0; };
+  const daysTo = (d) => { const t = new Date(d + "T00:00:00"); return isNaN(t) ? NaN : Math.round((t - new Date().setHours(0, 0, 0, 0)) / 864e5); };
+  /* Klausur-Hinweis: nächster Kurs der Klasse mit Klausurtermin in den nächsten 28 Tagen → Direktlink zum Training */
+  function klausurHint(courses) {
+    const soon = courses.filter((x) => x.klausur && daysTo(x.klausur) >= 0 && daysTo(x.klausur) <= 28)
+      .sort((a, b) => daysTo(a.klausur) - daysTo(b.klausur))[0];
+    if (!soon) return "";
+    const n = daysTo(soon.klausur), tops = courseTopics(soon);
+    const to = tops.find((t) => t.id === soon.klausurLink) || tops.find((t) => t.drill) || tops.find((t) => t.exam && t.exam.guided) || tops.find((t) => t.exam);
+    const when = n === 0 ? tr("heute") : n === 1 ? tr("morgen") : tr("in {n} Tagen", { n });
+    return `<a class="klausur-hint" href="#/f/${soon.id}${to ? "/" + to.id : ""}"><span class="kh-k">${tr("Nächste KA")} · ${esc(soon.fach || soon.name)} · ${when}</span>
+      <span class="kh-b">${tr("Direkt zum Training")} →</span></a>`;
+  }
+  function klassePicker(onPick) {
+    const box = h(`<div class="klasse-pick" role="group" aria-label="${esc(tr("Klasse auswählen"))}"></div>`);
+    allKlassen().forEach((k) => {
+      const b = h(`<button class="tag-box" aria-pressed="${myKlasse() === k}">${esc(k)}</button>`);
+      b.onclick = () => { buzz(8); store.set("klasse", k); onPick(k); };
+      box.append(b);
+    });
+    return box;
+  }
+  function viewPickKlasse() {
+    const v = h(`<main class="view">
+      <div class="topstrip"><a class="icon-btn" href="#/" aria-label="Zurück">${ICON.back}</a><span class="tag-box"><span class="sq"></span>${tr("Meine Klasse")}</span>${langSwitch()}</div>
+      <h1 class="display" style="margin-top:24px">${tr("Meine Klasse.")}<small>${tr("Tippe deine Klasse an. Auf der Startseite stehen dann zuerst deine Kurse. Alle anderen findest du unter „Alle Fächer“.")}</small></h1>
+      <div id="kp"></div>
+      <button class="btn block ghost" id="none" style="margin-top:18px">${tr("Keine Klasse – alles zeigen")}</button>
+    </main>`);
+    v.querySelector("#kp").append(klassePicker(() => { toast("› " + tr("Deine Klasse ist gespeichert")); location.hash = "#/"; }));
+    v.querySelector("#none").onclick = () => { store.set("klasse", null); toast("› " + tr("Du siehst alle Fächer")); location.hash = "#/"; };
+    bindLang(v);
+    return v;
+  }
+
   function viewHome() {
     if (!SINGLE) return viewLanding();
     const s = SINGLE;
@@ -754,7 +807,8 @@
     const fachs = shownFachs();
     const filtered = fachs.length < allFachs().length;
     const courses = allSubjects().filter((x) => !x.materials && fachs.includes(x.fach || x.name));
-    const target = resumeTarget(courses);
+    const klasse = myKlasse(), mine = klasse ? klasseCourses(klasse) : [];
+    const target = resumeTarget(mine.length ? mine : courses);
     const v = h(`<main class="view">
       <section class="hero">
         <canvas aria-hidden="true"></canvas>
@@ -764,19 +818,23 @@
         </div>
         <div class="win">
           <div class="bar"><span class="d"></span>${esc(DATA.school)}<span class="r">${new Date().getFullYear()}</span></div>
-          <div class="body">${courses.length ? resumeBody(target, name, "") : `<p class="kick">${tr("Hallo {n}", { n: esc(name) })}</p><p class="say">${tr("Wähle dein Fach.")}</p>`}</div>
+          <div class="body">${courses.length || mine.length ? resumeBody(target, name, "") : `<p class="kick">${tr("Hallo {n}", { n: esc(name) })}</p><p class="say">${tr("Wähle dein Fach.")}</p>`}</div>
         </div>
         <h1 class="display">Lernraum.</h1>
         ${bigArt("hero-phone", "hero-art")}
       </section>
-      <div class="fach-chips" role="navigation" aria-label="Fächer"></div>
+      <section class="klasse" id="klasse"></section>
       ${fehlerCard()}
       ${installCard(false)}
       ${backupCard()}
       <input type="search" class="search-in" id="sq" placeholder="${esc(tr("Thema suchen …"))}" aria-label="${esc(tr("Thema suchen …"))}" autocomplete="off">
       <div class="list" id="sres" hidden></div>
-      <div id="list"></div>
-      <a class="list-row more-fach" href="#/faecher"><span>${filtered ? tr("Andere Fächer ({n}) · Fächer ändern", { n: allFachs().length - fachs.length }) : tr("Meine Fächer auswählen")}</span><span class="v">→</span></a>
+      <details class="alle" id="alle"${klasse ? "" : " open"}>
+        <summary class="alle-sum"><span>${tr("Alle Fächer")}</span><span class="v">${esc(fachs.length + "")}</span></summary>
+        <div class="fach-chips" role="navigation" aria-label="Fächer"></div>
+        <div id="list"></div>
+        <a class="list-row more-fach" href="#/faecher"><span>${filtered ? tr("Andere Fächer ({n}) · Fächer ändern", { n: allFachs().length - fachs.length }) : tr("Meine Fächer auswählen")}</span><span class="v">→</span></a>
+      </details>
       ${isTeacher() ? `<a class="u-link" href="#/qr" style="display:inline-block;margin-top:28px">Für Lehrkräfte: QR-Codes für alle Übungen →</a>` : ""}
     </main>`);
     dither(v.querySelector("canvas"));
@@ -786,9 +844,24 @@
     if (fachs.length < 2) chips.remove();
     const list = v.querySelector("#list");
     const sq = v.querySelector("#sq"), sres = v.querySelector("#sres");
+    const kbox = v.querySelector("#klasse"), alle = v.querySelector("#alle");
+    if (klasse && mine.length) {
+      kbox.append(h(`<header class="fach-head klasse-head"><p class="fh-kick">${tr("Meine Klasse")}</p>
+        <h2 class="fh-title">${esc(klasse)}</h2><a class="u-link" href="#/klasse">${tr("Klasse ändern")}</a></header>`));
+      const hint = klausurHint(mine);
+      if (hint) kbox.append(h(hint));
+      const grid = h(`<div class="topics"></div>`);
+      mine.sort((a, b) => String(b.updated || b.added || "").localeCompare(String(a.updated || a.added || ""))).forEach((x) => grid.append(subjectWin(x, true)));
+      kbox.append(grid);
+    } else {
+      kbox.append(h(`<div class="win klasse-ask"><div class="bar"><span class="d"></span>${tr("Meine Klasse")}</div>
+        <div class="body"><p class="say" style="margin:0 0 4px;font-weight:800">${tr("In welcher Klasse bist du?")}</p>
+        <p class="hint" style="margin:0 0 12px">${tr("Einmal tippen: Danach siehst du oben nur deine Kurse.")}</p><div id="kp"></div></div></div>`));
+      kbox.querySelector("#kp").append(klassePicker(() => render()));
+    }
     sq.addEventListener("input", () => {
       const w = sq.value.trim();
-      sres.hidden = !w; list.hidden = !!w; chips.hidden = !!w;
+      sres.hidden = !w; alle.hidden = !!w; kbox.hidden = !!w;
       if (!w) return;
       const SE = window.LERNRAUM_SEARCH, hits = [];
       courses.forEach((x) => courseTopics(x).filter((t) => t.steps.length || t.drill).forEach((t) => {
@@ -822,7 +895,7 @@
   const bigArt = (name, cls) => (!SINGLE && location.protocol !== "file:" && !/\/dist\//.test(location.pathname)
     ? `<img class="big-art ${cls}" src="art/${name}.webp" alt="" width="1000" height="667" decoding="async">` : "");
   const isNew = (x) => x.added && (Date.now() - new Date(x.added)) / 864e5 <= 14;
-  function subjectWin(x) {
+  function subjectWin(x, mineView) {
     if (x.materials) {
       const groups = [...new Set(x.topics.map((t) => t.group).filter(Boolean))];
       return h(`<a class="win topic-win mat-win" href="#/f/${x.id}">
@@ -835,7 +908,7 @@
     return h(`<a class="win topic-win course-card" href="#/f/${x.id}">
       <div class="bar"><span class="d"></span>Kurs · ${esc(x.course || x.fach || "")}${isNew(x) ? ` <span class="badge-new">${tr("Neu")}</span>` : ""}<span class="r">${tr("{a}/{b} Themen", { a: done, b: tops.length })}</span></div>
       <div class="body"><span class="title">${esc(x.name)}</span>
-        <div class="cc-bar" aria-hidden="true"><i style="width:${tops.length ? Math.round(100 * done / tops.length) : 0}%"></i></div>
+        <div class="cc-bar${mineView ? " big" : ""}" aria-hidden="true"><i style="width:${mineView ? Math.round(100 * courseRatio(x)) : tops.length ? Math.round(100 * done / tops.length) : 0}%"></i></div>${mineView ? `<span class="cc-pct">${Math.round(100 * courseRatio(x))} %</span>` : ""}
         <span class="meta">${esc(x.description || "")}</span></div></a>`);
   }
 
@@ -3747,6 +3820,7 @@
       <div class="list">
         <button class="list-row" id="rename"><span>${store.get("guest", false) ? tr("Namen festlegen") : tr("Name ändern")}</span><span class="v">${esc(name)}</span></button>
         <a class="list-row" href="#/sichern"><span>${tr("Fortschritt sichern (Lerncode)")}</span><span class="v">→</span></a>
+        <a class="list-row" href="#/klasse"><span>${tr("Meine Klasse")}</span><span class="v">${esc(myKlasse() || tr("keine"))}</span></a>
         <a class="list-row" href="#/faecher"><span>${tr("Meine Fächer")}</span><span class="v">${esc((myFaecher() || []).join(" · ") || tr("alle"))}</span></a>
         ${isTeacher() ? `<a class="list-row" href="#/qr"><span>Für Lehrkräfte: QR-Codes</span><span class="v">→</span></a>` : ""}
         <button class="list-row danger" id="reset"><span>${tr("Fortschritt zurücksetzen")}</span></button>

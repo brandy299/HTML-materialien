@@ -1337,6 +1337,27 @@ body.sim-win { --sim-blue: #0067c0; --sim-blue-soft: #dbeafa; --sim-sel: #cce4f7
 .course-card .meta { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 0; }
 @media (max-width: 600px) { .topics { gap: 12px; } }
 
+/* ── Meine Klasse (Startseite) ─────────────────────────── */
+.klasse { margin-top: 26px; }
+.klasse-head { margin-top: 0; }
+.klasse-head .u-link { display: inline-block; margin-top: 8px; min-height: 44px; line-height: 44px; margin-top: 0; }
+.klasse-head { margin-bottom: 4px; }
+.klasse-ask .body { gap: 0; }
+.klasse-pick { display: flex; flex-wrap: wrap; gap: 8px; }
+.klasse-pick .tag-box { min-height: 44px; padding: 0 16px; box-shadow: 2px 2px 0 var(--ink); font-size: 15px; }
+.klasse-pick .tag-box[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.klausur-hint { display: block; margin: 0 0 14px; padding: 14px 16px; border: 2px solid var(--ink); background: var(--pink-fill); box-shadow: 4px 4px 0 var(--ink); color: var(--ink); text-decoration: none; }
+.klausur-hint .kh-k { display: block; font: 500 12px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.klausur-hint svg { width: 22px; height: 22px; flex: none; }
+.klausur-hint .kh-b { display: flex; align-items: center; gap: 8px; margin-top: 6px; min-height: 44px; font: 800 20px/1.1 var(--grot); letter-spacing: -.02em; }
+.course-card .cc-bar.big { height: 12px; }
+.course-card .cc-pct { font: 700 13px/1 var(--mono); }
+.alle { margin-top: 30px; }
+.alle-sum { display: flex; justify-content: space-between; align-items: center; min-height: 52px; padding: 0 16px; border: 2px solid var(--ink); background: var(--paper); font: 800 20px/1 var(--grot); letter-spacing: -.02em; cursor: pointer; list-style: none; }
+.alle-sum::-webkit-details-marker { display: none; }
+.alle-sum .v { font: 500 13px var(--mono); }
+.alle[open] > .alle-sum { background: var(--ink); color: var(--paper); }
+.alle > .fach-chips { margin-top: 18px; }
 /* Fehler-Stapel: Karte „Deine N Baustellen“ */
 .fehler-card { margin-top: 22px; }
 .fehler-list { margin-top: 18px; }
