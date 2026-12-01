@@ -1358,3 +1358,6 @@ body.sim-win { --sim-blue: #0067c0; --sim-blue-soft: #dbeafa; --sim-sel: #cce4f7
 .alle-sum .v { font: 500 13px var(--mono); }
 .alle[open] > .alle-sum { background: var(--ink); color: var(--paper); }
 .alle > .fach-chips { margin-top: 18px; }
+/* Fehler-Stapel: Karte „Deine N Baustellen“ */
+.fehler-card { margin-top: 22px; }
+.fehler-list { margin-top: 18px; }
