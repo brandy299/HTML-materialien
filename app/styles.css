@@ -1036,6 +1036,29 @@ body.vid-lock { overflow: hidden; }
 .sim-key small { font: 400 10px/1 var(--mono); color: #666; margin-left: 4px; }
 .vid-ctl.over { gap: 4px; padding-left: 6px; padding-right: 6px; }
 
+/* Tempo-Knopf, Szenen-Leiste (Story-Balken), Transkript mit Übersetzung */
+.vid-ctl .icon-btn.rate { min-width: 48px; justify-content: center; font-size: 12px; }
+.vid-ctl .icon-btn.rate.on { background: var(--pink-fill); }
+.lv-wrap .lv-prog { display: none !important; }   /* die antippbare Szenen-Leiste ersetzt den Balken im Bild */
+.vid-ctl.over [data-a="prev"], .vid-ctl.over [data-a="next"] { display: none; }   /* Szenenwechsel: Leiste oben oder links/rechts ins Bild tippen */
+.vid-story { position: absolute; left: 0; right: 0; top: 0; z-index: 30; display: flex; gap: 0; padding: 0 10px; }
+.vid-story button { flex: 1; height: 38px; padding: 0 1.5px; border: 0; background: none; cursor: pointer; display: block; -webkit-tap-highlight-color: transparent; }
+.vid-story i { display: block; margin-top: 9px; height: 5px; background: color-mix(in srgb, var(--ink) 22%, transparent); position: relative; overflow: hidden; }
+.vid-story b { position: absolute; inset: 0; background: var(--ink); transform: scaleX(0); transform-origin: left; }
+.vid-story button.cur i { box-shadow: 0 0 0 1.5px var(--ink); background: var(--panel-2); }
+.vid-story button:focus-visible { outline: 2px solid var(--ink); outline-offset: -3px; }
+.vid-tl { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.vid-tl-h { font: 700 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin-right: 4px; }
+.vid-tl button { min-height: 44px; padding: 0 14px; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); font: 700 14px/1 var(--grot); box-shadow: 2px 2px 0 var(--ink); cursor: pointer; }
+.vid-tl button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.vid-tl button:active { transform: translate(2px, 2px); box-shadow: none; }
+.vid-tl-note { margin: 0; font: 500 12px/1.4 var(--mono); color: var(--ink-2); }
+.vid-cards { display: grid; gap: 12px; }
+.vid-card .ln { display: grid; gap: 2px; }
+.vid-card .ln + .ln { margin-top: 4px; }
+.vid-card .body p.tr { font-size: 14px; color: var(--ink-2); border-left: 3px solid var(--pink-fill); padding-left: 8px; }
+.vid-card .body p.tr[dir="rtl"] { border-left: 0; border-right: 3px solid var(--pink-fill); padding: 0 8px 0 0; font-size: 16px; text-align: right; }
+
 /* Brotkrumen (Kurs › Ordner) + Schritt zurück im Player */
 .tag-box.crumbs { gap: 6px; overflow: hidden; white-space: nowrap; }
 .crumbs > a, .crumbs > span:not(.sq) { min-width: 0; overflow: hidden; text-overflow: ellipsis; }

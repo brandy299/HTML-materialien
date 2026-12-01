@@ -1383,12 +1383,16 @@
         <button class="icon-btn small lab" type="button" data-a="prev" aria-label="${tr("Szene zurück")}"><b>‹</b><span>${tr("Szene")}</span></button>
         <button class="icon-btn small" type="button" data-a="pp" aria-label="${tr("Abspielen")}">${ICON.play}</button>
         <button class="icon-btn small lab" type="button" data-a="next" aria-label="${tr("Szene vor")}"><span>${tr("Szene")}</span><b>›</b></button>
+        <button class="icon-btn small lab rate" type="button" data-a="rate" aria-label="${tr("Tempo")}"><span>1×</span></button>
         <button class="icon-btn small" type="button" data-a="mute" aria-label="${tr("Ton")}">${ICON.sound}</button>
         <button class="icon-btn small" type="button" data-a="text" aria-label="${tr("Text lesen")}" aria-pressed="false">${ICON.text}</button>
         <button class="icon-btn small" type="button" data-a="full" aria-label="${tr("Vollbild")}" aria-pressed="false">${ICON.expand}</button>
       </div>
       <button class="icon-btn small vid-exit" type="button" data-a="exit" aria-label="${tr("Vollbild beenden")}" hidden>${ICON.close}</button>
-      <div class="vid-text" hidden><button class="btn ghost block vid-back" type="button" data-a="back">${ICON.play} ${tr("Video ansehen")}</button></div>
+      <div class="vid-text" hidden><button class="btn ghost block vid-back" type="button" data-a="back">${ICON.play} ${tr("Video ansehen")}</button>
+        <div class="vid-tl" role="group" aria-label="${tr("Transkript")}"><span class="vid-tl-h">${tr("Transkript")}</span>
+          <button type="button" data-tl="de" lang="de">Deutsch</button><button type="button" data-tl="en" lang="en">+ English</button><button type="button" data-tl="ar" lang="ar">+ عربي</button></div>
+        <p class="vid-tl-note" hidden></p><div class="vid-cards"></div></div>
     </div>`);
     ctx.body.append(box);
     ctx.setProgress(0);
@@ -1437,6 +1441,29 @@
       };
       const setMute = () => { q("mute").innerHTML = inst.muted ? ICON.mute : ICON.sound; q("mute").setAttribute("aria-pressed", String(inst.muted)); };
       setMute();
+
+      /* Tempo: 0,75× / 1× / 1,25× – gilt für Animation und Musik, bleibt gespeichert */
+      const RATES = [0.75, 1, 1.25], rateTxt = (r) => String(r).replace(".", ",") + "×";
+      const setRate = (r) => { inst.setRate(r); store.set("vidrate", r); q("rate").firstChild.textContent = rateTxt(r); q("rate").setAttribute("aria-label", tr("Tempo") + ": " + rateTxt(r)); q("rate").classList.toggle("on", r !== 1); };
+      const savedRate = +store.get("vidrate", 1);
+      setRate(RATES.includes(savedRate) ? savedRate : 1);
+      q("rate").onclick = () => setRate(RATES[(RATES.indexOf(inst.rate) + 1) % RATES.length]);
+
+      /* Szenen-Leiste wie bei Instagram-Stories: ein Balken pro Szene, antippen springt dorthin */
+      const sceneIdxAt = (t) => { let k = 0; info.scenes.forEach((x, j) => { if (t >= x.start - 1e-6) k = j; }); return k; };
+      const story = h(`<div class="vid-story" role="group" aria-label="${tr("Szenen")}">${info.scenes.map((x, k) => `<button type="button" data-k="${k}" aria-label="${tr("Zu Szene {n}", { n: k + 1 })}${x.kicker ? ": " + esc(x.kicker) : ""}"><i><b></b></i></button>`).join("")}</div>`);
+      inst.el.append(story);
+      story.addEventListener("click", (e) => e.stopPropagation());
+      const segs = [...story.querySelectorAll("button")];
+      const paintStory = (t) => {
+        const k = sceneIdxAt(t);
+        segs.forEach((b, j) => {
+          const x = info.scenes[j], f = j < k ? 1 : j === k ? Math.min(1, (t - x.start) / x.dur) : 0;
+          b.firstChild.firstChild.style.transform = `scaleX(${f})`; b.classList.toggle("cur", j === k);
+          if (j === k) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
+        });
+      };
+      paintStory(inst.time);
       const markSeen = () => { if (seen) return; seen = true; ctx.seen && ctx.seen(); ctx.action(nextLabel, cont); };
 
       const ov = h(`<button class="vid-start" type="button" aria-label="${tr("Video starten")}">
@@ -1444,6 +1471,7 @@
         <span class="vid-meta">${tr("Erklärvideo")} · ${Math.round(inst.total)} s</span>
         <span class="vid-sound">${tr("mit Ton")}</span></button>`);
       inst.el.append(ov);
+      segs.forEach((b) => { b.onclick = () => { if (ov.isConnected) start(); inst.goto(+b.dataset.k); setPP(); showCtl(); }; });
       const start = () => {
         if (started) return;
         ov.remove(); started = true; inst.seek(0); inst.play(); buzz(10);
@@ -1454,7 +1482,7 @@
       inst.on("state", (st) => {
         setPP(); showCtl();
         if (st === "end") markSeen();
-      }).on("time", (t, total) => { ctx.setProgress(t / total); if (t / total >= 0.9) markSeen(); })
+      }).on("time", (t, total) => { ctx.setProgress(t / total); paintStory(t); if (t / total >= 0.9) markSeen(); })
         .on("audio-error", () => { toast("› " + tr("Kein Ton – das Video läuft ohne Musik.")); });
 
       /* Tippen ins Bild: links = Szene zurück, rechts = Szene vor, Mitte = Pause/Weiter */
@@ -1492,7 +1520,34 @@
 
       /* Text statt Video (auch automatisch bei „weniger Bewegung“) */
       const cardScenes = info.scenes.map((x, k) => ({ x, k })).filter((o) => o.x.text.length);
-      txt.insertAdjacentHTML("beforeend", cardScenes.map(({ x, k }) => `<div class="win vid-card" data-k="${k}"><div class="bar"><span class="d"></span>${esc(x.kicker || info.title)}</div><div class="body">${x.text.slice(x.kicker ? 1 : 0).map((l) => `<p>${esc(l)}</p>`).join("")}</div></div>`).join(""));
+      /* Transkript: deutsche Zeilen (wie im Video), darunter wahlweise Englisch oder Arabisch. Der Ton bleibt Deutsch. */
+      const cardsEl = txt.querySelector(".vid-cards"), tlNote = txt.querySelector(".vid-tl-note"), tlBtns = [...txt.querySelectorAll("[data-tl]")];
+      const txLoad = (l) => l === "de" ? Promise.resolve() : vidLoadFile("js", vidAsset("i18n/" + id + ".js")).then(() => (window.LV && LV.tx && LV.tx[id] && LV.tx[id][l]) || null, () => null);
+      let txLang = store.get("vidtx", LANG === "en" || LANG === "ar" ? LANG : "de");
+      const buildCards = (dict) => {
+        const T = (l) => (dict && dict[l]) || "";
+        cardsEl.innerHTML = cardScenes.map(({ x, k }) => {
+          const kick = x.kicker || info.title, lines = x.text.slice(x.kicker ? 1 : 0), ar = txLang === "ar";
+          const sub = (l) => { const t = T(l); return t ? `<p class="tr" lang="${txLang}"${ar ? ' dir="rtl"' : ""}>${esc(t)}</p>` : ""; };
+          return `<div class="win vid-card" data-k="${k}"><div class="bar"><span class="d"></span>${esc(kick)}</div><div class="body">${lines.map((l) => `<div class="ln"><p>${esc(l)}</p>${dict ? sub(l) : ""}</div>`).join("")}</div></div>`;
+        }).join("");
+        curK = -1; hilite(inst.time);
+      };
+      const showTx = (l) => {
+        txLang = l; store.set("vidtx", l);
+        tlBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tl === l)));
+        tlNote.hidden = true;
+        if (l === "de") return buildCards(null);
+        buildCards(null);
+        txLoad(l).then((tl) => {
+          if (txLang !== l) return;
+          if (!tl) { tlNote.textContent = tr("Für dieses Video gibt es noch keine Übersetzung."); tlNote.hidden = false; return; }
+          const tt = {}; cardScenes.forEach(({ x }) => x.text.forEach((line) => { tt[line] = tl[line.replace(/\s+/g, " ")] || tl[line] || ""; }));
+          buildCards(tt);
+          if (l === "ar") tlNote.textContent = tr("Arabisch: noch nicht von einer Fachperson gegengelesen."), tlNote.hidden = false;
+        });
+      };
+      tlBtns.forEach((b) => { b.onclick = () => showTx(b.dataset.tl); });
       /* Breit (Desktop): Text steht dauerhaft neben dem Video, die laufende Szene ist hervorgehoben */
       const wideMq = matchMedia("(min-width: 900px)");
       const wide = wideMq.matches;
@@ -1501,6 +1556,7 @@
       let curK = -1;
       const hilite = (t) => { const k = sceneIdx(t); if (k === curK) return; curK = k; txt.querySelectorAll(".vid-card").forEach((c) => c.classList.toggle("on", +c.dataset.k === k)); };
       if (wide) { inst.on("time", hilite); hilite(inst.time); }
+      showTx(["de", "en", "ar"].includes(txLang) ? txLang : "de");
       const setText = (on) => {
         if (wide) return;
         txt.hidden = !on; host.hidden = on; q("text").setAttribute("aria-pressed", String(on));

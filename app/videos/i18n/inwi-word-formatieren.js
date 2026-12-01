@@ -1,0 +1,55 @@
+/* Transkript-Übersetzung · inwi-word-formatieren
+   Links der deutsche Text (NICHT ändern), rechts die Übersetzung; "" = noch nicht übersetzt.
+   Erzeugt mit: node app/tools/texte-video.js inwi-word-formatieren  (erneut ausführen, wenn sich der Text des Videos ändert) */
+LV.i18n("inwi-word-formatieren", {
+  en: {
+    "In Word formatieren": "Formatting in Word",
+    "INWI · Word": "INWI · Word",
+    "Vom Rohtext zum Brief.": "From raw text to letter.",
+    "Fly Bike Werke, Schritt für Schritt.": "Fly Bike Werke, step by step.",
+    "01 · Schrift": "01 · Font",
+    "Strg+A · Calibri · 11: Alles markieren, dann Schrift.": "Ctrl+A · Calibri · 11: Select all, then the font.",
+    "02 · Ränder": "02 · Margins",
+    "Layout · Seitenränder: oben 4,5 · unten 2 · links 2,5 · rechts 2 cm": "Layout · Margins: top 4.5 · bottom 2 · left 2.5 · right 2 cm",
+    "03 · Anschrift": "03 · Address",
+    "Zeile 1 · Schriftgrad 8: Die Rücksendeangabe ist klein.": "Line 1 · font size 8: The sender line is small.",
+    "Enter · Leerzeilen: 1 vor der PLZ, 2 danach.": "Enter · blank lines: 1 before the postcode, 2 after.",
+    "Datum · Strg+R: Rechtsbündig.": "Date · Ctrl+R: Right-aligned.",
+    "04 · Betreff bis Gruß": "04 · Subject to closing",
+    "Betreff · Strg+B: Fett, ohne Punkt.": "Subject · Ctrl+B: Bold, no full stop.",
+    "Enter · nach der Anrede: Eine Leerzeile.": "Enter · after the salutation: One blank line.",
+    "Enter · nach dem Gruß: 3 Leerzeilen für die Unterschrift.": "Enter · after the closing: 3 blank lines for the signature.",
+    "05 · Kurz testen": "05 · Quick test",
+    "Wie markierst du alles auf einmal?": "How do you select everything at once?",
+    "A) Strg+B": "A) Ctrl+B",
+    "B) Strg+A": "B) Ctrl+A",
+    "C) Strg+R": "C) Ctrl+R",
+    "Antwort: Strg+A": "Answer: Ctrl+A",
+    "Jetzt Wege üben.": "Now practise the steps."
+  },
+  ar: {
+    "In Word formatieren": "التنسيق في Word",
+    "INWI · Word": "INWI · Word",
+    "Vom Rohtext zum Brief.": "من النص الخام إلى الرسالة.",
+    "Fly Bike Werke, Schritt für Schritt.": "Fly Bike Werke، خطوة بخطوة.",
+    "01 · Schrift": "01 · الخط",
+    "Strg+A · Calibri · 11: Alles markieren, dann Schrift.": "Strg+A · Calibri · 11: حدّد كل شيء، ثم الخط.",
+    "02 · Ränder": "02 · الهوامش",
+    "Layout · Seitenränder: oben 4,5 · unten 2 · links 2,5 · rechts 2 cm": "التخطيط · الهوامش: أعلى 4,5 · أسفل 2 · يسار 2,5 · يمين 2 سم",
+    "03 · Anschrift": "03 · العنوان",
+    "Zeile 1 · Schriftgrad 8: Die Rücksendeangabe ist klein.": "السطر 1 · حجم الخط 8: سطر المرسِل صغير.",
+    "Enter · Leerzeilen: 1 vor der PLZ, 2 danach.": "Enter · أسطر فارغة: 1 قبل الرمز البريدي، 2 بعده.",
+    "Datum · Strg+R: Rechtsbündig.": "التاريخ · Strg+R: محاذاة لليمين.",
+    "04 · Betreff bis Gruß": "04 · من الموضوع إلى الختام",
+    "Betreff · Strg+B: Fett, ohne Punkt.": "الموضوع · Strg+B: عريض، بدون نقطة.",
+    "Enter · nach der Anrede: Eine Leerzeile.": "Enter · بعد التحية: سطر فارغ واحد.",
+    "Enter · nach dem Gruß: 3 Leerzeilen für die Unterschrift.": "Enter · بعد عبارة الختام: 3 أسطر فارغة للتوقيع.",
+    "05 · Kurz testen": "05 · اختبار سريع",
+    "Wie markierst du alles auf einmal?": "كيف تحدّد كل شيء دفعة واحدة؟",
+    "A) Strg+B": "A) Strg+B",
+    "B) Strg+A": "B) Strg+A",
+    "C) Strg+R": "C) Strg+R",
+    "Antwort: Strg+A": "الجواب: Strg+A",
+    "Jetzt Wege üben.": "الآن تدرّب على الخطوات."
+  }
+});
