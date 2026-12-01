@@ -10,6 +10,22 @@ window.LERNRAUM_I18N = {
 
   /* ─────────────────────────── English ─────────────────────────── */
   en: {
+    "Meine Klasse": "My class", "keine": "none", "Meine Klasse.": "My class.", "Tippe deine Klasse an. Auf der Startseite stehen dann zuerst deine Kurse. Alle anderen findest du unter „Alle Fächer“.": "Tap your class. Your courses will then appear first on the home page. You can find all others under “All subjects”.", "Keine Klasse – alles zeigen": "No class – show everything", "Deine Klasse ist gespeichert": "Your class is saved", "heute": "today", "morgen": "tomorrow", "in {n} Tagen": "in {n} days", "Nächste KA": "Next test", "Direkt zum Training": "Go straight to training", "Klasse auswählen": "Choose class", "Klasse ändern": "Change class", "In welcher Klasse bist du?": "Which class are you in?", "Einmal tippen: Danach siehst du oben nur deine Kurse.": "Tap once: then you only see your courses at the top.", "Alle Fächer": "All subjects",
+    "Fehler-Stapel": "Mistakes pile",
+    "Deine 1 Baustelle": "Your 1 weak spot",
+    "Deine {n} Baustellen": "Your {n} weak spots",
+    "Das hat noch nicht geklappt. Üb es nochmal – wenige Minuten reichen.": "That didn't work yet. Practise it again – a few minutes is enough.",
+    "Das nochmal üben": "Practise this again",
+    "Falsche Aufgaben aus diesem Thema liegen im Stapel.": "Wrong answers from this topic are in your pile.",
+    "Hier liegt, was noch nicht geklappt hat. Richtig gelöste Aufgaben verschwinden aus dem Stapel.": "Here is what didn't work yet. Tasks you solve correctly leave the pile.",
+    "Los geht's": "Let's go",
+    "Geschafft – fast.": "Almost there.",
+    "Stapel leer.": "Pile is empty.",
+    "{a} Aufgaben gelöst. {b} bleiben im Stapel – die kommen beim nächsten Mal dran.": "{a} solved. {b} stay in the pile – they come up next time.",
+    "Alles gelöst. Nichts mehr im Stapel.": "All solved. Nothing left in the pile.",
+    "Nochmal": "Again",
+    "Zur Startseite": "To the home page",
+    "Gerade ist nichts im Stapel. Falsch gelöste Aufgaben landen automatisch hier.": "Nothing in the pile right now. Wrong answers land here automatically.",
     "Start": "Home", "Karten": "Cards", "Hilfe": "Help", "Ich": "Me",
     "Präsentation": "Slides", "Quiz": "Quiz", "Zuordnen": "Sort", "Lückentext": "Fill the gaps", "Rechnen": "Calculate",
     "Lernkarten": "Flashcards", "Kann-Liste": "Checklist", "Material": "Material", "Antwortsatz": "Answer sentence", "Word üben": "Word practice", "PowerPoint üben": "PowerPoint practice", "Excel üben": "Excel practice", "Windows üben": "Windows practice", "Die Simulation konnte nicht geladen werden.": "The simulation could not be loaded.",
@@ -102,6 +118,7 @@ window.LERNRAUM_I18N = {
     "Name gespeichert": "Name saved", "Fortschritt gelöscht": "Progress deleted", "Nochmal tippen zum Löschen": "Tap again to delete",
 
     "Fall": "Case", "Angaben": "Details", "Rechenschema": "Calculation scheme", "Wert": "Value", "Zahlenfeld": "Keypad", "Löschen": "Delete", "Vorzeichen": "Sign", "Nächstes Feld": "Next field", "nächstes Feld": "next field", "Karte umdrehen": "Flip card", "Begriff": "Term", "Erklärung": "Explanation", "Dein Antwortsatz": "Your answer sentence", "extern": "external",
+    "Das ist der Wert aus „{z}“. Hier ist etwas anderes gefragt.": "That is the value from “{z}”. Something else is asked here.", "Der Betrag stimmt, aber das Vorzeichen nicht. Positiv oder negativ?": "The amount is right, but the sign is not. Positive or negative?", "zu groß": "too large", "zu klein": "too small", "so groß": "as large", "so klein": "as small", "Das Komma ist verrutscht: Dein Wert ist {f}-mal {t}.": "The decimal point slipped: your value is {f} times {t}.", "Bei Prozent: 5 % sind 0,05.": "With percent: 5 % is 0.05.", "Du hast addiert. Hier musst du abziehen.": "You added. Here you have to subtract.", "Du hast abgezogen. Hier musst du addieren.": "You subtracted. Here you have to add.", "Dein Wert ist genau {n}-mal {w}. Falscher Faktor?": "Your value is exactly {n} times {w}. Wrong factor?", "Fast richtig. Prüfe die Rundung (auf {d} Stellen).": "Almost right. Check the rounding (to {d} decimal places).", "Dein Wert ist zu groß. Rechne die Zeile nochmal Schritt für Schritt.": "Your value is too large. Calculate the row again step by step.", "Dein Wert ist zu klein. Rechne die Zeile nochmal Schritt für Schritt.": "Your value is too small. Calculate the row again step by step.", "Formel ausblenden": "Hide formula",
 
     "Aufgabe in der neuen Sprache neu gestartet": "Task restarted in the new language",
 
@@ -134,6 +151,22 @@ window.LERNRAUM_I18N = {
   /* ─────────────────────────── العربية ───────────────────────────
      Bitte von einer muttersprachlichen Person gegenlesen lassen. */
   ar: {
+    "Meine Klasse": "صفي", "keine": "لا شيء", "Meine Klasse.": "صفي.", "Tippe deine Klasse an. Auf der Startseite stehen dann zuerst deine Kurse. Alle anderen findest du unter „Alle Fächer“.": "اضغط على صفك. ستظهر دوراتك أولًا في الصفحة الرئيسية. تجد كل الباقي تحت «كل المواد».", "Keine Klasse – alles zeigen": "بدون صف – عرض كل شيء", "Deine Klasse ist gespeichert": "تم حفظ صفك", "heute": "اليوم", "morgen": "غدًا", "in {n} Tagen": "بعد {n} أيام", "Nächste KA": "الاختبار القادم", "Direkt zum Training": "مباشرة إلى التدريب", "Klasse auswählen": "اختر الصف", "Klasse ändern": "تغيير الصف", "In welcher Klasse bist du?": "في أي صف أنت؟", "Einmal tippen: Danach siehst du oben nur deine Kurse.": "اضغط مرة واحدة: ثم ترى دوراتك فقط في الأعلى.", "Alle Fächer": "كل المواد",
+    "Fehler-Stapel": "كومة الأخطاء",
+    "Deine 1 Baustelle": "نقطة ضعف واحدة عندك",
+    "Deine {n} Baustellen": "عندك {n} نقاط ضعف",
+    "Das hat noch nicht geklappt. Üb es nochmal – wenige Minuten reichen.": "هذا لم ينجح بعد. تدرّب عليه مرة أخرى – بضع دقائق تكفي.",
+    "Das nochmal üben": "تدرّب على هذا مرة أخرى",
+    "Falsche Aufgaben aus diesem Thema liegen im Stapel.": "المهام الخاطئة من هذا الموضوع في الكومة.",
+    "Hier liegt, was noch nicht geklappt hat. Richtig gelöste Aufgaben verschwinden aus dem Stapel.": "هنا ما لم ينجح بعد. المهام التي تحلّها صح تخرج من الكومة.",
+    "Los geht's": "هيا نبدأ",
+    "Geschafft – fast.": "تقريبًا انتهيت.",
+    "Stapel leer.": "الكومة فارغة.",
+    "{a} Aufgaben gelöst. {b} bleiben im Stapel – die kommen beim nächsten Mal dran.": "تم حل {a}. يبقى {b} في الكومة – ستأتي في المرة القادمة.",
+    "Alles gelöst. Nichts mehr im Stapel.": "تم حل كل شيء. لا شيء في الكومة.",
+    "Nochmal": "مرة أخرى",
+    "Zur Startseite": "إلى الصفحة الرئيسية",
+    "Gerade ist nichts im Stapel. Falsch gelöste Aufgaben landen automatisch hier.": "لا شيء في الكومة الآن. المهام الخاطئة تصل هنا تلقائيًا.",
     "Das übst du am PC": "تتدرّب على هذا على الحاسوب", "Die Word-Simulation braucht einen größeren Bildschirm. Öffne diese Aufgabe am Tablet oder PC – am Handy geht es mit dem Video und den Fragen weiter.": "تحتاج محاكاة Word إلى شاشة أكبر. افتح هذه المهمة على جهاز لوحي أو حاسوب – على الهاتف تابع مع الفيديو والأسئلة.",
     "Fehler finden": "ابحث عن الخطأ", "{n} Brief": "{n} رسالة", "{n} Briefe": "{n} رسائل", "Brief {a} von {b}": "الرسالة {a} من {b}", "Tippe auf die Zeile mit dem Fehler.": "اضغط على السطر الذي فيه الخطأ.",
     "Tippe auf eine Zeile": "اضغط على سطر", "Nächster Brief": "الرسالة التالية", "Der Fehler steckt in der grün markierten Zeile.": "الخطأ في السطر المعلّم بالأخضر.",
@@ -226,6 +259,7 @@ window.LERNRAUM_I18N = {
     "Name gespeichert": "تم حفظ الاسم", "Fortschritt gelöscht": "تم حذف التقدّم", "Nochmal tippen zum Löschen": "اضغط مرة أخرى للحذف",
 
     "Fall": "الحالة", "Angaben": "المعطيات", "Rechenschema": "مخطط الحساب", "Wert": "القيمة", "Zahlenfeld": "لوحة الأرقام", "Löschen": "حذف", "Vorzeichen": "الإشارة", "Nächstes Feld": "الحقل التالي", "nächstes Feld": "الحقل التالي", "Karte umdrehen": "اقلب البطاقة", "Begriff": "المصطلح", "Erklärung": "الشرح", "Dein Antwortsatz": "جملة إجابتك", "extern": "خارجي",
+    "Das ist der Wert aus „{z}“. Hier ist etwas anderes gefragt.": "هذه قيمة «{z}». المطلوب هنا شيء آخر.", "Der Betrag stimmt, aber das Vorzeichen nicht. Positiv oder negativ?": "المقدار صحيح لكن الإشارة خاطئة. موجب أم سالب؟", "zu groß": "كبيرة جداً", "zu klein": "صغيرة جداً", "so groß": "أكبر", "so klein": "أصغر", "Das Komma ist verrutscht: Dein Wert ist {f}-mal {t}.": "الفاصلة في مكان خاطئ: قيمتك {t} بمقدار {f} مرة.", "Bei Prozent: 5 % sind 0,05.": "مع النسبة المئوية: 5 % تساوي 0,05.", "Du hast addiert. Hier musst du abziehen.": "لقد جمعت. هنا يجب أن تطرح.", "Du hast abgezogen. Hier musst du addieren.": "لقد طرحت. هنا يجب أن تجمع.", "Dein Wert ist genau {n}-mal {w}. Falscher Faktor?": "قيمتك {w} بمقدار {n} أضعاف بالضبط. عامل خاطئ؟", "Fast richtig. Prüfe die Rundung (auf {d} Stellen).": "تقريباً صحيح. تحقق من التقريب (إلى {d} خانات).", "Dein Wert ist zu groß. Rechne die Zeile nochmal Schritt für Schritt.": "قيمتك كبيرة جداً. أعد حساب السطر خطوة بخطوة.", "Dein Wert ist zu klein. Rechne die Zeile nochmal Schritt für Schritt.": "قيمتك صغيرة جداً. أعد حساب السطر خطوة بخطوة.", "Formel ausblenden": "إخفاء الصيغة",
 
     "Aufgabe in der neuen Sprache neu gestartet": "بدأت المهمة من جديد باللغة الجديدة",
 
