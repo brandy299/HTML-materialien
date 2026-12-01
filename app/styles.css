@@ -1336,3 +1336,7 @@ body.sim-win { --sim-blue: #0067c0; --sim-blue-soft: #dbeafa; --sim-sel: #cce4f7
 .course-card .cc-bar i { display: block; height: 100%; background: var(--ink); }
 .course-card .meta { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 0; }
 @media (max-width: 600px) { .topics { gap: 12px; } }
+
+/* Fehler-Stapel: Karte „Deine N Baustellen“ */
+.fehler-card { margin-top: 22px; }
+.fehler-list { margin-top: 18px; }
