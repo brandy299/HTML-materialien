@@ -509,6 +509,7 @@
     location.hash = "#/";
   }
 
+  let activeVT = null;
   function mount(node, tab) {
     const swap = () => {
       $app.replaceChildren(node);
@@ -517,8 +518,19 @@
       $tabbar.classList.toggle("hidden", !tab);
       $tabbar.querySelectorAll("a").forEach((a) => a.classList.toggle("active", a.dataset.tab === tab));
     };
-    if (document.startViewTransition && !reduced()) document.startViewTransition(swap);
-    else swap();
+    if (document.startViewTransition && !reduced()) {
+      if (activeVT && activeVT.skipTransition) { try { activeVT.skipTransition(); } catch { /* egal */ } }
+      try {
+        const vt = document.startViewTransition(swap);
+        activeVT = vt;
+        if (vt.ready) vt.ready.catch(() => {});
+        if (vt.updateCallbackDone) vt.updateCallbackDone.catch(() => {});
+        if (vt.finished) vt.finished.catch(() => {}).finally(() => { if (activeVT === vt) activeVT = null; });
+      } catch {
+        activeVT = null;
+        swap();
+      }
+    } else swap();
   }
 
   window.addEventListener("hashchange", render);
@@ -852,7 +864,7 @@
     const courses = allSubjects().filter((x) => !x.materials && fachs.includes(x.fach || x.name));
     const klasse = myKlasse(), mine = klasse ? klasseCourses(klasse) : [];
     const target = resumeTarget(mine.length ? mine : courses);
-    const v = h(`<main class="view">
+    const v = h(`<main class="view home-view">
       <section class="hero">
         <canvas aria-hidden="true"></canvas>
         <div class="topstrip">
@@ -1492,8 +1504,8 @@
         if (x < 0.28) inst.prevScene(); else if (x > 0.72) inst.nextScene(); else inst.toggle();
         setPP(); showCtl();
       });
-      q("prev").onclick = () => { inst.prevScene(); };
-      q("next").onclick = () => { inst.nextScene(); };
+      q("prev").onclick = () => { if (ov.isConnected) start(); else inst.prevScene(); setPP(); showCtl(); };
+      q("next").onclick = () => { if (ov.isConnected) start(); inst.nextScene(); setPP(); showCtl(); };
       q("pp").onclick = () => { if (ov.isConnected) start(); else inst.toggle(); setPP(); };
       q("mute").onclick = () => { inst.setMuted(!inst.muted); store.set("vidmute", inst.muted); setMute(); };
 

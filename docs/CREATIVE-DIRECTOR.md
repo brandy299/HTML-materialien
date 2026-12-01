@@ -51,6 +51,7 @@ Stilstudie der Lehrkraft war die Vorlage.
 
 ## Wichtige Entscheidungen (mit Grund)
 
+- **Technik-Politur & Video-Restfix (01.12.2026):** `document.startViewTransition` in `mount()` (`app/app.js`) bricht laufende Übergänge bei schnellen Hash-Wechseln sauber per `skipTransition()` ab und fängt abgebrochene Promises (`AbortError`) ohne Konsolenfehler ab. Im Erklärplayer räumen `Szene vor` / `Szene zurück` jetzt wie die Story-Leiste das Start-Overlay direkt weg. Auf breiten Desktop-Screens (`≥ 860 px`) zeigt die App-Startseite (`.view.home-view`) ein 2-Spalten-Kursraster (einzelne Kurse volle Breite; Handy-Ansicht unverändert einspaltig).
 - **Meine Klasse (01.12.2026):** Startseite zeigt nach einmaliger Klassenwahl (`lernraum.klasse`, `#/klasse`) nur die Kurse der Klasse mit Fortschrittsbalken und optional „Nächste KA“-Hinweis (Kurs-Feld `klausur`, ≤ 28 Tage, Ziel `klausurLink`/Training). Alles andere eingeklappt unter „Alle Fächer“. Zuordnung automatisch aus `course`, Alias `HS1 → HS1X, HS1Z` in `content.js` (**yb prüfen**). Grund: yb „zu viel auf einmal“. Beipackzettel: `docs/BEIPACKZETTEL-MEINE-KLASSE.md`.
 - **Meine Fächer (28.09.2026):** Beim ersten Start wählen Schüler/innen ihre Fächer (Kacheln mit vollem Namen + Klasse).
   Die Startseite zeigt nur diese Fächer; „Weiter mit …“ nur aus den eigenen Fächern. Wer per QR/Link in einen Kurs

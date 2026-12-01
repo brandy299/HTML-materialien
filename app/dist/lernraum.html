@@ -1453,6 +1453,15 @@ body.sim-win { --sim-blue: #0067c0; --sim-blue-soft: #dbeafa; --sim-sel: #cce4f7
 .fehler-card { margin-top: 22px; }
 .fehler-list { margin-top: 18px; }
 
+/* Desktop: Startseite der App breiter mit 2-Spalten-Kursraster (Handy bleibt einspaltig) */
+@media (min-width: 860px) {
+  .view.home-view { max-width: 900px; }
+  .view.home-view .topics { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+  .view.home-view .topics > .topic-win { display: flex; flex-direction: column; }
+  .view.home-view .topics > .topic-win > .body { flex: 1; align-content: start; }
+  .view.home-view .topics > .topic-win:only-child { grid-column: 1 / -1; }
+}
+
 </style>
 </head>
 <body>
@@ -24977,6 +24986,7 @@ window.LERNRAUM_I18N = {
     location.hash = "#/";
   }
 
+  let activeVT = null;
   function mount(node, tab) {
     const swap = () => {
       $app.replaceChildren(node);
@@ -24985,8 +24995,19 @@ window.LERNRAUM_I18N = {
       $tabbar.classList.toggle("hidden", !tab);
       $tabbar.querySelectorAll("a").forEach((a) => a.classList.toggle("active", a.dataset.tab === tab));
     };
-    if (document.startViewTransition && !reduced()) document.startViewTransition(swap);
-    else swap();
+    if (document.startViewTransition && !reduced()) {
+      if (activeVT && activeVT.skipTransition) { try { activeVT.skipTransition(); } catch { /* egal */ } }
+      try {
+        const vt = document.startViewTransition(swap);
+        activeVT = vt;
+        if (vt.ready) vt.ready.catch(() => {});
+        if (vt.updateCallbackDone) vt.updateCallbackDone.catch(() => {});
+        if (vt.finished) vt.finished.catch(() => {}).finally(() => { if (activeVT === vt) activeVT = null; });
+      } catch {
+        activeVT = null;
+        swap();
+      }
+    } else swap();
   }
 
   window.addEventListener("hashchange", render);
@@ -25320,7 +25341,7 @@ window.LERNRAUM_I18N = {
     const courses = allSubjects().filter((x) => !x.materials && fachs.includes(x.fach || x.name));
     const klasse = myKlasse(), mine = klasse ? klasseCourses(klasse) : [];
     const target = resumeTarget(mine.length ? mine : courses);
-    const v = h(`<main class="view">
+    const v = h(`<main class="view home-view">
       <section class="hero">
         <canvas aria-hidden="true"></canvas>
         <div class="topstrip">
@@ -25960,8 +25981,8 @@ window.LERNRAUM_I18N = {
         if (x < 0.28) inst.prevScene(); else if (x > 0.72) inst.nextScene(); else inst.toggle();
         setPP(); showCtl();
       });
-      q("prev").onclick = () => { inst.prevScene(); };
-      q("next").onclick = () => { inst.nextScene(); };
+      q("prev").onclick = () => { if (ov.isConnected) start(); else inst.prevScene(); setPP(); showCtl(); };
+      q("next").onclick = () => { if (ov.isConnected) start(); inst.nextScene(); setPP(); showCtl(); };
       q("pp").onclick = () => { if (ov.isConnected) start(); else inst.toggle(); setPP(); };
       q("mute").onclick = () => { inst.setMuted(!inst.muted); store.set("vidmute", inst.muted); setMute(); };
 
