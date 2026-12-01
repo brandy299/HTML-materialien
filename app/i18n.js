@@ -10,6 +10,21 @@ window.LERNRAUM_I18N = {
 
   /* ─────────────────────────── English ─────────────────────────── */
   en: {
+    "Fehler-Stapel": "Mistakes pile",
+    "Deine 1 Baustelle": "Your 1 weak spot",
+    "Deine {n} Baustellen": "Your {n} weak spots",
+    "Das hat noch nicht geklappt. Üb es nochmal – wenige Minuten reichen.": "That didn't work yet. Practise it again – a few minutes is enough.",
+    "Das nochmal üben": "Practise this again",
+    "Falsche Aufgaben aus diesem Thema liegen im Stapel.": "Wrong answers from this topic are in your pile.",
+    "Hier liegt, was noch nicht geklappt hat. Richtig gelöste Aufgaben verschwinden aus dem Stapel.": "Here is what didn't work yet. Tasks you solve correctly leave the pile.",
+    "Los geht's": "Let's go",
+    "Geschafft – fast.": "Almost there.",
+    "Stapel leer.": "Pile is empty.",
+    "{a} Aufgaben gelöst. {b} bleiben im Stapel – die kommen beim nächsten Mal dran.": "{a} solved. {b} stay in the pile – they come up next time.",
+    "Alles gelöst. Nichts mehr im Stapel.": "All solved. Nothing left in the pile.",
+    "Nochmal": "Again",
+    "Zur Startseite": "To the home page",
+    "Gerade ist nichts im Stapel. Falsch gelöste Aufgaben landen automatisch hier.": "Nothing in the pile right now. Wrong answers land here automatically.",
     "Start": "Home", "Karten": "Cards", "Hilfe": "Help", "Ich": "Me",
     "Präsentation": "Slides", "Quiz": "Quiz", "Zuordnen": "Sort", "Lückentext": "Fill the gaps", "Rechnen": "Calculate",
     "Lernkarten": "Flashcards", "Kann-Liste": "Checklist", "Material": "Material", "Antwortsatz": "Answer sentence", "Word üben": "Word practice", "PowerPoint üben": "PowerPoint practice", "Excel üben": "Excel practice", "Windows üben": "Windows practice", "Die Simulation konnte nicht geladen werden.": "The simulation could not be loaded.",
@@ -134,6 +149,21 @@ window.LERNRAUM_I18N = {
   /* ─────────────────────────── العربية ───────────────────────────
      Bitte von einer muttersprachlichen Person gegenlesen lassen. */
   ar: {
+    "Fehler-Stapel": "كومة الأخطاء",
+    "Deine 1 Baustelle": "نقطة ضعف واحدة عندك",
+    "Deine {n} Baustellen": "عندك {n} نقاط ضعف",
+    "Das hat noch nicht geklappt. Üb es nochmal – wenige Minuten reichen.": "هذا لم ينجح بعد. تدرّب عليه مرة أخرى – بضع دقائق تكفي.",
+    "Das nochmal üben": "تدرّب على هذا مرة أخرى",
+    "Falsche Aufgaben aus diesem Thema liegen im Stapel.": "المهام الخاطئة من هذا الموضوع في الكومة.",
+    "Hier liegt, was noch nicht geklappt hat. Richtig gelöste Aufgaben verschwinden aus dem Stapel.": "هنا ما لم ينجح بعد. المهام التي تحلّها صح تخرج من الكومة.",
+    "Los geht's": "هيا نبدأ",
+    "Geschafft – fast.": "تقريبًا انتهيت.",
+    "Stapel leer.": "الكومة فارغة.",
+    "{a} Aufgaben gelöst. {b} bleiben im Stapel – die kommen beim nächsten Mal dran.": "تم حل {a}. يبقى {b} في الكومة – ستأتي في المرة القادمة.",
+    "Alles gelöst. Nichts mehr im Stapel.": "تم حل كل شيء. لا شيء في الكومة.",
+    "Nochmal": "مرة أخرى",
+    "Zur Startseite": "إلى الصفحة الرئيسية",
+    "Gerade ist nichts im Stapel. Falsch gelöste Aufgaben landen automatisch hier.": "لا شيء في الكومة الآن. المهام الخاطئة تصل هنا تلقائيًا.",
     "Das übst du am PC": "تتدرّب على هذا على الحاسوب", "Die Word-Simulation braucht einen größeren Bildschirm. Öffne diese Aufgabe am Tablet oder PC – am Handy geht es mit dem Video und den Fragen weiter.": "تحتاج محاكاة Word إلى شاشة أكبر. افتح هذه المهمة على جهاز لوحي أو حاسوب – على الهاتف تابع مع الفيديو والأسئلة.",
     "Fehler finden": "ابحث عن الخطأ", "{n} Brief": "{n} رسالة", "{n} Briefe": "{n} رسائل", "Brief {a} von {b}": "الرسالة {a} من {b}", "Tippe auf die Zeile mit dem Fehler.": "اضغط على السطر الذي فيه الخطأ.",
     "Tippe auf eine Zeile": "اضغط على سطر", "Nächster Brief": "الرسالة التالية", "Der Fehler steckt in der grün markierten Zeile.": "الخطأ في السطر المعلّم بالأخضر.",

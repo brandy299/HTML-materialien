@@ -36,8 +36,64 @@
       Object.values(this.of(s.id, t.id).done).forEach((v) => { if (v && typeof v === "object") { c += v.c; n += v.t; } });
       return { c, n };
     },
-    resetTopic(s, t) { const all = this.all(); delete all[s.id + "/" + t.id]; store.set("progress", all); },
-    reset() { store.set("progress", {}); store.set("self", {}); }
+    resetTopic(s, t) { const all = this.all(); delete all[s.id + "/" + t.id]; store.set("progress", all); fehler.clearTopic(s.id, t.id); },
+    reset() { store.set("progress", {}); store.set("self", {}); store.set("fehler", {}); }
+  };
+
+  /* ── Fehler-Stapel ──────────────────────────────────────────
+     Jede falsch gelöste Aufgabe (Quiz-Frage, Briefzeile, Sortierkarte – bei Lückentext, Rechnen, Antwortsatz die ganze Aufgabe)
+     merkt sich der Browser. Nur lokal, ohne Punkte und ohne Serien. Richtig gelöst im Stapel = raus.
+     Eintrag je Aufgabe: { sid, tid, i, fps: [Fingerabdruck der Frage …] | whole: true, ts } */
+  const fehler = {
+    all() { return store.get("fehler", {}); },
+    key: (sid, tid, i) => `${sid}/${tid}/${i}`,
+    fp(o) { const x = JSON.stringify(o); let a = 5381; for (let k = 0; k < x.length; k++) a = ((a << 5) + a + x.charCodeAt(k)) | 0; return (a >>> 0).toString(36); },
+    /* Teilaufgaben, die einzeln wiederholt werden können */
+    parts(step) { return step.type === "quiz" ? step.questions : step.type === "spot" ? step.rounds : step.type === "sort" ? step.items : null; },
+    withParts(step, list) { return step.type === "quiz" ? { ...step, questions: list } : step.type === "spot" ? { ...step, rounds: list } : { ...step, items: list }; },
+    /* aus einem Ergebnis die falschen Teilaufgaben bestimmen */
+    wrongOf(step, list, score) {
+      if (!score || typeof score !== "object" || !(score.c < score.t)) return [];
+      if (step.type === "sort") return list.filter((it) => (score.wrong || []).includes(it.text));
+      return (score.wrong || []).map((n) => list[n - 1]).filter(Boolean);
+    },
+    /* Ergebnis einer Aufgabe merken (ersetzt den alten Eintrag dieser Aufgabe) */
+    record(s, t, i, step, score) {
+      if (t.exam || t.gen || t.drill || !score || typeof score !== "object") return;
+      const all = this.all(), k = this.key(s.id, t.id, i);
+      const list = this.parts(step);
+      if (score.c >= score.t) delete all[k];
+      else if (list) { const w = this.wrongOf(step, list, score); if (w.length) all[k] = { sid: s.id, tid: t.id, i, fps: w.map((x) => this.fp(x)), ts: Date.now() }; else delete all[k]; }
+      else all[k] = { sid: s.id, tid: t.id, i, whole: true, ts: Date.now() };
+      store.set("fehler", all);
+    },
+    /* Einträge, die es im Kurs noch gibt, als Gruppen: { e, s, t, step, play, n } */
+    groups() {
+      const out = [];
+      for (const e of Object.values(this.all())) {
+        const s = findSubject(e.sid), t = s && findTopic(s, e.tid), step = t && t.steps[e.i];
+        if (!step) continue;
+        const list = this.parts(step);
+        if (e.whole || !list) { out.push({ e, s, t, step, play: step, n: 1 }); continue; }
+        const mine = list.filter((x) => e.fps.includes(this.fp(x)));
+        if (mine.length) out.push({ e, s, t, step, play: this.withParts(step, mine), n: mine.length, parts: mine });
+      }
+      return out.sort((a, b) => b.e.ts - a.e.ts);
+    },
+    count() { return this.groups().reduce((a, g) => a + g.n, 0); },
+    countTopic(sid, tid) { return this.groups().filter((g) => g.e.sid === sid && g.e.tid === tid).reduce((a, g) => a + g.n, 0); },
+    /* Ergebnis eines Durchgangs im Stapel: richtig gelöste Teile entfernen */
+    settle(g, score) {
+      const all = this.all(), k = this.key(g.e.sid, g.e.tid, g.e.i);
+      if (!all[k]) return;
+      if (!score || typeof score !== "object" || score.c >= score.t) delete all[k];
+      else if (g.parts) {
+        const w = this.wrongOf(g.play, g.parts, score);
+        if (w.length) all[k] = { ...all[k], fps: w.map((x) => this.fp(x)), ts: Date.now() }; else delete all[k];
+      }
+      store.set("fehler", all);
+    },
+    clearTopic(sid, tid) { const all = this.all(); Object.keys(all).filter((k) => k.startsWith(`${sid}/${tid}/`)).forEach((k) => delete all[k]); store.set("fehler", all); }
   };
 
   /* ── Sprache (nur Bedienoberfläche – Inhalte bleiben deutsch) ── */
@@ -382,6 +438,7 @@
     [/^#\/profil$/, viewProfile, "profil"],
     [/^#\/faecher$/, () => viewPickFach(false), "home"],
     [/^#\/hilfe$/, viewHelp, "hilfe"],
+    [/^#\/fehler$/, viewFehler, null],
     [/^#\/sichern$/, () => viewBackup(), "profil"],
     [/^#\/qr$/, viewQR, null],
     [/^#\/f\/([\w-]+)$/, viewSubject, "home"],
@@ -661,6 +718,7 @@
         </div>
         <h1 class="display">${esc(s.name).replace("bedarf", "&shy;bedarf")}.${s.description ? `<small>${esc(s.description)}</small>` : ""}</h1>
       </section>
+      ${fehlerCard()}
       <div id="list"></div>
     </main>`);
     dither(v.querySelector("canvas"));
@@ -678,6 +736,16 @@
         <div class="actions"><a class="btn" href="#/f/${target.s.id}/${target.t.id}/${i}">${tr(target.fresh ? "Starten" : "Weitermachen")} ${ICON.arrow}</a></div>`;
     }
     return `<p class="kick">${tr("Hallo {n}", { n: esc(name) })}</p><p class="say">${tr("Alles erledigt.")}</p><p class="sub">${tr("Wiederhole die Lernkarten vor der Klausur.")}</p>`;
+  }
+
+  /* Karte „Deine N Baustellen“ (Fehler-Stapel) auf der Startseite – nur wenn etwas im Stapel liegt */
+  function fehlerCard() {
+    const n = fehler.count();
+    if (!n) return "";
+    return `<a class="win topic-win fehler-card" href="#/fehler">
+      <div class="bar"><span class="d"></span>${tr("Fehler-Stapel")}<span class="r">${n}</span></div>
+      <div class="body"><span class="title">${tr(n === 1 ? "Deine 1 Baustelle" : "Deine {n} Baustellen", { n })}</span>
+        <span class="meta">${tr("Das hat noch nicht geklappt. Üb es nochmal – wenige Minuten reichen.")}</span></div></a>`;
   }
 
   /* Startseite bei mehreren Fächern: Fach → Kurse & Materialsammlungen */
@@ -702,6 +770,7 @@
         ${bigArt("hero-phone", "hero-art")}
       </section>
       <div class="fach-chips" role="navigation" aria-label="Fächer"></div>
+      ${fehlerCard()}
       ${installCard(false)}
       ${backupCard()}
       <input type="search" class="search-in" id="sq" placeholder="${esc(tr("Thema suchen …"))}" aria-label="${esc(tr("Thema suchen …"))}" autocomplete="off">
@@ -1067,6 +1136,7 @@
       },
       finish(score) {
         progress.complete(s.id, t.id, i, score);
+        if (!exam) fehler.record(s, t, i, step, score);
         if (exam && progress.count(s, t) >= t.steps.length) { const p = progress.of(s.id, t.id); if (!p.examEnd) { p.examEnd = Date.now(); progress.save(s.id, t.id, p); } }
         buzz(15);
         if (exam) toast("✓ " + tr("Gespeichert"));
@@ -3018,6 +3088,90 @@
     return v;
   }
 
+  /* ── Fehler-Stapel ──────────────────────────────────────────
+     Eigene Übungsrunde aus allen falsch gelösten Aufgaben. Ein Durchgang je Aufgabe, danach wandert Richtiges aus dem Stapel. */
+  function viewFehler() {
+    const gs = fehler.groups();
+    const total = gs.reduce((a, g) => a + g.n, 0);
+    const v = h(`<main class="player">
+      <div class="player-top">
+        <a class="icon-btn" href="#/" aria-label="${tr("Schließen")}">${ICON.close}</a>
+        <div class="progress">${gs.map(() => "<i></i>").join("") || "<i></i>"}</div>
+        <button class="icon-btn help-btn" id="helpBtn" aria-label="${tr("Ich brauche Hilfe")}" hidden>${ICON.help}</button>
+      </div>
+      <header class="player-head"><p class="eyebrow" id="eb">${tr("Fehler-Stapel")}</p><h1 class="h1" id="ttl"></h1></header>
+      <section class="player-body"></section>
+      <div class="dock"><div class="dock-inner"><button class="btn block" id="act"></button></div></div>
+    </main>`);
+    const body = v.querySelector(".player-body"), btn = v.querySelector("#act"), bars = v.querySelectorAll(".progress i");
+    const ttl = v.querySelector("#ttl"), eb = v.querySelector("#eb"), help = v.querySelector("#helpBtn");
+    let phase = 0, solved = 0, cur = null;
+    const ctx = {
+      body, root: v, dock: v.querySelector(".dock-inner"),
+      setProgress(f) { if (bars[phase]) bars[phase].style.setProperty("--f", Math.max(0, Math.min(1, f))); },
+      action(label, fn, { enabled = true, variant = "" } = {}) { btn.innerHTML = label; btn.disabled = !enabled; btn.className = "btn block " + variant; btn.onclick = fn; },
+      finish(score) {
+        const before = cur.n;
+        fehler.settle(cur, score);
+        const left = typeof score === "object" && score.c < score.t ? (cur.parts ? fehler.wrongOf(cur.play, cur.parts, score).length : 1) : 0;
+        solved += before - left;
+        buzz(15);
+        show(phase + 1);
+      },
+      key: "fehler", hintsFor: null, hintKey: () => "0", revealed: {}, exam: false
+    };
+    ctx.openHelp = (tab) => cur && openHelp(cur.s, cur.t, cur.play, ctx, tab);
+    help.onclick = () => ctx.openHelp();
+
+    function reset() {
+      if (cleanup) { cleanup(); cleanup = null; }
+      body.replaceChildren();
+      [...ctx.dock.children].forEach((c) => { if (c !== btn) c.remove(); });
+      v.classList.remove("has-pad");
+      ctx.revealed = {};
+      ctx.hintsFor = null;
+      window.scrollTo(0, 0);
+    }
+    function intro() {
+      reset();
+      help.hidden = true;
+      ttl.textContent = tr(total === 1 ? "Deine 1 Baustelle" : "Deine {n} Baustellen", { n: total });
+      body.append(h(`<div><p class="lead">${tr("Hier liegt, was noch nicht geklappt hat. Richtig gelöste Aufgaben verschwinden aus dem Stapel.")}</p>
+        <div class="list fehler-list">${gs.map((g) => `<div class="list-row"><span>${esc(g.t.title)}<small class="s-sub">${esc(g.s.course || g.s.name)} · ${esc(STEP_LABEL[g.step.type] || "")}</small></span><span class="v">${g.n}</span></div>`).join("")}</div></div>`));
+      ctx.action(`${tr("Los geht's")} ${ICON.arrow}`, () => show(0));
+    }
+    function show(ph) {
+      phase = ph;
+      reset();
+      bars.forEach((b, k) => { if (k < ph) b.style.setProperty("--f", 1); });
+      if (ph >= gs.length) return result();
+      cur = gs[ph];
+      help.hidden = false;
+      eb.textContent = `${tr("Fehler-Stapel")} · ${ph + 1}/${gs.length} · ${cur.t.title}`;
+      ttl.textContent = cur.step.title || STEP_LABEL[cur.step.type] || "";
+      PLAYERS[cur.step.type](cur.play, ctx);
+    }
+    function result() {
+      help.hidden = true;
+      const left = fehler.count();
+      bars.forEach((b) => b.style.setProperty("--f", 1));
+      ttl.textContent = tr(left ? "Geschafft – fast." : "Stapel leer.");
+      if (!left) { buzz([20, 60, 20]); confetti(); }
+      body.append(h(`<div>
+        <p class="finish-num" style="margin-top:8px">${solved}<small>/${total}</small></p>
+        <p class="lead">${tr(left ? "{a} Aufgaben gelöst. {b} bleiben im Stapel – die kommen beim nächsten Mal dran." : "Alles gelöst. Nichts mehr im Stapel.", { a: solved, b: left })}</p></div>`));
+      ctx.dock.classList.remove("col");
+      if (left) ctx.action(`${tr("Nochmal")} ${ICON.arrow}`, () => render());
+      else ctx.action(`${tr("Zur Startseite")} ${ICON.arrow}`, () => { location.hash = "#/"; });
+    }
+    if (!gs.length) {
+      ttl.textContent = tr("Stapel leer.");
+      body.append(h(`<p class="lead">${tr("Gerade ist nichts im Stapel. Falsch gelöste Aufgaben landen automatisch hier.")}</p>`));
+      ctx.action(`${tr("Zur Startseite")} ${ICON.arrow}`, () => { location.hash = "#/"; });
+    } else intro();
+    return v;
+  }
+
   /* ── QR-Codes ─────────────────────────────────────────────── */
   function appUrl(hash) {
     const base = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : DATA.publicUrl;
@@ -3303,6 +3457,7 @@
         <p class="eyebrow" style="margin-top:10px">${esc(t.title)} · ${sc.n ? tr("{a} von {b} Punkten", { a: sc.c, b: sc.n }) : tr("abgeschlossen")}</p>
       </section>
       <div id="log"></div>
+      ${fehler.countTopic(s.id, t.id) ? `<a class="win topic-win fehler-card" href="#/fehler" style="margin-top:22px"><div class="bar"><span class="d"></span>${tr("Fehler-Stapel")}<span class="r">${fehler.countTopic(s.id, t.id)}</span></div><div class="body"><span class="title">${tr("Das nochmal üben")}</span><span class="meta">${tr("Falsche Aufgaben aus diesem Thema liegen im Stapel.")}</span></div></a>` : ""}
       <div class="dock"><div class="dock-inner col">
         ${nextTopic ? `<a class="btn block" href="#/f/${s.id}/${nextTopic.id}">${tr("Weiter:")} ${esc(nextTopic.title)} ${ICON.arrow}</a>` : ""}
         <a class="btn ${nextTopic ? "ghost" : ""} block" href="${backOf(s, t)}">${tr("Zur Übersicht")}</a>
@@ -3440,6 +3595,10 @@
           const newer = (nb.ts || 0) > (na.ts || 0) ? nb : na, older = newer === nb ? na : nb;
           m[id] = { ...older, ...newer, done: { ...(older.done || {}), ...(newer.done || {}) } };
         }
+        val = JSON.stringify(m);
+      } else if (mine !== null && k === "lernraum.fehler") {
+        const a = parseJ(mine, {}), b = parseJ(v, {}), m = { ...a };
+        for (const [id, nb] of Object.entries(b)) if (!m[id] || (nb.ts || 0) > (m[id].ts || 0)) m[id] = nb;
         val = JSON.stringify(m);
       } else if (mine !== null && k === "lernraum.self") val = JSON.stringify({ ...parseJ(v, {}), ...parseJ(mine, {}) });
       else if (mine !== null && k.startsWith("lernraum.drill.")) { const a = parseJ(mine, {}), b = parseJ(v, {}); val = JSON.stringify((b.rounds || 0) > (a.rounds || 0) ? b : a); }
