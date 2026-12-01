@@ -1,0 +1,12 @@
+# Betriebssystem & Editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Node / Python / lokale Umgebung
+node_modules/
+__pycache__/
+*.pyc
+.env
+.env.local
