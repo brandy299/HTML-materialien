@@ -33,8 +33,8 @@ Das ist der Preis im Angebot.
 
 05 · Die Falle
 Nicht draufschlagen.
-562,50&nbsp;€ + 10&nbsp;% = 618,75&nbsp;€
-Der Kunde zieht 10&nbsp;% ab: nur 556,88&nbsp;€.
+562,50 € + 10 % = 618,75 €
+Der Kunde zieht 10 % ab: nur 556,88 €.
 Immer hochrechnen.
 
 06 · Kurz testen

@@ -1092,6 +1092,29 @@ body.vid-lock { overflow: hidden; }
 .sim-key small { font: 400 10px/1 var(--mono); color: #666; margin-left: 4px; }
 .vid-ctl.over { gap: 4px; padding-left: 6px; padding-right: 6px; }
 
+/* Tempo-Knopf, Szenen-Leiste (Story-Balken), Transkript mit Übersetzung */
+.vid-ctl .icon-btn.rate { min-width: 48px; justify-content: center; font-size: 12px; }
+.vid-ctl .icon-btn.rate.on { background: var(--pink-fill); }
+.lv-wrap .lv-prog { display: none !important; }   /* die antippbare Szenen-Leiste ersetzt den Balken im Bild */
+.vid-ctl.over [data-a="prev"], .vid-ctl.over [data-a="next"] { display: none; }   /* Szenenwechsel: Leiste oben oder links/rechts ins Bild tippen */
+.vid-story { position: absolute; left: 0; right: 0; top: 0; z-index: 30; display: flex; gap: 0; padding: 0 10px; }
+.vid-story button { flex: 1; height: 38px; padding: 0 1.5px; border: 0; background: none; cursor: pointer; display: block; -webkit-tap-highlight-color: transparent; }
+.vid-story i { display: block; margin-top: 9px; height: 5px; background: color-mix(in srgb, var(--ink) 22%, transparent); position: relative; overflow: hidden; }
+.vid-story b { position: absolute; inset: 0; background: var(--ink); transform: scaleX(0); transform-origin: left; }
+.vid-story button.cur i { box-shadow: 0 0 0 1.5px var(--ink); background: var(--panel-2); }
+.vid-story button:focus-visible { outline: 2px solid var(--ink); outline-offset: -3px; }
+.vid-tl { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.vid-tl-h { font: 700 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin-right: 4px; }
+.vid-tl button { min-height: 44px; padding: 0 14px; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); font: 700 14px/1 var(--grot); box-shadow: 2px 2px 0 var(--ink); cursor: pointer; }
+.vid-tl button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.vid-tl button:active { transform: translate(2px, 2px); box-shadow: none; }
+.vid-tl-note { margin: 0; font: 500 12px/1.4 var(--mono); color: var(--ink-2); }
+.vid-cards { display: grid; gap: 12px; }
+.vid-card .ln { display: grid; gap: 2px; }
+.vid-card .ln + .ln { margin-top: 4px; }
+.vid-card .body p.tr { font-size: 14px; color: var(--ink-2); border-left: 3px solid var(--pink-fill); padding-left: 8px; }
+.vid-card .body p.tr[dir="rtl"] { border-left: 0; border-right: 3px solid var(--pink-fill); padding: 0 8px 0 0; font-size: 16px; text-align: right; }
+
 /* Brotkrumen (Kurs › Ordner) + Schritt zurück im Player */
 .tag-box.crumbs { gap: 6px; overflow: hidden; white-space: nowrap; }
 .crumbs > a, .crumbs > span:not(.sq) { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
@@ -25851,7 +25874,7 @@ window.LERNRAUM_I18N = {
     "Vorherige Folie": "Previous slide", "Szene": "Scene", "Zur Auswertung": "To the results", "Links/rechts tippen: Szene wechseln.": "Tap left/right: change scene.",
     "Vollbild": "Full screen", "Vollbild beenden": "Exit full screen",
     "Erklärvideo": "Explainer video", "Video wird geladen …": "Loading video …", "Video starten": "Start video", "mit Ton": "with sound",
-    "Szene zurück": "Previous scene", "Szene vor": "Next scene", "Abspielen": "Play", "Pause": "Pause", "Ton": "Sound", "Text lesen": "Read the text",
+    "Tempo": "Speed", "Szenen": "Scenes", "Zu Szene {n}": "Go to scene {n}", "Transkript": "Transcript", "Für dieses Video gibt es noch keine Übersetzung.": "There is no translation for this video yet.", "Arabisch: noch nicht von einer Fachperson gegengelesen.": "Arabic: not yet proofread by a native speaker.", "Szene zurück": "Previous scene", "Szene vor": "Next scene", "Abspielen": "Play", "Pause": "Pause", "Ton": "Sound", "Text lesen": "Read the text",
     "Video ansehen": "Watch video", "Nochmal ansehen": "Watch again", "angesehen": "watched", "Überspringen": "Skip",
     "Kurz erklärt – danach geht's an die Aufgaben.": "Explained in short – then on to the tasks.",
     "Das Video gibt es in der Web-App.": "The video is available in the web app.", "Video konnte nicht geladen werden. Prüfe deine Verbindung.": "The video could not be loaded. Check your connection.",
@@ -25968,7 +25991,7 @@ window.LERNRAUM_I18N = {
     "Vorherige Folie": "الشريحة السابقة", "Szene": "مشهد", "Zur Auswertung": "إلى النتيجة", "Links/rechts tippen: Szene wechseln.": "اضغط يسارًا/يمينًا: تغيير المشهد.",
     "Vollbild": "ملء الشاشة", "Vollbild beenden": "إنهاء ملء الشاشة",
     "Erklärvideo": "فيديو توضيحي", "Video wird geladen …": "جارٍ تحميل الفيديو …", "Video starten": "ابدأ الفيديو", "mit Ton": "مع الصوت",
-    "Szene zurück": "المشهد السابق", "Szene vor": "المشهد التالي", "Abspielen": "تشغيل", "Pause": "إيقاف مؤقت", "Ton": "الصوت", "Text lesen": "قراءة النص",
+    "Tempo": "السرعة", "Szenen": "المشاهد", "Zu Szene {n}": "انتقل إلى المشهد {n}", "Transkript": "النص المكتوب", "Für dieses Video gibt es noch keine Übersetzung.": "لا توجد ترجمة لهذا الفيديو بعد.", "Arabisch: noch nicht von einer Fachperson gegengelesen.": "العربية: لم تتم مراجعتها بعد من قِبل متحدث أصلي.", "Szene zurück": "المشهد السابق", "Szene vor": "المشهد التالي", "Abspielen": "تشغيل", "Pause": "إيقاف مؤقت", "Ton": "الصوت", "Text lesen": "قراءة النص",
     "Video ansehen": "شاهد الفيديو", "Nochmal ansehen": "شاهد مرة أخرى", "angesehen": "تمت المشاهدة", "Überspringen": "تخطَّ",
     "Kurz erklärt – danach geht's an die Aufgaben.": "شرح قصير – ثم ننتقل إلى المهام.",
     "Das Video gibt es in der Web-App.": "الفيديو متوفر في تطبيق الويب.", "Video konnte nicht geladen werden. Prüfe deine Verbindung.": "تعذّر تحميل الفيديو. تحقّق من اتصالك.",
@@ -29310,12 +29333,16 @@ window.LERNRAUM_I18N = {
         <button class="icon-btn small lab" type="button" data-a="prev" aria-label="${tr("Szene zurück")}"><b>‹</b><span>${tr("Szene")}</span></button>
         <button class="icon-btn small" type="button" data-a="pp" aria-label="${tr("Abspielen")}">${ICON.play}</button>
         <button class="icon-btn small lab" type="button" data-a="next" aria-label="${tr("Szene vor")}"><span>${tr("Szene")}</span><b>›</b></button>
+        <button class="icon-btn small lab rate" type="button" data-a="rate" aria-label="${tr("Tempo")}"><span>1×</span></button>
         <button class="icon-btn small" type="button" data-a="mute" aria-label="${tr("Ton")}">${ICON.sound}</button>
         <button class="icon-btn small" type="button" data-a="text" aria-label="${tr("Text lesen")}" aria-pressed="false">${ICON.text}</button>
         <button class="icon-btn small" type="button" data-a="full" aria-label="${tr("Vollbild")}" aria-pressed="false">${ICON.expand}</button>
       </div>
       <button class="icon-btn small vid-exit" type="button" data-a="exit" aria-label="${tr("Vollbild beenden")}" hidden>${ICON.close}</button>
-      <div class="vid-text" hidden><button class="btn ghost block vid-back" type="button" data-a="back">${ICON.play} ${tr("Video ansehen")}</button></div>
+      <div class="vid-text" hidden><button class="btn ghost block vid-back" type="button" data-a="back">${ICON.play} ${tr("Video ansehen")}</button>
+        <div class="vid-tl" role="group" aria-label="${tr("Transkript")}"><span class="vid-tl-h">${tr("Transkript")}</span>
+          <button type="button" data-tl="de" lang="de">Deutsch</button><button type="button" data-tl="en" lang="en">+ English</button><button type="button" data-tl="ar" lang="ar">+ عربي</button></div>
+        <p class="vid-tl-note" hidden></p><div class="vid-cards"></div></div>
     </div>`);
     ctx.body.append(box);
     ctx.setProgress(0);
@@ -29364,6 +29391,29 @@ window.LERNRAUM_I18N = {
       };
       const setMute = () => { q("mute").innerHTML = inst.muted ? ICON.mute : ICON.sound; q("mute").setAttribute("aria-pressed", String(inst.muted)); };
       setMute();
+
+      /* Tempo: 0,75× / 1× / 1,25× – gilt für Animation und Musik, bleibt gespeichert */
+      const RATES = [0.75, 1, 1.25], rateTxt = (r) => String(r).replace(".", ",") + "×";
+      const setRate = (r) => { inst.setRate(r); store.set("vidrate", r); q("rate").firstChild.textContent = rateTxt(r); q("rate").setAttribute("aria-label", tr("Tempo") + ": " + rateTxt(r)); q("rate").classList.toggle("on", r !== 1); };
+      const savedRate = +store.get("vidrate", 1);
+      setRate(RATES.includes(savedRate) ? savedRate : 1);
+      q("rate").onclick = () => setRate(RATES[(RATES.indexOf(inst.rate) + 1) % RATES.length]);
+
+      /* Szenen-Leiste wie bei Instagram-Stories: ein Balken pro Szene, antippen springt dorthin */
+      const sceneIdxAt = (t) => { let k = 0; info.scenes.forEach((x, j) => { if (t >= x.start - 1e-6) k = j; }); return k; };
+      const story = h(`<div class="vid-story" role="group" aria-label="${tr("Szenen")}">${info.scenes.map((x, k) => `<button type="button" data-k="${k}" aria-label="${tr("Zu Szene {n}", { n: k + 1 })}${x.kicker ? ": " + esc(x.kicker) : ""}"><i><b></b></i></button>`).join("")}</div>`);
+      inst.el.append(story);
+      story.addEventListener("click", (e) => e.stopPropagation());
+      const segs = [...story.querySelectorAll("button")];
+      const paintStory = (t) => {
+        const k = sceneIdxAt(t);
+        segs.forEach((b, j) => {
+          const x = info.scenes[j], f = j < k ? 1 : j === k ? Math.min(1, (t - x.start) / x.dur) : 0;
+          b.firstChild.firstChild.style.transform = `scaleX(${f})`; b.classList.toggle("cur", j === k);
+          if (j === k) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
+        });
+      };
+      paintStory(inst.time);
       const markSeen = () => { if (seen) return; seen = true; ctx.seen && ctx.seen(); ctx.action(nextLabel, cont); };
 
       const ov = h(`<button class="vid-start" type="button" aria-label="${tr("Video starten")}">
@@ -29371,6 +29421,7 @@ window.LERNRAUM_I18N = {
         <span class="vid-meta">${tr("Erklärvideo")} · ${Math.round(inst.total)} s</span>
         <span class="vid-sound">${tr("mit Ton")}</span></button>`);
       inst.el.append(ov);
+      segs.forEach((b) => { b.onclick = () => { if (ov.isConnected) start(); inst.goto(+b.dataset.k); setPP(); showCtl(); }; });
       const start = () => {
         if (started) return;
         ov.remove(); started = true; inst.seek(0); inst.play(); buzz(10);
@@ -29381,7 +29432,7 @@ window.LERNRAUM_I18N = {
       inst.on("state", (st) => {
         setPP(); showCtl();
         if (st === "end") markSeen();
-      }).on("time", (t, total) => { ctx.setProgress(t / total); if (t / total >= 0.9) markSeen(); })
+      }).on("time", (t, total) => { ctx.setProgress(t / total); paintStory(t); if (t / total >= 0.9) markSeen(); })
         .on("audio-error", () => { toast("› " + tr("Kein Ton – das Video läuft ohne Musik.")); });
 
       /* Tippen ins Bild: links = Szene zurück, rechts = Szene vor, Mitte = Pause/Weiter */
@@ -29419,7 +29470,34 @@ window.LERNRAUM_I18N = {
 
       /* Text statt Video (auch automatisch bei „weniger Bewegung“) */
       const cardScenes = info.scenes.map((x, k) => ({ x, k })).filter((o) => o.x.text.length);
-      txt.insertAdjacentHTML("beforeend", cardScenes.map(({ x, k }) => `<div class="win vid-card" data-k="${k}"><div class="bar"><span class="d"></span>${esc(x.kicker || info.title)}</div><div class="body">${x.text.slice(x.kicker ? 1 : 0).map((l) => `<p>${esc(l)}</p>`).join("")}</div></div>`).join(""));
+      /* Transkript: deutsche Zeilen (wie im Video), darunter wahlweise Englisch oder Arabisch. Der Ton bleibt Deutsch. */
+      const cardsEl = txt.querySelector(".vid-cards"), tlNote = txt.querySelector(".vid-tl-note"), tlBtns = [...txt.querySelectorAll("[data-tl]")];
+      const txLoad = (l) => l === "de" ? Promise.resolve() : vidLoadFile("js", vidAsset("i18n/" + id + ".js")).then(() => (window.LV && LV.tx && LV.tx[id] && LV.tx[id][l]) || null, () => null);
+      let txLang = store.get("vidtx", LANG === "en" || LANG === "ar" ? LANG : "de");
+      const buildCards = (dict) => {
+        const T = (l) => (dict && dict[l]) || "";
+        cardsEl.innerHTML = cardScenes.map(({ x, k }) => {
+          const kick = x.kicker || info.title, lines = x.text.slice(x.kicker ? 1 : 0), ar = txLang === "ar";
+          const sub = (l) => { const t = T(l); return t ? `<p class="tr" lang="${txLang}"${ar ? ' dir="rtl"' : ""}>${esc(t)}</p>` : ""; };
+          return `<div class="win vid-card" data-k="${k}"><div class="bar"><span class="d"></span>${esc(kick)}</div><div class="body">${lines.map((l) => `<div class="ln"><p>${esc(l)}</p>${dict ? sub(l) : ""}</div>`).join("")}</div></div>`;
+        }).join("");
+        curK = -1; hilite(inst.time);
+      };
+      const showTx = (l) => {
+        txLang = l; store.set("vidtx", l);
+        tlBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tl === l)));
+        tlNote.hidden = true;
+        if (l === "de") return buildCards(null);
+        buildCards(null);
+        txLoad(l).then((tl) => {
+          if (txLang !== l) return;
+          if (!tl) { tlNote.textContent = tr("Für dieses Video gibt es noch keine Übersetzung."); tlNote.hidden = false; return; }
+          const tt = {}; cardScenes.forEach(({ x }) => x.text.forEach((line) => { tt[line] = tl[line.replace(/\s+/g, " ")] || tl[line] || ""; }));
+          buildCards(tt);
+          if (l === "ar") tlNote.textContent = tr("Arabisch: noch nicht von einer Fachperson gegengelesen."), tlNote.hidden = false;
+        });
+      };
+      tlBtns.forEach((b) => { b.onclick = () => showTx(b.dataset.tl); });
       /* Breit (Desktop): Text steht dauerhaft neben dem Video, die laufende Szene ist hervorgehoben */
       const wideMq = matchMedia("(min-width: 900px)");
       const wide = wideMq.matches;
@@ -29428,6 +29506,7 @@ window.LERNRAUM_I18N = {
       let curK = -1;
       const hilite = (t) => { const k = sceneIdx(t); if (k === curK) return; curK = k; txt.querySelectorAll(".vid-card").forEach((c) => c.classList.toggle("on", +c.dataset.k === k)); };
       if (wide) { inst.on("time", hilite); hilite(inst.time); }
+      showTx(["de", "en", "ar"].includes(txLang) ? txLang : "de");
       const setText = (on) => {
         if (wide) return;
         txt.hidden = !on; host.hidden = on; q("text").setAttribute("aria-pressed", String(on));
