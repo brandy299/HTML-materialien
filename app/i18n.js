@@ -10,6 +10,7 @@ window.LERNRAUM_I18N = {
 
   /* ─────────────────────────── English ─────────────────────────── */
   en: {
+    "Meine Klasse": "My class", "keine": "none", "Meine Klasse.": "My class.", "Tippe deine Klasse an. Auf der Startseite stehen dann zuerst deine Kurse. Alle anderen findest du unter „Alle Fächer“.": "Tap your class. Your courses will then appear first on the home page. You can find all others under “All subjects”.", "Keine Klasse – alles zeigen": "No class – show everything", "Deine Klasse ist gespeichert": "Your class is saved", "heute": "today", "morgen": "tomorrow", "in {n} Tagen": "in {n} days", "Nächste KA": "Next test", "Direkt zum Training": "Go straight to training", "Klasse auswählen": "Choose class", "Klasse ändern": "Change class", "In welcher Klasse bist du?": "Which class are you in?", "Einmal tippen: Danach siehst du oben nur deine Kurse.": "Tap once: then you only see your courses at the top.", "Alle Fächer": "All subjects",
     "Start": "Home", "Karten": "Cards", "Hilfe": "Help", "Ich": "Me",
     "Präsentation": "Slides", "Quiz": "Quiz", "Zuordnen": "Sort", "Lückentext": "Fill the gaps", "Rechnen": "Calculate",
     "Lernkarten": "Flashcards", "Kann-Liste": "Checklist", "Material": "Material", "Antwortsatz": "Answer sentence", "Word üben": "Word practice", "PowerPoint üben": "PowerPoint practice", "Excel üben": "Excel practice", "Windows üben": "Windows practice", "Die Simulation konnte nicht geladen werden.": "The simulation could not be loaded.",
@@ -134,6 +135,7 @@ window.LERNRAUM_I18N = {
   /* ─────────────────────────── العربية ───────────────────────────
      Bitte von einer muttersprachlichen Person gegenlesen lassen. */
   ar: {
+    "Meine Klasse": "صفي", "keine": "لا شيء", "Meine Klasse.": "صفي.", "Tippe deine Klasse an. Auf der Startseite stehen dann zuerst deine Kurse. Alle anderen findest du unter „Alle Fächer“.": "اضغط على صفك. ستظهر دوراتك أولًا في الصفحة الرئيسية. تجد كل الباقي تحت «كل المواد».", "Keine Klasse – alles zeigen": "بدون صف – عرض كل شيء", "Deine Klasse ist gespeichert": "تم حفظ صفك", "heute": "اليوم", "morgen": "غدًا", "in {n} Tagen": "بعد {n} أيام", "Nächste KA": "الاختبار القادم", "Direkt zum Training": "مباشرة إلى التدريب", "Klasse auswählen": "اختر الصف", "Klasse ändern": "تغيير الصف", "In welcher Klasse bist du?": "في أي صف أنت؟", "Einmal tippen: Danach siehst du oben nur deine Kurse.": "اضغط مرة واحدة: ثم ترى دوراتك فقط في الأعلى.", "Alle Fächer": "كل المواد",
     "Das übst du am PC": "تتدرّب على هذا على الحاسوب", "Die Word-Simulation braucht einen größeren Bildschirm. Öffne diese Aufgabe am Tablet oder PC – am Handy geht es mit dem Video und den Fragen weiter.": "تحتاج محاكاة Word إلى شاشة أكبر. افتح هذه المهمة على جهاز لوحي أو حاسوب – على الهاتف تابع مع الفيديو والأسئلة.",
     "Fehler finden": "ابحث عن الخطأ", "{n} Brief": "{n} رسالة", "{n} Briefe": "{n} رسائل", "Brief {a} von {b}": "الرسالة {a} من {b}", "Tippe auf die Zeile mit dem Fehler.": "اضغط على السطر الذي فيه الخطأ.",
     "Tippe auf eine Zeile": "اضغط على سطر", "Nächster Brief": "الرسالة التالية", "Der Fehler steckt in der grün markierten Zeile.": "الخطأ في السطر المعلّم بالأخضر.",
