@@ -194,6 +194,49 @@
   const fmtNum = (v, d) => (d != null ? Math.abs(v).toFixed(d) : String(Math.abs(v))).replace(".", ",");
   const num = (v, d) => (v < 0 ? "− " : "") + fmtNum(v, d);
   const signed = (v, d) => (v > 0 ? "+ " + fmtNum(v, d) : num(v, d));
+
+  /* Rechen-Feedback: typische Fehler erkennen und in einem Satz erklären.
+     Reihenfolge: eigene Fehlerfälle der Aufgabe (row.diag) → Wert einer anderen Zeile → Vorzeichen → Komma →
+     Plus/Minus vertauscht → falscher Faktor → Rundung → zu groß/zu klein. Gibt null zurück, wenn nichts passt. */
+  function diagnoseCalc(x, k, rows, dec) {
+    const r = rows[k], v = r.value, near = (a, b, t = 0.015) => Math.abs(a - b) <= t;
+    if (!Number.isFinite(x)) return null;
+    for (const d of r.diag || []) if (near(x, d.value)) return d.hint;
+    const other = rows.findIndex((o, j) => j !== k && near(x, o.value) && !near(o.value, v));
+    if (other >= 0) return tr("Das ist der Wert aus „{z}“. Hier ist etwas anderes gefragt.", { z: calcLabel(rows[other], true) });
+    if (v !== 0 && near(x, -v) && !near(x, v)) return tr("Der Betrag stimmt, aber das Vorzeichen nicht. Positiv oder negativ?");
+    if (v !== 0 && x !== 0 && Math.sign(x) === Math.sign(v)) {
+      const e = Math.log10(Math.abs(x / v)), n = Math.round(e);
+      if (n !== 0 && Math.abs(e - n) < 0.002) {
+        const t = tr(n > 0 ? "zu groß" : "zu klein"), f = Math.pow(10, Math.abs(n)).toLocaleString("de-DE");
+        return tr("Das Komma ist verrutscht: Dein Wert ist {f}-mal {t}.", { f, t }) + (Math.abs(n) === 2 ? " " + tr("Bei Prozent: 5 % sind 0,05.") : "");
+      }
+    }
+    for (let a = 0; a < rows.length; a++) for (let b = 0; b < rows.length; b++) {
+      if (a === b || a === k || b === k) continue;
+      const A = rows[a].value, B = rows[b].value;
+      if (near(A - B, v) && near(A + B, x)) return tr("Du hast addiert. Hier musst du abziehen.");
+      if (near(A + B, v) && near(A - B, x)) return tr("Du hast abgezogen. Hier musst du addieren.");
+    }
+    if (v !== 0 && x !== 0 && Math.sign(x) === Math.sign(v)) {
+      const q = x / v, inv = v / x;
+      for (const [rat, w] of [[q, "so groß"], [inv, "so klein"]]) {
+        const n = Math.round(rat);
+        if (n >= 2 && n <= 12 && Math.abs(rat - n) / n < 0.005) return tr("Dein Wert ist genau {n}-mal {w}. Falscher Faktor?", { n, w: tr(w) });
+      }
+    }
+    if (Math.abs(x - v) <= (dec > 0 ? 0.02 : 1.0001)) return tr("Fast richtig. Prüfe die Rundung (auf {d} Stellen).", { d: dec });
+    if (v !== 0 && Math.sign(x) === Math.sign(v)) return tr(Math.abs(x) > Math.abs(v) ? "Dein Wert ist zu groß. Rechne die Zeile nochmal Schritt für Schritt." : "Dein Wert ist zu klein. Rechne die Zeile nochmal Schritt für Schritt.");
+    return null;
+  }
+  /* Beschriftung der Rechenzeile. Profi-Modus („Formel ausblenden“): Rechenweg in Klammern und vor dem Pfeil weglassen. */
+  function calcLabel(r, profi) {
+    if (!profi) return r.label;
+    let t = r.label.includes("→") ? r.label.split("→").slice(1).join("→") : r.label;
+    t = t.replace(/\s*\([^)]*[×÷+−*\/=][^)]*\)/g, "").trim();
+    return t || r.label;
+  }
+  const hasFormula = (r) => calcLabel(r, true) !== r.label;
   const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   const cardsTopic = () => {
     for (const s of allSubjects()) for (const t of s.topics) if (t.steps.length && t.steps.every((x) => x.type === "cards")) return { s, t };
@@ -1705,18 +1748,29 @@
         ${step.case ? `<div class="win case"><div class="bar"><span class="d"></span>${tr("Fall")}<span class="r">${tr("Angaben")}</span></div><div class="body">${step.case}</div></div>` : ""}
         <div class="calc">
           <div class="bar"><span class="d"></span>${tr("Rechenschema")}<span class="r">${tr("{n} Felder", { n: rows.length })}</span></div>
+          ${rows.some(hasFormula) ? `<button type="button" class="profi-sw" id="profi" role="switch" aria-checked="false"><span class="sw"></span>${tr("Formel ausblenden")}</button>` : ""}
           <div id="rows"></div>
         </div>
         <div id="out"></div>
       </div>`);
       const rowsBox = node.querySelector("#rows");
+      let profi = !!store.get("profi", false);   // „Formel ausblenden“ merkt sich der Browser
       const rowEls = rows.map((r, k) => {
         const el = h(`<button class="crow ${r.sum ? "sum" : ""} ${r.sep ? "sep" : ""}" type="button">
-          <span class="lbl">${esc(r.label)}</span><span class="cell" aria-label="${tr("Wert")}"></span></button>`);
+          <span class="lbl">${esc(calcLabel(r, profi))}</span><span class="cell" aria-label="${tr("Wert")}"></span></button>`);
         el.onclick = () => { if (!locked) { active = k; paint(); } };
         rowsBox.append(el);
         return el;
       });
+
+      const sw = node.querySelector("#profi");
+      const paintProfi = () => {
+        if (!sw) return;
+        sw.setAttribute("aria-checked", String(profi));
+        rowEls.forEach((el, k) => { el.querySelector(".lbl").textContent = calcLabel(rows[k], profi); });
+      };
+      if (sw) sw.onclick = () => { profi = !profi; store.set("profi", profi); paintProfi(); };
+      paintProfi();
 
       const pad = h(`<div class="pad" role="group" aria-label="${tr("Zahlenfeld")}">
         ${["7", "8", "9"].map((d) => `<button data-k="${d}">${d}</button>`).join("")}<button class="fn" data-k="del" aria-label="${tr("Löschen")}">${ICON.del}</button>
@@ -1789,7 +1843,10 @@
             : `<span class="was">${show(vals[k])}</span>${r.signed ? signed(r.value, dec(r)) : num(r.value, dec(r))}`;
           rowEls[k].disabled = true;
           rowEls[k].classList.remove("active");
+          const tip = ok ? null : diagnoseCalc(x, k, rows, dec(r) ?? 2);
+          if (tip) rowEls[k].after(h(`<div class="diag" role="note"><b>${tr("Tipp")}:</b> ${esc(tip)}</div>`));
         });
+        sw && sw.remove();
         pad.remove();
         ctx.root.classList.remove("has-pad");
         cleanup && cleanup();
@@ -2807,21 +2864,23 @@
       const rows = [{ label: "Listenverkaufspreis (netto)", value: L / 100 }];
       const fac = (p) => (((100 - p) / 100).toFixed(2)).replace(".", ",");
       const div = (p) => (((100 + p) / 100).toFixed(2)).replace(".", ",");
-      rows.push({ label: `× ${fac(r)}  → Zielverkaufspreis`, value: Z / 100, sum: true });
-      rows.push({ label: `× ${fac(sk)}  → Barverkaufspreis`, value: B / 100, sum: true });
+      /* typische Fehlrechnungen je Zeile, damit das Feedback sie benennen kann (Werte in €) */
+      const dg = (prevC, wrongC, hint) => ({ value: Math.round(wrongC) / 100, hint });
+      rows.push({ label: `× ${fac(r)}  → Zielverkaufspreis`, value: Z / 100, sum: true, diag: [dg(L, L / ((100 - r) / 100), "Hier malnehmen, nicht teilen: Der Rabatt steckt schon im Preis."), dg(L, L * (100 + r) / 100, "Der Rabatt wird abgezogen: Faktor 100 % − Rabatt, nicht 100 % + Rabatt.")] });
+      rows.push({ label: `× ${fac(sk)}  → Barverkaufspreis`, value: B / 100, sum: true, diag: [dg(Z, Z / ((100 - sk) / 100), "Hier malnehmen, nicht teilen: Das Skonto steckt schon im Preis."), dg(Z, Z * (100 + sk) / 100, "Das Skonto wird abgezogen: Faktor 100 % − Skonto.")] });
       let ans = B, ansName = "Barverkaufspreis", wrong, sentence, hints, caseTxt;
       const cond = [`<b>Kundenrabatt:</b> ${r} %`, `<b>Kundenskonto:</b> ${sk} %`];
       if (level >= 2) {
-        rows.push({ label: `÷ ${div(g)}  → Selbstkosten`, value: S / 100, sum: true });
-        rows.push({ label: `÷ ${div(k)}  → Bezugspreis (höchstens)`, value: Bz / 100, sum: true });
+        rows.push({ label: `÷ ${div(g)}  → Selbstkosten`, value: S / 100, sum: true, diag: [dg(B, B * (100 - g) / 100, "Aufschläge rechnest du rückwärts durch Teilen, nicht durch Abziehen der Prozente."), dg(B, B * (100 + g) / 100, "Rückwärts wird geteilt (÷ 1 + Prozentsatz), nicht malgenommen.")] });
+        rows.push({ label: `÷ ${div(k)}  → Bezugspreis (höchstens)`, value: Bz / 100, sum: true, diag: [dg(S, S * (100 - k) / 100, "Gemeinkosten sind ein Aufschlag: rückwärts teilen, nicht Prozente abziehen."), dg(S, S * (100 + k) / 100, "Rückwärts wird geteilt (÷ 1 + Prozentsatz), nicht malgenommen.")] });
         cond.push(`<b>Gewinnaufschlag:</b> ${g} %`, `<b>Gemeinkosten:</b> ${k} %`);
         ans = Bz; ansName = "Bezugspreis";
       }
       if (level === 3) {
         rows[rows.length - 1].label = `÷ ${div(k)}  → Bezugspreis`;
-        rows.push({ label: `− ${f2(E.bk)} € Bezugskosten  → Bareinkaufspreis`, value: E.BE / 100, sum: true });
-        rows.push({ label: `÷ ${fac(E.sl)}  → Zieleinkaufspreis`, value: E.ZE / 100, sum: true });
-        rows.push({ label: `÷ ${fac(E.rl)}  → Listeneinkaufspreis (höchstens)`, value: E.LE / 100, sum: true });
+        rows.push({ label: `− ${f2(E.bk)} € Bezugskosten  → Bareinkaufspreis`, value: E.BE / 100, sum: true, diag: [dg(Bz, Bz + E.bk, "Rückwärts werden die Bezugskosten abgezogen, nicht addiert.")] });
+        rows.push({ label: `÷ ${fac(E.sl)}  → Zieleinkaufspreis`, value: E.ZE / 100, sum: true, diag: [dg(E.BE, E.BE * (100 - E.sl) / 100, "Das Lieferantenskonto rechnest du rückwärts durch Teilen (÷ Faktor), nicht mit Malnehmen.")] });
+        rows.push({ label: `÷ ${fac(E.rl)}  → Listeneinkaufspreis (höchstens)`, value: E.LE / 100, sum: true, diag: [dg(E.ZE, E.ZE * (100 - E.rl) / 100, "Den Lieferantenrabatt rechnest du rückwärts durch Teilen (÷ Faktor), nicht mit Malnehmen.")] });
         cond.push(`<b>Bezugskosten:</b> ${cent(E.bk)}`, `<b>Lieferantenskonto:</b> ${E.sl} %`, `<b>Lieferantenrabatt:</b> ${E.rl} %`);
         ans = E.LE; ansName = "Listeneinkaufspreis";
       }
