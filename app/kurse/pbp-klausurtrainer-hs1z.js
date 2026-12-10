@@ -1112,12 +1112,12 @@ LERNRAUM.subjects.push({
   id: "pbp-klausurtrainer-hs1z",
   fach: "PBP",
   added: "2026-12-09",
-  name: "Klausur-Trainer",
+  name: "Klausur-Trainer · Stellenanzeige & Eignung",
   course: "PBP · HS1Z",
   glyph: "K",
   color: "#F386A1",
   company: "Technik-Markt Rhein-Ruhr GmbH",
-  description: "Klausurtraining Personalbeschaffung, Stellenanzeigen und Bewerbungseignung für die HS1Z: Merkblatt, Training zu A1–A8, Lernkarten, geführte Probeklausur mit Erklärungen und Klausur-Simulation mit wechselnden Fällen (40 Punkte, 45 Minuten).",
+  description: "Aktueller Klausur-Trainer (HS1Z · 40 Punkte, 45 Min.): Personalbeschaffung, Stellenanzeigen und Bewerbungseignung – Merkblatt, Training A1–A8, Lernkarten, geführte Probeklausur und Simulation.",
   topics: [
 
     /* ---------------------------------------------------------- */

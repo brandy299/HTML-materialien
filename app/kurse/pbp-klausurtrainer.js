@@ -312,12 +312,12 @@ LERNRAUM.subjects.push({
   id: "pbp-klausurtrainer",
   fach: "PBP",
   added: "2026-11-30",
-  name: "Klausur-Trainer",
+  name: "Klausur-Trainer · Lebenslauf & Anschreiben",
   course: "PBP · HS1X",
   glyph: "K",
   color: "#F386A1",
   company: "Elektro & Technik Ruhr GmbH",
-  description: "Klausurtraining Personalbeschaffung und Bewerbung für die HS1X: Merkblatt, Training zu A1–A6, Lernkarten, geführte Probeklausur und Klausur-Simulation mit wechselnden Fällen (30 Punkte, 45 Minuten).",
+  description: "Klausur-Trainer für die HS1X (30 Punkte, 45 Min.): Personalbeschaffung, Stellenanzeigen, Lebenslauf und Anschreiben – Merkblatt, Training A1–A6, Lernkarten, geführte Probeklausur und Simulation.",
   topics: [
 
     /* ---------------------------------------------------------- */
