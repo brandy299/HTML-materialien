@@ -2029,7 +2029,16 @@
       function paint() {
         rowEls.forEach((el, k) => {
           el.classList.toggle("active", k === active && !locked);
-          if (k === active && !locked && el.isConnected) el.scrollIntoView({ block: "nearest", behavior: reduced() ? "auto" : "smooth" });
+          if (k === active && !locked && el.isConnected) {
+            /* nach dem Layout messen (Prüfen-Knopf kommt erst danach in die Leiste), damit das aktive Feld nie hinter dem Zahlenfeld liegt */
+            requestAnimationFrame(() => {
+              if (!el.isConnected) return;
+              const dh = (ctx.dock.closest(".dock") || ctx.dock).offsetHeight;
+              ctx.root.style.paddingBottom = (dh + 40) + "px";
+              el.style.scrollMarginBottom = (dh + 16) + "px";
+              el.scrollIntoView({ block: "nearest", behavior: reduced() ? "auto" : "smooth" });
+            });
+          }
           if (!locked) el.querySelector(".cell").textContent = show(vals[k]);
         });
         const n = vals.filter((x) => x !== "" && x !== "-").length;
