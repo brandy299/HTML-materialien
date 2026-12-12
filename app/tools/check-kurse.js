@@ -91,6 +91,13 @@ function checkStep(where, st, topic) {
       if (!Array.isArray(st.slides) || !st.slides.length) err(where, "slides ist leer");
       else st.slides.forEach((sl, k) => {
         if (!str(sl.title)) err(`${where} Folie ${k + 1}`, "Folie ohne title");
+        /* Lesbarkeit (Zielgruppe: niedriges Leseniveau): lange Sätze melden – nur Hinweis, kein Fehler */
+        {
+          const plain = String(sl.body || "").replace(/<figure class="dia[\s\S]*?<\/figure>/g, " ").replace(/<\/(li|p|dd|dt|h\d|td|div)>|<br\s*\/?>/gi, ". ").replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/gi, " ");
+          const sents = plain.split(/(?<=[.!?:])\s+/).map((x) => x.trim().split(/\s+/).filter((w) => /[A-Za-zÄÖÜäöüß]/.test(w)).length).filter(Boolean);
+          const long = sents.filter((n) => n > 25).length, avg = sents.length ? sents.reduce((a, b) => a + b, 0) / sents.length : 0;
+          if (sents.length >= 2 && (avg > 16 || long >= 2)) warn(`${where} Folie ${k + 1}`, `Lesbarkeit: Ø ${avg.toFixed(0)} Wörter pro Satz, ${long} Sätze über 25 Wörter – Ziel: kurze Sätze (≤ 15 Wörter)`);
+        }
         if (/<(svg|img|canvas)\b/i.test(String(sl.body || "").replace(/<figure class="dia[\s\S]*?<\/figure>/g, ""))) warn(`${where} Folie ${k + 1}`, "eigene Grafik – bitte die Bausteine zeitstrahl() / ablauf() / sechseck() nutzen oder ein Issue mit Label design anlegen");
       });
       break;
