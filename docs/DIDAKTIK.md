@@ -53,7 +53,7 @@ Jede Zeile: Entscheidung, Grund, Quelle, wie sicher der Grund ist (**belegt** = 
 | 7 | **Lernkarten, Endlos-Training, Klausurtrainer, Live-Quiz** | Abrufübungen (Dunlosky et al. 2013, gelesen; Roediger & Karpicke 2006, Quelle gefunden) | belegt |
 | 8 | **Fehler-Stapel „Deine Baustellen“** | Falsch Gelöstes gezielt wiederholen. Bündelt Abruf auf das, was fehlt. | plausibel |
 | 9 | **Gemischte Aufgaben im Endlos-Training** | Abwechselndes Üben („Interleaving“) verbessert die Unterscheidung von Aufgabentypen (Rohrer & Taylor 2007, Quelle gefunden) | belegt (v. a. Mathe) |
-| 10 | **Kann-Liste** mit drei Stufen | Selbsteinschätzung fördert Planung und Selbstkontrolle (Zimmerman 2002 †). Offen: Abgleich mit dem Ergebnis. | plausibel |
+| 10 | **Keine Kann-Liste mehr** (entfernt am 12.12.2026) | Entscheidung der Lehrkraft: Wird nach ihrer Beobachtung nicht genutzt. Die Selbsteinschätzung (Zimmerman 2002 †) ist damit vorerst kein Teil der Plattform. Ersatz für Rückmeldung zum Stand: Abschluss nennt die schwächste Aufgabe (Zeile 4), Fehler-Stapel (Zeile 8). | Entscheidung |
 | 11 | **„Meine Klasse“ filtert die Startseite** | Weniger unnötige Auswahl am Anfang (Cognitive Load). Anlass war „zu viel auf einmal“ (Lehrkraft, 6.11.2026). Seit 12.12.2026 ist „Alle Fächer“ ohne Klasse eingeklappt. | Entscheidung / plausibel |
 | 12 | **Zahlenfeld statt Systemtastatur**, aktives Feld bleibt sichtbar | Keine Umschaltung der Tastatur, Komma und Vorzeichen sofort da. Das aktive Feld darf nicht verdeckt werden, sonst muss man sich Werte merken. Quellen, die man nur gemeinsam verstehen kann, sollten zusammen sichtbar sein. Integriert Dargebotenes schlug getrennte Quellen deutlich, Voraussetzung: beide Quellen sind nötig (Split-Attention-Effekt, Sweller et al. 2011, Kap. 9, S. 127–128, gelesen). | belegt (Theorie), Übertragung plausibel |
 | 13 | **Grotesk für Sätze, Mono nur für Labels**, ≥ 13 px, Kontrast ≥ 4,5:1 | Lesbarkeit bei niedrigem Leseniveau. Kontrast nach WCAG 2.1, Erfolgskriterium 1.4.3 (W3C †). Das Richtig-Grün wurde abgedunkelt (4,1 → 5,4:1). | belegt (Norm) |
@@ -73,7 +73,7 @@ Jede Zeile: Entscheidung, Grund, Quelle, wie sicher der Grund ist (**belegt** = 
 - **Begriff mit Vorsicht:** Das Buch selbst hält „germane cognitive load“ für einen unglücklichen Begriff, weil er nicht vom Material auferlegt wird (S. 57). Wir verwenden ihn nicht.
 - **Annahme für unsere Gruppe:** Dass diese Befunde für Berufsschüler/innen am Handy genauso gelten. Die meisten Studien stammen aus Hochschule oder Allgemeinbildung.
 - **Zur Vorsicht:** Effektstärken aus Hattie-Überblicken werden methodisch kritisiert. Wir nutzen von Hattie & Timperley nur das **Modell** (drei Fragen, vier Ebenen), keine Zahlen.
-- **Noch nicht umgesetzt:** feste Wiederholung nach 1, 3 und 7 Tagen (Spacing), schrittweises Ausblenden von Hilfen (Fading), Kann-Liste auch am Themenanfang.
+- **Noch nicht umgesetzt:** feste Wiederholung nach 1, 3 und 7 Tagen (Spacing), schrittweises Ausblenden von Hilfen (Fading).
 
 ---
 

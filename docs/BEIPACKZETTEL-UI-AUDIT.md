@@ -14,6 +14,7 @@ Begleitende Dokumente: Bericht „Lernraum: UI-Audit mit Didaktik-Bezug“ (Arti
 | 4 | Zahlenfeld: aktives Rechenfeld bleibt immer über dem Zahlenfeld sichtbar. | Kein Hin- und Herscrollen mehr beim Rechnen. |
 | 5 | Abschluss-Bildschirm nennt die schwächste Aufgabe. | „Wie geht es weiter?“ statt nur Prozentzahl. |
 | 6 | Rückmeldung (richtig/falsch) wird für Screenreader angesagt. | Barrierefreiheit. Für alle anderen unsichtbar. |
+| 8 | **Kann-Listen komplett entfernt** (52 Stück in 11 Kursen, jeweils letzter Schritt eines Themas; Wunsch yb). Hilfe erklärt sie nicht mehr, Agent-Anleitung und README sagen „nicht mehr verwenden“. | Ein Schritt weniger pro Thema. Alter Fortschritt bleibt gültig: Einträge über die Schrittzahl hinaus zählen nicht mehr mit (getestet mit altem 7/7-Stand → zeigt 6/6). |
 
 Bewusst **nicht** geändert: Quiz mit Antwort wählen und dann Prüfen (doppelte Bestätigung bleibt, Entscheidung yb 12.12.2026).
 
@@ -61,7 +62,6 @@ Der ganze Pull Request lässt sich auf GitHub mit „Revert“ zurücknehmen.
 
 - Klassenwahl direkt im Willkommensbildschirm.
 - Feste Wiederholung nach 1/3/7 Tagen („Heute wiederholen“).
-- Kann-Liste auch am Themenanfang, Abgleich mit dem Ergebnis.
 - Lesbarkeits-Check für Kurstexte, Fading in der Agent-Anleitung.
 - Live-Quiz (eigenes Repo): Platzhalter im Raumcode-Feld, weißer Streifen unter der Kartenleiste.
 - Englisch-Hub: Sprungnavigation, Touch-Ziele der Römisch-Ziffern.

@@ -658,18 +658,6 @@ LERNRAUM.subjects.push({
           text: "Eine Stellungnahme beginnt mit {*einer These|einer Frage}. Danach folgen {*zwei Argumente mit Beispiel|zwei Behauptungen ohne Beispiel}. Wichtig ist außerdem {*ein Gegenargument|kein Gegenargument}. Das Fazit nennt {*ein Ziel und ein Leitbild|nur eine Zahl}.",
           explain: "Diese vier Bausteine machen aus einer Meinung eine begründete Stellungnahme. Ob du Text A oder B zustimmst, ist offen — die Begründung muss schlüssig sein."
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann die sechs Ziele des magischen Sechsecks nennen.",
-            "Ich kann jedem Ziel eine Kennzahl zuordnen.",
-            "Ich kann die Abgabenquote und den SV-Anteil berechnen.",
-            "Ich kann einem Fall Harmonie oder Konflikt zuordnen.",
-            "Ich kann die drei Gerechtigkeitsleitbilder unterscheiden.",
-            "Ich kann eine Stellungnahme mit These, Argumenten, Gegenargument und Fazit schreiben."
-          ]
-        }
       ]
     },
 

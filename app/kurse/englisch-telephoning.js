@@ -131,15 +131,6 @@ LERNRAUM.subjects.push({
           text: "Good morning. {*This is|Here is|I am being} Jenny Meier from Dr Kiesbauer’s surgery in Düsseldorf. {*Could I speak|I want|I need} to Mr Wilkinson, please? … Thank you. Could you {*ask him to call me back|say him to call me|order him to ring} at three in the afternoon, British time, please?",
           explain: "Höflich: “This is …”, “Could I speak to …?” und “Could you ask him to call me back …?”"
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann höfliche und unhöfliche Formulierungen am Telefon unterscheiden.",
-            "Ich kenne die wichtigsten Golden Rules am Telefon.",
-            "Ich kann Jennys unhöflichen Anruf höflich korrigieren."
-          ]
-        }
       ]
     },
 
@@ -280,15 +271,6 @@ LERNRAUM.subjects.push({
           text: "{*May I|Must I|Do I} ask who I am speaking with, please? … I’m sorry, I {*didn’t catch|didn’t caught|do not catch} that because of the bad connection. … Thank you very much for your help. You’ve been {*most helpful|very laughable|too late}.",
           explain: "“May I ask …?”, “I didn’t catch that.” und “You’ve been most helpful.” sind feste höfliche Wendungen."
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann ein Telefonat eröffnen (begrüßen, vorstellen).",
-            "Ich kann nach einer Person fragen und eine Nachricht aufnehmen.",
-            "Ich kann mich für Hilfe bedanken und das Gespräch freundlich beenden."
-          ]
-        }
       ]
     },
 
@@ -398,15 +380,6 @@ LERNRAUM.subjects.push({
           text: "Spell the name “Carter” with the telephone alphabet: {*C for Charlie|C for Cat|C for Cola} – A for Alpha – R for Romeo – T for Tango – E for Echo – R for Romeo. … Dictate the number 0201 5684: oh – two – oh – one – {*five|fifty} – six – eight – {*four|forty}.",
           explain: "Im Code: “C for Charlie”. Nummern Ziffer für Ziffer: five, four (nicht fifty, forty)."
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann Namen mit dem Telefonier-Alphabet buchstabieren.",
-            "Ich kann Telefonnummern Ziffer für Ziffer diktieren.",
-            "Ich kann eine E-Mail-Adresse mit dot und at ansagen."
-          ]
-        }
       ]
     },
 
@@ -539,15 +512,6 @@ LERNRAUM.subjects.push({
           text: "I’m calling about Dr Kiesbauer’s appointment with Mr Wilkinson. I’m afraid he has to {*change|stop|break} it. Could we {*make it|take it|give it} 11:30? {*Would that|Does that|Can that} be possible for Mr Wilkinson?",
           explain: "Höflich verschieben: “I’m afraid …”, “Could we make it …?”, “Would that be possible?”"
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann ein Datum schreiben und sprechen (12 May 2015 · the sixth of July).",
-            "Ich kann Uhrzeiten in der Lang- und Kurzform sagen.",
-            "Ich kenne den Unterschied zwischen „half three“ und „halb drei“."
-          ]
-        }
       ]
     },
 
@@ -644,15 +608,6 @@ LERNRAUM.subjects.push({
           text: "It was {*nice|nicely|heavy} talking to you. Thank you for your {*help|money|phone}. I {*wish|want|must} you a nice day. Goodbye.",
           explain: "Höflicher Schluss: “It was nice talking to you.” · “Thank you for your help.” · “I wish you a nice day.”"
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann ein vollständiges Telefongespräch auf Englisch führen.",
-            "Ich kann höflich um eine Nachricht und einen Rückruf bitten.",
-            "Ich kann das Gespräch freundlich beenden."
-          ]
-        }
       ]
     },
 
@@ -776,15 +731,6 @@ LERNRAUM.subjects.push({
           text: "Good morning. {*This is|Here is|It is} Sandra Berger from Dr Kiesbauer’s surgery in Düsseldorf. {*I’d like to book|I book|I want book} a single room for my boss. {*Is breakfast included|Breakfast is included|Includes breakfast} in the price?",
           explain: "Höflich buchen: “This is …”, “I’d like to book …”, “Is breakfast included …?”"
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann ein Hotelzimmer am Telefon buchen.",
-            "Ich kenne das wichtigste Hotel-Vokabular (rate, en suite, confirmation).",
-            "Ich kann nach Preisen, Extras und einer Bestätigung fragen."
-          ]
-        }
       ]
     },
 

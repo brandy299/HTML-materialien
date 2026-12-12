@@ -342,16 +342,6 @@ LERNRAUM.subjects.push({
             }
           ]
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann den Personalbedarf mit dem Rechenschema berechnen.",
-            "Ich kann mein Ergebnis in eigenen Worten erklären.",
-            "Ich kann Ersatzbedarf und Neubedarf unterscheiden.",
-            "Ich kann begründet entscheiden, wie ein Unternehmen den Bedarf deckt."
-          ]
-        }
       ]
     },
 

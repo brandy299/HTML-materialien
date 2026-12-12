@@ -170,16 +170,6 @@ LERNRAUM.subjects.push({
           hints: ["Zwei Seiten: Zu teuer verliert Kundschaft, zu billig macht Verlust.", "Die Untergrenze ist das, was die Mediaworld mindestens decken muss."],
           explain: "Guter Antwortsatz: Entscheidung nennen → zwei Argumente (Kundschaft wandert ab / Kosten nicht gedeckt) → Spielraum zwischen Untergrenze und Obergrenze."
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann betriebsinterne und betriebsexterne Einflussgrößen unterscheiden.",
-            "Ich kann die drei Grundrichtungen der Preisbildung erklären.",
-            "Ich kann einen Fall der richtigen Grundrichtung zuordnen.",
-            "Ich kann eine Preisentscheidung mit Argumenten beurteilen."
-          ]
-        }
       ]
     },
 
@@ -299,17 +289,6 @@ LERNRAUM.subjects.push({
           hints: ["Der Faktor enthält den Bezugspreis (1,00) schon mit.", "Faktor − 1 ergibt den Zuschlag als Dezimalzahl."],
           explain: "Faktor = 1 + Zuschlag ÷ 100. Darum gehört zu 160 % Zuschlag der Faktor 2,60."
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann den Kalkulationszuschlag aus BP und LVP berechnen.",
-            "Ich kann den Kalkulationsfaktor berechnen.",
-            "Ich kann Zuschlag und Faktor ineinander umrechnen.",
-            "Ich kann mit dem Faktor einen Listenverkaufspreis berechnen.",
-            "Ich kann eine Preisentscheidung mit Zuschlag und Faktor beurteilen."
-          ]
-        }
       ]
     },
 
@@ -446,16 +425,6 @@ LERNRAUM.subjects.push({
           hints: ["Vergleiche den Gewinn bisher und neu.", "Denk an die Break-even-Menge."],
           explain: "Guter Antwortsatz: Aussage bewerten → Zahlen nennen → Regel: Gewinn zählt, nicht Umsatz."
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann den Preis-Absatz-Zusammenhang erklären.",
-            "Ich kann Umsatz und Gewinn bei zwei Preisen vergleichen.",
-            "Ich kann die Break-even-Menge berechnen.",
-            "Ich kann Preisoptionen im Wettbewerb beurteilen."
-          ]
-        }
       ]
     },
 
@@ -572,16 +541,6 @@ LERNRAUM.subjects.push({
           hints: ["Rechne beide Angebote auf 100 ml um: 19,99 ÷ 5.", "Welches Angebot ist pro 100 ml günstiger?"],
           explain: "Der Handel hat etwas mehr Aufwand, die Kundschaft aber mehr Transparenz."
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann den Unterschied zwischen Netto- und Endpreis erklären.",
-            "Ich kann die Pflichtangaben eines Preisschilds nennen.",
-            "Ich kann einen Grundpreis berechnen.",
-            "Ich kann ein fehlerhaftes Preisschild erkennen und korrigieren."
-          ]
-        }
       ]
     },
 
@@ -732,16 +691,6 @@ LERNRAUM.subjects.push({
           hints: ["Zwei Seiten: zu teuer verliert Kundschaft, zu billig macht Verlust.", "Die Untergrenze sind die Selbstkosten."],
           explain: "Guter Antwortsatz: Richtung nennen → Wettbewerbspreis nennen → Untergrenze Kosten → Spielraum durch die Zahlungsbereitschaft."
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann betriebsinterne und betriebsexterne Einflussgrößen unterscheiden.",
-            "Ich kann die drei Grundrichtungen der Preisbildung nennen.",
-            "Ich kann einen Fall der richtigen Grundrichtung zuordnen.",
-            "Ich kann erklären, warum der Preis einen Spielraum hat."
-          ]
-        }
       ]
     },
 
@@ -883,16 +832,6 @@ LERNRAUM.subjects.push({
           hints: ["Vergleiche 699,00 € mit 620,00 € und 749,00 €.", "Zwischen den beiden Grenzen liegt der Spielraum."],
           explain: "Guter Antwortsatz: beide Grenzen nennen → Lage des Preises → Bedeutung der Zahlungsbereitschaft."
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann die drei Grundrichtungen an Beispielen erklären.",
-            "Ich kann typische Fehler bei den Einflussgrößen erkennen.",
-            "Ich kann den Preis-Spielraum berechnen.",
-            "Ich kann einen Preis mit Untergrenze und Obergrenze beurteilen."
-          ]
-        }
       ]
     },
 
@@ -1070,16 +1009,6 @@ LERNRAUM.subjects.push({
           hints: ["Vergleiche die beiden Bezugspreise aus A3.", "Der Listenpreis allein sagt nicht, welches Angebot günstiger ist."],
           explain: "Guter Antwortsatz: Vorteil nennen → Grund beim Rabatt nennen → auf den Bezugspreis verweisen."
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann den Bezugspreis in drei Stufen berechnen.",
-            "Ich kann erklären, warum Skonto vom Zieleinkaufspreis gerechnet wird.",
-            "Ich kann Bezugskosten von Gemeinkosten unterscheiden.",
-            "Ich kann zwei Angebote über den Bezugspreis vergleichen."
-          ]
-        }
       ]
     },
 
@@ -1266,16 +1195,6 @@ LERNRAUM.subjects.push({
           hints: ["Der Listenverkaufspreis steht in der letzten Zeile des Schemas.", "Nach den Selbstkosten kommen Gewinn, Skonto und Rabatt."],
           explain: "Guter Antwortsatz: Ergebnis nennen → Aufbau der Kalkulation in der richtigen Reihenfolge erklären."
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann den Listenverkaufspreis Schritt für Schritt berechnen.",
-            "Ich kann Skonto und Rabatt richtig hochrechnen.",
-            "Ich kann Zuschlag und Faktor berechnen.",
-            "Ich kann erklären, warum der Listenverkaufspreis über den Selbstkosten liegt."
-          ]
-        }
       ]
     },
 
@@ -1436,16 +1355,6 @@ LERNRAUM.subjects.push({
           hints: ["Vergleiche 120,00 € mit 109,00 €.", "Die Untergrenze sind die Selbstkosten, nicht der Wettbewerbspreis."],
           explain: "Gute Empfehlung: Richtung nennen → Wettbewerbspreis vergleichen → Folge für die Kundschaft → Untergrenze Kosten."
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann einen berechneten Preis mit dem Wettbewerb vergleichen.",
-            "Ich kann Untergrenze und Obergrenze bestimmen.",
-            "Ich kann Maßnahmen den drei Grundrichtungen zuordnen.",
-            "Ich kann eine Preisempfehlung mit Zahlen begründen."
-          ]
-        }
       ]
     },
 

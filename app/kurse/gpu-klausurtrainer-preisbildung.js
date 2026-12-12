@@ -154,11 +154,6 @@ LERNRAUM.subjects.push({
             }
           ]
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: ["Ich kann die drei Grundrichtungen erkennen.", "Ich kann Signalwörter in Aussagen finden."]
-        }
       ]
     },
 
@@ -266,11 +261,6 @@ LERNRAUM.subjects.push({
           hints: ["Maus: 16,00 × 1,25.", "Monitor: 180,00 ÷ 1,20.", "Faktor 1,25: 1 abziehen, mal 100."],
           result: "Maus 20,00 € · Monitor 150,00 € · Zuschlag 25 %."
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: ["Ich kann Zuschlag und Faktor ineinander umrechnen.", "Ich kann vorwärts rechnen: Bezugspreis × Faktor.", "Ich kann rückwärts rechnen: Verkaufspreis ÷ Faktor."]
-        }
       ]
     },
 
@@ -367,11 +357,6 @@ LERNRAUM.subjects.push({
           hints: ["Alt: (30 − 20) × 40. Neu: (27 − 20) × 50.", "400 ÷ 7 = 57,14. Aufrunden."],
           result: "Lohnt sich nicht (350 € < 400 €). Es müssten mindestens 58 Stück sein."
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: ["Ich kann Umsatz, Stückgewinn und Gesamtgewinn berechnen.", "Ich kann über eine Preissenkung entscheiden und mit dem Gewinn begründen.", "Ich kann die Mindestmenge ausrechnen."]
-        }
       ]
     },
 
@@ -467,11 +452,6 @@ LERNRAUM.subjects.push({
           hints: ["250 ml: 4-mal in 1 Liter.", "500 g: 2-mal in 1 kg."],
           result: "Shampoo 10,00 € je Liter, Reis 3,60 € je kg."
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: ["Ich kann Preisschilder prüfen.", "Ich weiß, wann ein Grundpreis nötig ist.", "Ich kann Grundpreise je Liter und je kg berechnen."]
-        }
       ]
     },
 

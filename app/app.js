@@ -29,7 +29,7 @@
     complete(s, t, i, score) { const p = this.of(s, t); p.done = { ...p.done, [i]: score || true }; p.last = i; this.save(s, t, p); },
     touch(s, t, i) { const p = this.of(s, t); p.last = i; this.save(s, t, p); },
     uncomplete(s, t, i) { const p = this.of(s, t); if (p.done) delete p.done[i]; this.save(s, t, p); },
-    count(s, t) { return Object.keys(this.of(s.id, t.id).done).length; },
+    count(s, t) { return Object.keys(this.of(s.id, t.id).done).filter((k) => +k < t.steps.length).length; },   // alte Einträge (z. B. entfernte Kann-Liste) zählen nicht mit
     ratio(s, t) { return t.steps.length ? this.count(s, t) / t.steps.length : 0; },
     score(s, t) {
       let c = 0, n = 0;
@@ -329,7 +329,6 @@
     cloze: "Tippe zuerst eine Lücke an und dann das passende Wort unten. Einige Wörter passen nirgends.",
     calc: "Tippe ein Feld an und gib die Zahl über das Zahlenfeld ein. Mit ± machst du eine Zahl negativ, mit ↓ springst du ins nächste Feld.",
     cards: "Überlege dir die Antwort, dann tippe zum Umdrehen. Ehrlich bleiben: „Nochmal“ legt die Karte nach hinten.",
-    selfcheck: "Tippe jede Aussage so oft an, bis sie zu dir passt: leer = noch unsicher, halb = geht so, voll = sitzt.",
     link: "Das Material öffnet sich in einem neuen Tab. Komm danach zurück und tippe auf „Erledigt“.",
     video: "Tippe auf Start. Mit „Szene“ links und rechts springst du eine Szene zurück oder vor (oder tippe links/rechts ins Bild), in die Mitte für Pause. „Text“ zeigt alles zum Lesen.",
     sentence: "Tippe eine Lücke an und wähle unten den passenden Baustein. So entsteht Schritt für Schritt ein vollständiger Antwortsatz.",

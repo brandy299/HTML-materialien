@@ -138,7 +138,7 @@ Angezeigt werden die Lösungen mit festen Nachkommastellen (`decimals`, oder pro
 Für den Personalbedarf gibt es die Abkürzung `bedarfRows(ist, abgaenge, zugaenge, soll)`
 (mit `{ split: true }` zusätzlich Ersatz- und Neubedarf, mit `{ klausur: true }` Klausur-Begriffe).
 
-**Kann-Liste** (Selbsteinschätzung ○ ◐ ●)
+**Kann-Liste** (Selbsteinschätzung ○ ◐ ●) – **seit 12.12.2026 aus allen Kursen entfernt, nicht mehr verwenden**
 ```js
 { type: "selfcheck", title: "Kann-Liste", items: ["Ich kann …", "Ich kann …"] }
 ```

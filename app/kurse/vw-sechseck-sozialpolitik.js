@@ -137,15 +137,6 @@ LERNRAUM.subjects.push({
           hints: ["„Magisch“ hat nichts mit Zauberei zu tun – es ist ein Bild dafür, dass etwas fast nicht geht.", "Wenn alle sechs Ziele zusammen nicht passen, muss man sich zwischen ihnen entscheiden."],
           explain: "Merksatz: Magisch heißt – nie sind alle sechs Ziele gleichzeitig optimal erreicht. Deshalb muss die Politik abwägen."
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann die sechs Ziele des magischen Sechsecks nennen.",
-            "Ich kann die Ziele in eigenen Worten erklären.",
-            "Ich kann Alltagssituationen den Zielen zuordnen."
-          ]
-        }
       ]
     },
 
@@ -285,15 +276,6 @@ LERNRAUM.subjects.push({
           hint: "Ziehe zuerst den alten Wert vom neuen Wert ab. Teile das Ergebnis durch den alten Wert und multipliziere mit 100.",
           result: "a) 2 % · b) 10 % · c) 2 %"
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann jedem Ziel eine Kennzahl zuordnen.",
-            "Ich kann erklären, wann ein Kennzahlenwert gut ist.",
-            "Ich kann eine Veränderung in Prozent berechnen."
-          ]
-        }
       ]
     },
 
@@ -398,15 +380,6 @@ LERNRAUM.subjects.push({
           hints: ["Beim Bau und am Rand der Autobahn entstehen Jobs.", "Mehr Verkehr bringt mehr Abgase und Flächenverbrauch."],
           explain: "Die Autobahn schafft Jobs (Vollbeschäftigung), aber mehr Verkehr und Abgase schaden dem Umwelt- und Klimaschutz. Ein Ziel wird besser, ein anderes schlechter – das ist ein Zielkonflikt."
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann eine Zielharmonie erklären.",
-            "Ich kann einen Zielkonflikt erklären.",
-            "Ich kann bei einer Maßnahme sagen, welches Ziel besser und welches schlechter wird."
-          ]
-        }
       ]
     },
 
@@ -503,15 +476,6 @@ LERNRAUM.subjects.push({
           hint: "Eine gute Stellungnahme: Position + betroffenes Ziel + Begründung + Kompromiss.",
           explain: "Beispiel: dafür – 400 Arbeitsplätze (Vollbeschäftigung) – Kompromiss: Solar aufs Dach und Ausgleichsflächen. Wichtig ist, dass Position und Begründung zusammenpassen."
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann betroffene Ziele in einem Fall erkennen.",
-            "Ich kann Pro- und Contra-Argumente abwägen.",
-            "Ich kann einen Kompromiss vorschlagen."
-          ]
-        }
       ]
     },
 
@@ -645,15 +609,6 @@ LERNRAUM.subjects.push({
           text: "Interaktives Modell: Segmente antippen, auseinanderziehen und die Abgabenquote sehen. Dazu ein Denkmodell zu Sicherheit und Gerechtigkeit.",
           href: "materialien/VW/Sozialpolitik/sozialpolitik-werkstatt.html"
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann Bruttoentgelt und Nettoentgelt unterscheiden.",
-            "Ich kann Steuer und Beitrag unterscheiden.",
-            "Ich kann Beispiele für Transferleistungen nennen."
-          ]
-        }
       ]
     },
 
@@ -793,15 +748,6 @@ LERNRAUM.subjects.push({
           text: "Fünf Versicherungszweige, Prinzipien, Beitragsrechner, Zielkonflikte und Selbsttest – als interaktives Poster.",
           href: "materialien/VW/Sozialpolitik/sozialpolitik-poster.html"
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann die Summe der Abzüge berechnen.",
-            "Ich kann die Abgabenquote berechnen.",
-            "Ich kann den Anteil der Sozialversicherung an den Abzügen berechnen."
-          ]
-        }
       ]
     },
 
@@ -886,15 +832,6 @@ LERNRAUM.subjects.push({
           hints: ["Bei Beiträgen bekommt man eine Gegenleistung, zum Beispiel Krankengeld oder Rente.", "Schulen und Straßen werden aus Steuern bezahlt."],
           explain: "Beiträge begründen Ansprüche. Steuern finanzieren Aufgaben für alle. Deshalb ist nicht jede Abgabe einfach weg."
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann soziale Sicherheit und soziale Gerechtigkeit unterscheiden.",
-            "Ich kann erklären, was Umverteilung ist.",
-            "Ich kann Maßnahmen den beiden Zielen zuordnen."
-          ]
-        }
       ]
     },
 
@@ -1009,15 +946,6 @@ LERNRAUM.subjects.push({
           hints: ["Rente nach Beitragsjahren: Wer mehr einzahlt, bekommt mehr.", "Grundsicherung: Wer wenig hat, bekommt Hilfe."],
           explain: "Die Leitbilder widersprechen sich nicht grundsätzlich. Eine gerechte Sozialpolitik kombiniert sie, zum Beispiel Rente nach Beitragsjahren (Leistung) und Grundsicherung (Bedarf)."
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann die drei Gerechtigkeitsleitbilder erklären.",
-            "Ich kann Fälle den Leitbildern zuordnen.",
-            "Ich kann erklären, warum die Leitbilder ausbalanciert werden müssen."
-          ]
-        }
       ]
     },
 
@@ -1124,15 +1052,6 @@ LERNRAUM.subjects.push({
           hints: ["Position A: Der Sozialstaat schützt alle; hohe Einkommen tragen mehr.", "Ein gutes Gegenargument nennt eine Schwäche der eigenen Position – hier die möglichen Leistungsanreize."],
           explain: "Beispiel für Position A: starke Schultern tragen mehr; Gegenargument: Leistungsanreize können sinken; Ziel: gerechte Verteilung; Leitbild: Bedürfnisprinzip. Für Position B wären die Bausteine anders."
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann die beiden Positionen unterscheiden.",
-            "Ich kann Argumente den Positionen zuordnen.",
-            "Ich kann eine Stellungnahme mit These, Argumenten, Gegenargument und Fazit bauen."
-          ]
-        }
       ]
     },
 
@@ -1296,17 +1215,6 @@ LERNRAUM.subjects.push({
           text: "Das magische Sechseck hat {sechs} Ziele. Zwischen den Zielen gibt es {Zielharmonien} und Zielkonflikte. Ob eine Maßnahme hilft oder schadet, hängt von der {Maßnahme} ab. In Lenas Abrechnung sind {967,50} € Abzüge enthalten. Die Abgabenquote beträgt {32,25} %. Beiträge zur Sozialversicherung begründen einen {Anspruch}.",
           distractors: ["acht", "Rabatt", "Skonto"]
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann die sechs Ziele und ihre Kennzahlen nennen.",
-            "Ich kann Harmonien und Konflikte erklären.",
-            "Ich kann Lenas Abzüge und Quoten berechnen.",
-            "Ich kann die drei Gerechtigkeitsleitbilder unterscheiden.",
-            "Ich kann eine Stellungnahme begründet aufbauen."
-          ]
-        }
       ]
     }
 

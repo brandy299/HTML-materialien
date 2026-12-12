@@ -210,15 +210,6 @@ LERNRAUM.subjects.push({
             }
           ]
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann die fünf Blöcke des Lebenslaufs nennen.",
-            "Ich weiß, was unten im Lebenslauf steht.",
-            "Ich weiß, welche Angaben nicht hineingehören."
-          ]
-        }
       ]
     },
 
@@ -381,15 +372,6 @@ LERNRAUM.subjects.push({
           distractors: ["älteste", "Wochentag", "Hobby"],
           hints: ["Bei der Reihenfolge gilt: Das Neueste kommt zuerst.", "Eine Zeit wie 08/2019 enthält zwei Angaben: Monat und …"]
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich weiß, welcher Eintrag im Lebenslauf oben steht.",
-            "Ich kann Zeiten mit Monat und Jahr schreiben.",
-            "Ich kann erklären, was eine Lücke ist und was ich dann schreibe."
-          ]
-        }
       ]
     },
 
@@ -456,15 +438,6 @@ LERNRAUM.subjects.push({
             }
           ]
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann einen Lebenslauf in Word übersichtlich formatieren.",
-            "Ich weiß, warum ich eine einzige Schrift benutze.",
-            "Ich weiß, dass ich den Lebenslauf als PDF verschicke."
-          ]
-        }
       ]
     },
 
@@ -556,15 +529,6 @@ LERNRAUM.subjects.push({
             { front: "Seriös", back: "Ordentlich und vertrauenswürdig – z. B. eine E-Mail-Adresse mit deinem Namen." }
           ]
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich habe Muster und Vorlage angesehen.",
-            "Ich kann meinen eigenen Lebenslauf in der Vorlage schreiben.",
-            "Ich prüfe vor dem Versenden alle Punkte der Checkliste."
-          ]
-        }
       ]
     }
   ]

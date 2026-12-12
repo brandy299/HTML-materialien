@@ -143,16 +143,6 @@ LERNRAUM.subjects.push({
           hints: ["Was passiert mit Papier, wenn es zwei Tage draußen steht?", "Wohin gehört Ware, die nicht nass werden darf?"],
           explain: "Guter Antwortsatz: Urteil nennen, Folge für die Ware (nass, verschmutzt), Folge für das Unternehmen (Wertverlust), bessere Lösung (sofort einlagern)."
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann die Ziele der Lagerung nennen.",
-            "Ich kann Gefahren und passende Schutzmaßnahmen zuordnen.",
-            "Ich kann einen Wertverlust berechnen.",
-            "Ich kann ein falsches Vorgehen im Lager beurteilen."
-          ]
-        }
       ]
     },
 
@@ -317,15 +307,6 @@ LERNRAUM.subjects.push({
           hints: ["Warum spart man Zeit, wenn die Ware nah liegt?", "Bleibt am Kommissionierplatz unbegrenzt viel Platz?"],
           explain: "Vorteil: kurze Wege, schnelle Aufträge. Grenze: begrenzter Platz und die Sicherheitsregeln (schwer nach unten) gelten weiter."
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann Lagerarten und Lagerplätze unterscheiden.",
-            "Ich kann Lagergrundsätze sicher anwenden.",
-            "Ich kann ein Gesamtgewicht berechnen und die Belastung beurteilen."
-          ]
-        }
       ]
     },
 
@@ -466,15 +447,6 @@ LERNRAUM.subjects.push({
             }
           ]
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann Pflege- und Kontrollmaßnahmen nennen.",
-            "Ich kann FIFO und FEFO unterscheiden.",
-            "Ich kann Entnahmen und Restbestände berechnen."
-          ]
-        }
       ]
     },
 
@@ -623,15 +595,6 @@ LERNRAUM.subjects.push({
           hints: ["42 minus 40: Wie viele fehlen?", "Warum darf ein Fehlbestand nicht einfach verschwinden?"],
           explain: "Eine Differenz wird nicht überschrieben. Man sucht die Ursache (z. B. Fehlbuchung, Schwund) und meldet den Vorgang, damit der Fehler nicht wieder passiert."
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann Lagerprobleme priorisieren und begründen.",
-            "Ich kann die Belege des Warenverkehrs unterscheiden.",
-            "Ich kann eine Lagerkarte und einen Endbestand führen."
-          ]
-        }
       ]
     },
 
@@ -818,16 +781,6 @@ LERNRAUM.subjects.push({
           hints: ["Gehören die beiden Belege zu einer oder zu zwei Entnahmen?", "Ein Abgang zu viel: Ist der Bestand dann höher oder niedriger?"],
           explain: "Eine Entnahme darf nur einmal gebucht werden. Wird sie doppelt abgezogen, ist der Bestand zu niedrig."
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann Belege den Schritten im Warenverkehr zuordnen.",
-            "Ich kann eine Lagerkartei führen.",
-            "Ich kann Zugänge und Abgänge berechnen.",
-            "Ich kann erklären, warum die Rechnung keinen Bestand bucht."
-          ]
-        }
       ]
     },
 
