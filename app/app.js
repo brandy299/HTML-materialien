@@ -557,6 +557,7 @@
       <form style="margin-top:24px">
         <label class="field" for="n"><span>${tr("Wie heißt du?")}</span>
           <input class="input" id="n" name="n" autocomplete="given-name" placeholder="${tr("Vorname")}" maxlength="24" required></label>
+        ${!s && allKlassen().length ? `<div class="field" style="margin-top:18px"><span>${tr("In welcher Klasse bist du?")}</span><div id="wk" style="margin-top:8px"></div><p class="hint" style="margin-top:8px">${tr("Einmal tippen: Danach siehst du oben nur deine Kurse.")}</p></div>` : ""}
         <button class="btn block" style="margin-top:14px" type="submit">${tr("Los geht's")} ${ICON.arrow}</button>
         <button class="btn ghost block" style="margin-top:10px" type="button" id="guest">${tr("Ohne Namen weitermachen")}</button>
         <p class="hint">${LANG !== "de" ? tr("Die Aufgaben bleiben auf Deutsch – wie in deiner Prüfung.") : tr("Den Namen kannst du später unter „Ich“ ändern.")}</p>
@@ -565,6 +566,9 @@
     </main>`);
     dither(v.querySelector("canvas"));
     bindLang(v);
+    /* Klasse schon im Willkommensbildschirm wählen (optional): danach zeigt die Startseite sofort nur die eigenen Kurse */
+    const wk = v.querySelector("#wk");
+    if (wk) { const draw = () => wk.replaceChildren(klassePicker(draw)); draw(); }
     v.querySelector("form").addEventListener("submit", (e) => {
       e.preventDefault();
       const n = e.target.n.value.trim();
