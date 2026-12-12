@@ -1412,3 +1412,6 @@ body.sim-win { --sim-blue: #0067c0; --sim-blue-soft: #dbeafa; --sim-sel: #cce4f7
 .merk-more > summary::-webkit-details-marker { display: none; }
 .terms dd, .terms dt { overflow-wrap: anywhere; }
 .terms dt { max-width: 11em; }
+
+/* Lesbarkeit: Kurzbeschreibungen in Grotesk statt Schreibmaschinenschrift (Mono nur für Labels) */
+.topic-win .meta { font-family: var(--grot, "Archivo", system-ui, sans-serif); font-size: 14px; line-height: 1.45; }

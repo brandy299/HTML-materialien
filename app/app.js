@@ -884,7 +884,7 @@
       ${backupCard()}
       <input type="search" class="search-in" id="sq" placeholder="${esc(tr("Thema suchen …"))}" aria-label="${esc(tr("Thema suchen …"))}" autocomplete="off">
       <div class="list" id="sres" hidden></div>
-      <details class="alle" id="alle"${klasse ? "" : " open"}>
+      <details class="alle" id="alle">
         <summary class="alle-sum"><span>${tr("Alle Fächer")}</span><span class="v">${esc(fachs.length + "")}</span></summary>
         <div class="fach-chips" role="navigation" aria-label="Fächer"></div>
         <div id="list"></div>
