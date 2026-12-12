@@ -1415,3 +1415,5 @@ body.sim-win { --sim-blue: #0067c0; --sim-blue-soft: #dbeafa; --sim-sel: #cce4f7
 
 /* Lesbarkeit: Kurzbeschreibungen in Grotesk statt Schreibmaschinenschrift (Mono nur für Labels) */
 .topic-win .meta { font-family: var(--grot, "Archivo", system-ui, sans-serif); font-size: 14px; line-height: 1.45; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

@@ -375,8 +375,17 @@
     setTimeout(() => t.remove(), 2200);
   }
 
+  /* Rückmeldung (richtig/falsch) zusätzlich für Screenreader ansagen: unsichtbarer, dauerhafter Live-Bereich */
+  function announce(text) {
+    let r = document.getElementById("live");
+    if (!r) { r = document.createElement("div"); r.id = "live"; r.className = "sr-only"; r.setAttribute("aria-live", "polite"); r.setAttribute("role", "status"); document.body.append(r); }
+    r.textContent = "";
+    setTimeout(() => { r.textContent = text; }, 60);
+  }
   function term(lines) {
-    return h(`<div class="term">${lines.map(([cls, txt]) => `<span class="ln ${cls}">${txt}</span>`).join("")}</div>`);
+    const el = h(`<div class="term">${lines.map(([cls, txt]) => `<span class="ln ${cls}">${txt}</span>`).join("")}</div>`);
+    if (!/auswertung/.test(String(lines[0] && lines[0][1]))) announce(el.textContent.replace(/\$\s*[^\n›]*›?/, "").trim() || el.textContent);
+    return el;
   }
 
   function blocks(s, t) {
