@@ -3664,6 +3664,10 @@
     const sc = progress.score(s, t);
     const pct = sc.n ? Math.round((sc.c / sc.n) * 100) : null;   // ohne bewertete Aufgaben keine Prozentzahl
     const msg = pct === null ? tr("Alles durchgesehen. Als Nächstes kommt das Üben.") : tr(pct >= 90 ? "Stark. Das sitzt." : pct >= 70 ? "Richtig gut." : pct >= 50 ? "Solide – schau dir die Fehler nochmal an." : "Dranbleiben. Einmal wiederholen hilft.");
+    /* Feed forward: die schwächste Aufgabe beim Namen nennen (Prozessebene statt nur Prozentzahl) */
+    const weak = t.steps.map((st, k) => ({ st, d: p.done[k] })).filter((x) => x.d && typeof x.d === "object" && x.d.t > 0 && x.d.c < x.d.t)
+      .sort((a, b) => a.d.c / a.d.t - b.d.c / b.d.t)[0];
+    const weakLine = weak ? `<p class="hint finish-weak" style="margin-top:10px">${tr("Noch nicht sicher: {t}. Öffne die Aufgabe nochmal oder übe sie im Fehler-Stapel.", { t: esc(weak.st.title) })}</p>` : "";
     const idx = s.topics.indexOf(t);
     const nextTopic = s.topics.slice(idx + 1).concat(s.topics.slice(0, idx)).find((x) => x.steps.length && progress.ratio(s, x) < 1);
     const log = t.steps.map((st, k) => {
@@ -3680,6 +3684,7 @@
         <p class="finish-num">${pct === null ? "✓" : `${pct}<small>%</small>`}</p>
         <p class="h2" style="margin-top:16px">${msg}</p>
         <p class="eyebrow" style="margin-top:10px">${esc(t.title)} · ${sc.n ? tr("{a} von {b} Punkten", { a: sc.c, b: sc.n }) : tr("abgeschlossen")}</p>
+        ${weakLine}
       </section>
       <div id="log"></div>
       ${fehler.countTopic(s.id, t.id) ? `<a class="win topic-win fehler-card" href="#/fehler" style="margin-top:22px"><div class="bar"><span class="d"></span>${tr("Fehler-Stapel")}<span class="r">${fehler.countTopic(s.id, t.id)}</span></div><div class="body"><span class="title">${tr("Das nochmal üben")}</span><span class="meta">${tr("Falsche Aufgaben aus diesem Thema liegen im Stapel.")}</span></div></a>` : ""}
