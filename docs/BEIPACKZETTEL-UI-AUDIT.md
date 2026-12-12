@@ -16,6 +16,11 @@ Begleitende Dokumente: Bericht „Lernraum: UI-Audit mit Didaktik-Bezug“ (Arti
 | 6 | Rückmeldung (richtig/falsch) wird für Screenreader angesagt. | Barrierefreiheit. Für alle anderen unsichtbar. |
 | 8 | **Kann-Listen komplett entfernt** (52 Stück in 11 Kursen, jeweils letzter Schritt eines Themas; Wunsch yb). Hilfe erklärt sie nicht mehr, Agent-Anleitung und README sagen „nicht mehr verwenden“. | Ein Schritt weniger pro Thema. Alter Fortschritt bleibt gültig: Einträge über die Schrittzahl hinaus zählen nicht mehr mit (getestet mit altem 7/7-Stand → zeigt 6/6). |
 
+| 9 | **Klassenwahl im Willkommensbildschirm** (optional, unter dem Namen). | Wer wählt, sieht auf der Startseite sofort nur die eigenen Kurse. |
+| 10 | **Heute wiederholen:** Themen, die du geschafft hast, kommen nach 1, 3 und 7 Tagen mit je 3 Fragen zurück (Quiz, Fehler finden, Zuordnen). Karte oben auf der Startseite, Runde unter `#/wdh`. Nur lokal gespeichert (`lernraum.wdh`), ohne Punkte. Falsche Antworten landen dabei **nicht** im Fehler-Stapel. | Verteiltes Wiederholen ohne Konto. Bereits abgeschlossene Themen werden beim ersten Öffnen der Startseite eingetragen (Abschlusszeit = letzte Aktivität) und sind dann gegebenenfalls sofort dran, höchstens einmal pro Tag und Thema. |
+| 11 | **Lesbarkeits-Hinweis** im Kurs-Check (`check-kurse.js`) und **Fading-/Lesbarkeitsregel** in `app/AGENT-ANLEITUNG.md`. | Der Check meldet Folien mit Ø über 16 Wörtern pro Satz. Aktuell meldet er **keine** Folie, die Kurse sind nach diesem Maß schon kurz-satzig. |
+| 12 | **Englisch-Hub:** Antwort-Chips mindestens 44 px breit. | Weniger Fehltipps. |
+
 Bewusst **nicht** geändert: Quiz mit Antwort wählen und dann Prüfen (doppelte Bestätigung bleibt, Entscheidung yb 12.12.2026).
 
 ## Vorher und nachher (Handy, 390 px)
@@ -58,10 +63,15 @@ Der ganze Pull Request lässt sich auf GitHub mit „Revert“ zurücknehmen.
 - `node app/tools/check-i18n.js`: 0 Fehler (neue Texte auf Englisch und Arabisch ergänzt; die arabischen Sätze sind maschinennah und sollten gegengelesen werden).
 - Handybreite 390 px, kein seitliches Scrollen, Hilfe/Start/Rechnen/Abschluss von Hand geprüft (Playwright-Skripte).
 
+## Neu in Bildern
+
+| Willkommen mit Klasse | Karte „Heute wiederholen“ | Abschluss einer Runde |
+|---|---|---|
+| ![Willkommen](img/ui-audit-willkommen-klasse.jpg) | ![Karte](img/ui-audit-wdh-start.jpg) | ![Ende](img/ui-audit-wdh-ende.jpg) |
+
 ## Offen aus dem Audit (nicht in diesem PR)
 
-- Klassenwahl direkt im Willkommensbildschirm.
-- Feste Wiederholung nach 1/3/7 Tagen („Heute wiederholen“).
-- Lesbarkeits-Check für Kurstexte, Fading in der Agent-Anleitung.
+- Bestehende Rechenthemen nach der Fading-Regel umbauen (braucht ggf. vorbelegte Rechenfelder, Issue `design`).
+- Englisch-Hub: Sprungnavigation (Seite ist 77.838 px lang).
+- Fehler in „Heute wiederholen“ auch in den Fehler-Stapel übernehmen.
 - Live-Quiz (eigenes Repo): Platzhalter im Raumcode-Feld, weißer Streifen unter der Kartenleiste.
-- Englisch-Hub: Sprungnavigation, Touch-Ziele der Römisch-Ziffern.
