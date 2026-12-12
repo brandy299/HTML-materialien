@@ -16,7 +16,7 @@
   --pink-deep: #D45BB6;
   --pink-soft: #FBDDE3;
   --pink-ink: #A3186E;
-  --good: #0A8F57;
+  --good: #08784A;
   --good-soft: #DCF3E6;
   --bad: #C1354F;
   --bad-soft: #FBDDE3;
@@ -174,7 +174,7 @@ a.win:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
 .btn.ghost { background: var(--paper); color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
 .btn.pink { background: var(--pink-fill); color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
 .btn.good { background: var(--good); color: var(--paper); }
-.btn.small { min-height: 40px; padding: 0 14px; font-size: 13px; }
+.btn.small { min-height: 44px; padding: 0 14px; font-size: 13px; }
 .btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: square; }
 .u-link { font: 500 13px/1 var(--mono); text-decoration: underline; text-underline-offset: 3px; color: var(--ink-2); padding: 16px 4px; }
 
@@ -450,7 +450,7 @@ a.win:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
 .badge-new { background: var(--pink-fill); color: var(--ink); font: 700 10.5px/1 var(--mono); padding: 3px 5px; text-transform: uppercase; letter-spacing: .06em; }
 
 /* ── Zurücksetzen ───────────────────────────────────────── */
-.player-top .reset-btn { width: 40px; height: 40px; box-shadow: 2px 2px 0 var(--ink); }
+.player-top .reset-btn { width: 44px; height: 44px; box-shadow: 2px 2px 0 var(--ink); }
 .player-top .reset-btn svg { width: 18px; height: 18px; }
 .player-top .icon-btn[hidden] { display: none; }
 .reset-topic { display: block; margin: 16px 0 0 auto; background: none; border: 0; cursor: pointer; }
@@ -566,7 +566,7 @@ a.win:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
 .mat-row { gap: 10px; padding: 8px 8px 8px 14px; }
 .mat-open { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; min-height: 40px; font-weight: 600; font-size: 14.5px; line-height: 1.3; }
 .mat-open svg { flex: none; width: 16px; height: 16px; fill: none; stroke: var(--ink-2); stroke-width: 2; }
-.icon-btn.small { width: 40px; height: 40px; box-shadow: 2px 2px 0 var(--ink); }
+.icon-btn.small { width: 44px; height: 44px; box-shadow: 2px 2px 0 var(--ink); }
 .icon-btn svg path[d^="M4 4h6"] { fill: none; }
 
 /* ── QR-Codes ───────────────────────────────────────────── */
@@ -930,6 +930,7 @@ html.lang-ar .s-body li[dir="rtl"]::before, html.lang-ar .merk li[dir="rtl"]::be
    Tinte und Papier tauschen die Rollen; gefüllte Flächen (Knöpfe, Tabs) werden
    dadurch hell mit dunkler Schrift. Rosa-Flächen werden dunkler (--pink-fill). */
 :root[data-theme="dark"] {
+  --good: #2FB67F;
   --paper: #141414; --paper-2: #1B1B1B; --panel: #242424; --panel-2: #343434;
   --ink: #F2F2EF; --ink-2: #BDBDB9; --ink-3: #85857F;
   --pink: #F386A1; --pink-deep: #E06BC4; --pink-soft: #3A1F2B; --pink-ink: #F7A3D4; --pink-fill: #B03B78;
@@ -1065,7 +1066,7 @@ body.vid-lock { overflow: hidden; }
 .crumbs > a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; padding: 6px 0; }
 .crumbs > i { font-style: normal; opacity: .55; flex: none; }
 .crumbs > :last-child { flex: 0 1 auto; }
-.player-top .prev-btn { width: 40px; height: 40px; box-shadow: 2px 2px 0 var(--ink); flex: none; }
+.player-top .prev-btn { width: 44px; height: 44px; box-shadow: 2px 2px 0 var(--ink); flex: none; }
 @media (max-width: 420px) { .player-top { gap: 8px; } }
 
 /* Kurs-Illustrationen (SVG im Typesafe-Stil) – feste helle Fläche, damit sie im Dunkelmodus gleich aussehen */

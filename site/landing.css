@@ -141,7 +141,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 .l-foot-in { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; padding-block: 30px 20px; }
 .l-foot-brand { font: 800 28px/1 var(--grot); letter-spacing: -.04em; color: #fff; }
 .l-foot-sub { font: 400 12px/1.6 var(--mono); color: var(--term-mut); margin-top: 6px; }
-.l-foot-links { display: flex; gap: 16px; font: 500 13px/1 var(--mono); }
+.l-foot-links { display: flex; gap: 4px; font: 500 13px/1 var(--mono); }
+.l-foot-links a, .l-foot-bottom a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 10px; }
 .l-foot-links a:hover { color: #fff; }
 .l-foot-bottom { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; padding-block: 14px calc(env(safe-area-inset-bottom, 0px) + 24px); border-top: 1px solid #333; font: 400 11px/1.6 var(--mono); color: var(--term-mut); }
 
@@ -211,7 +212,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 .l-hero canvas[hidden] { display: none; }
 
 /* Darstellung-Schalter in der Navigation */
-.l-theme { min-height: 38px; padding: 0 12px; border: 1.5px solid var(--ink); background: var(--paper); font: 600 13px/1 var(--grot); white-space: nowrap; }
+.l-theme { min-height: 44px; min-width: 44px; padding: 0 12px; border: 1.5px solid var(--ink); background: var(--paper); font: 600 13px/1 var(--grot); white-space: nowrap; }
 .l-nav .l-theme { margin-left: auto; }
 .l-nav .l-theme + .tag-box.ink { margin-left: 0; }
 @media (min-width: 820px) { .l-nav .l-theme { margin-left: 0; } }
