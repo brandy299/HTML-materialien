@@ -78,7 +78,7 @@
   --pink-deep: #D45BB6;
   --pink-soft: #FBDDE3;
   --pink-ink: #A3186E;
-  --good: #0A8F57;
+  --good: #08784A;
   --good-soft: #DCF3E6;
   --bad: #C1354F;
   --bad-soft: #FBDDE3;
@@ -236,7 +236,7 @@ a.win:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
 .btn.ghost { background: var(--paper); color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
 .btn.pink { background: var(--pink-fill); color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
 .btn.good { background: var(--good); color: var(--paper); }
-.btn.small { min-height: 40px; padding: 0 14px; font-size: 13px; }
+.btn.small { min-height: 44px; padding: 0 14px; font-size: 13px; }
 .btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: square; }
 .u-link { font: 500 13px/1 var(--mono); text-decoration: underline; text-underline-offset: 3px; color: var(--ink-2); padding: 16px 4px; }
 
@@ -327,7 +327,7 @@ a.win:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
 .s-body .pair > div { padding: 12px; background: var(--panel); border: 1.5px solid var(--ink); color: var(--ink); font-size: 14.5px; line-height: 1.4; }
 .s-body .pair b { display: block; font: 700 12px/1.3 var(--mono); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
 .s-body .pair > div:first-child b { color: var(--pink-ink); }
-.terms { display: grid; grid-template-columns: auto 1fr; border: 2px solid var(--ink); }
+.terms { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr); max-width: 100%; border: 2px solid var(--ink); }
 .terms dt, .terms dd { padding: 9px 10px; border-top: 1px solid var(--panel-2); font-size: 14px; line-height: 1.35; }
 .terms dt { font: 700 12px/1.35 var(--mono); background: var(--panel); color: var(--ink); border-right: 1.5px solid var(--ink); }
 .terms dt:first-of-type, .terms dt:first-of-type + dd { border-top: 0; }
@@ -512,7 +512,7 @@ a.win:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
 .badge-new { background: var(--pink-fill); color: var(--ink); font: 700 10.5px/1 var(--mono); padding: 3px 5px; text-transform: uppercase; letter-spacing: .06em; }
 
 /* ── Zurücksetzen ───────────────────────────────────────── */
-.player-top .reset-btn { width: 40px; height: 40px; box-shadow: 2px 2px 0 var(--ink); }
+.player-top .reset-btn { width: 44px; height: 44px; box-shadow: 2px 2px 0 var(--ink); }
 .player-top .reset-btn svg { width: 18px; height: 18px; }
 .player-top .icon-btn[hidden] { display: none; }
 .reset-topic { display: block; margin: 16px 0 0 auto; background: none; border: 0; cursor: pointer; }
@@ -628,7 +628,7 @@ a.win:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
 .mat-row { gap: 10px; padding: 8px 8px 8px 14px; }
 .mat-open { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; min-height: 40px; font-weight: 600; font-size: 14.5px; line-height: 1.3; }
 .mat-open svg { flex: none; width: 16px; height: 16px; fill: none; stroke: var(--ink-2); stroke-width: 2; }
-.icon-btn.small { width: 40px; height: 40px; box-shadow: 2px 2px 0 var(--ink); }
+.icon-btn.small { width: 44px; height: 44px; box-shadow: 2px 2px 0 var(--ink); }
 .icon-btn svg path[d^="M4 4h6"] { fill: none; }
 
 /* ── QR-Codes ───────────────────────────────────────────── */
@@ -992,6 +992,7 @@ html.lang-ar .s-body li[dir="rtl"]::before, html.lang-ar .merk li[dir="rtl"]::be
    Tinte und Papier tauschen die Rollen; gefüllte Flächen (Knöpfe, Tabs) werden
    dadurch hell mit dunkler Schrift. Rosa-Flächen werden dunkler (--pink-fill). */
 :root[data-theme="dark"] {
+  --good: #2FB67F;
   --paper: #141414; --paper-2: #1B1B1B; --panel: #242424; --panel-2: #343434;
   --ink: #F2F2EF; --ink-2: #BDBDB9; --ink-3: #85857F;
   --pink: #F386A1; --pink-deep: #E06BC4; --pink-soft: #3A1F2B; --pink-ink: #F7A3D4; --pink-fill: #B03B78;
@@ -1127,7 +1128,7 @@ body.vid-lock { overflow: hidden; }
 .crumbs > a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; padding: 6px 0; }
 .crumbs > i { font-style: normal; opacity: .55; flex: none; }
 .crumbs > :last-child { flex: 0 1 auto; }
-.player-top .prev-btn { width: 40px; height: 40px; box-shadow: 2px 2px 0 var(--ink); flex: none; }
+.player-top .prev-btn { width: 44px; height: 44px; box-shadow: 2px 2px 0 var(--ink); flex: none; }
 @media (max-width: 420px) { .player-top { gap: 8px; } }
 
 /* Kurs-Illustrationen (SVG im Typesafe-Stil) – feste helle Fläche, damit sie im Dunkelmodus gleich aussehen */
@@ -1461,6 +1462,23 @@ body.sim-win { --sim-blue: #0067c0; --sim-blue-soft: #dbeafa; --sim-sel: #cce4f7
   .view.home-view .topics > .topic-win > .body { flex: 1; align-content: start; }
   .view.home-view .topics > .topic-win:only-child { grid-column: 1 / -1; }
 }
+
+/* Hilfe: Merkkästen nach Kurs gruppiert, Kopfzeile zweizeilig und einheitlich */
+.merk-group { display: grid; gap: 12px; }
+.merk-course { font: 600 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin: 18px 0 8px; }
+.merk-win > summary.bar { display: grid; grid-template-columns: auto 1fr auto; column-gap: 10px; align-items: center; min-height: 48px; padding-block: 8px; height: auto; }
+.merk-win > summary.bar .mw-t { grid-column: 2; min-width: 0; overflow-wrap: anywhere; }
+.merk-win > summary.bar .mw-k { grid-column: 2; font: 400 12px/1.3 var(--mono); color: var(--term-mut, #bbb); }
+.merk-win > summary.bar .mw-c { grid-row: 1 / span 2; grid-column: 3; }
+.merk-more > summary { cursor: pointer; margin-top: 14px; list-style: none; }
+.merk-more > summary::-webkit-details-marker { display: none; }
+.terms dd, .terms dt { overflow-wrap: anywhere; }
+.terms dt { max-width: 11em; }
+
+/* Lesbarkeit: Kurzbeschreibungen in Grotesk statt Schreibmaschinenschrift (Mono nur für Labels) */
+.topic-win .meta { font-family: var(--grot, "Archivo", system-ui, sans-serif); font-size: 14px; line-height: 1.45; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 </style>
 </head>
@@ -24871,7 +24889,7 @@ window.LERNRAUM_I18N = {
 
   /* ─────────────────────────── English ─────────────────────────── */
   en: {
-    "Meine Klasse": "My class", "keine": "none", "Meine Klasse.": "My class.", "Tippe deine Klasse an. Auf der Startseite stehen dann zuerst deine Kurse. Alle anderen findest du unter „Alle Fächer“.": "Tap your class. Your courses will then appear first on the home page. You can find all others under “All subjects”.", "Keine Klasse – alles zeigen": "No class – show everything", "Deine Klasse ist gespeichert": "Your class is saved", "heute": "today", "morgen": "tomorrow", "in {n} Tagen": "in {n} days", "Nächste KA": "Next test", "Direkt zum Training": "Go straight to training", "Klasse auswählen": "Choose class", "Klasse ändern": "Change class", "In welcher Klasse bist du?": "Which class are you in?", "Einmal tippen: Danach siehst du oben nur deine Kurse.": "Tap once: then you only see your courses at the top.", "Alle Fächer": "All subjects",
+    "Meine Klasse": "My class", "keine": "none", "Meine Klasse.": "My class.", "Tippe deine Klasse an. Auf der Startseite stehen dann zuerst deine Kurse. Alle anderen findest du unter „Alle Fächer“.": "Tap your class. Your courses will then appear first on the home page. You can find all others under “All subjects”.", "Keine Klasse – alles zeigen": "No class – show everything", "Deine Klasse ist gespeichert": "Your class is saved", "heute": "today", "morgen": "tomorrow", "in {n} Tagen": "in {n} days", "Nächste KA": "Next test", "Direkt zum Training": "Go straight to training", "Klasse auswählen": "Choose class", "Klasse ändern": "Change class", "In welcher Klasse bist du?": "Which class are you in?", "Einmal tippen: Danach siehst du oben nur deine Kurse.": "Tap once: then you only see your courses at the top.", "Alle Fächer": "All subjects", "Weitere Kurse": "More courses", "Noch nicht sicher: {t}. Öffne die Aufgabe nochmal oder übe sie im Fehler-Stapel.": "Not secure yet: {t}. Open the task again or practise it in the mistakes pile.", "Kein Begriff gefunden.": "No term found.", "Tippe einen Begriff ein, z. B. „Skonto“. So bleibt die Seite kurz.": "Type a term, e.g. “Skonto”. This keeps the page short.",
     "Fehler-Stapel": "Mistakes pile",
     "Deine 1 Baustelle": "Your 1 weak spot",
     "Deine {n} Baustellen": "Your {n} weak spots",
@@ -25012,7 +25030,7 @@ window.LERNRAUM_I18N = {
   /* ─────────────────────────── العربية ───────────────────────────
      Bitte von einer muttersprachlichen Person gegenlesen lassen. */
   ar: {
-    "Meine Klasse": "صفي", "keine": "لا شيء", "Meine Klasse.": "صفي.", "Tippe deine Klasse an. Auf der Startseite stehen dann zuerst deine Kurse. Alle anderen findest du unter „Alle Fächer“.": "اضغط على صفك. ستظهر دوراتك أولًا في الصفحة الرئيسية. تجد كل الباقي تحت «كل المواد».", "Keine Klasse – alles zeigen": "بدون صف – عرض كل شيء", "Deine Klasse ist gespeichert": "تم حفظ صفك", "heute": "اليوم", "morgen": "غدًا", "in {n} Tagen": "بعد {n} أيام", "Nächste KA": "الاختبار القادم", "Direkt zum Training": "مباشرة إلى التدريب", "Klasse auswählen": "اختر الصف", "Klasse ändern": "تغيير الصف", "In welcher Klasse bist du?": "في أي صف أنت؟", "Einmal tippen: Danach siehst du oben nur deine Kurse.": "اضغط مرة واحدة: ثم ترى دوراتك فقط في الأعلى.", "Alle Fächer": "كل المواد",
+    "Meine Klasse": "صفي", "keine": "لا شيء", "Meine Klasse.": "صفي.", "Tippe deine Klasse an. Auf der Startseite stehen dann zuerst deine Kurse. Alle anderen findest du unter „Alle Fächer“.": "اضغط على صفك. ستظهر دوراتك أولًا في الصفحة الرئيسية. تجد كل الباقي تحت «كل المواد».", "Keine Klasse – alles zeigen": "بدون صف – عرض كل شيء", "Deine Klasse ist gespeichert": "تم حفظ صفك", "heute": "اليوم", "morgen": "غدًا", "in {n} Tagen": "بعد {n} أيام", "Nächste KA": "الاختبار القادم", "Direkt zum Training": "مباشرة إلى التدريب", "Klasse auswählen": "اختر الصف", "Klasse ändern": "تغيير الصف", "In welcher Klasse bist du?": "في أي صف أنت؟", "Einmal tippen: Danach siehst du oben nur deine Kurse.": "اضغط مرة واحدة: ثم ترى دوراتك فقط في الأعلى.", "Alle Fächer": "كل المواد", "Weitere Kurse": "دورات أخرى", "Noch nicht sicher: {t}. Öffne die Aufgabe nochmal oder übe sie im Fehler-Stapel.": "لم تتقنها بعد: {t}. افتح المهمة مرة أخرى أو تدرب عليها في كومة الأخطاء.", "Kein Begriff gefunden.": "لم يتم العثور على مصطلح.", "Tippe einen Begriff ein, z. B. „Skonto“. So bleibt die Seite kurz.": "اكتب مصطلحًا، مثل «Skonto». هكذا تبقى الصفحة قصيرة.",
     "Fehler-Stapel": "كومة الأخطاء",
     "Deine 1 Baustelle": "نقطة ضعف واحدة عندك",
     "Deine {n} Baustellen": "عندك {n} نقاط ضعف",
@@ -27556,8 +27574,17 @@ window.LERNRAUM_I18N = {
     setTimeout(() => t.remove(), 2200);
   }
 
+  /* Rückmeldung (richtig/falsch) zusätzlich für Screenreader ansagen: unsichtbarer, dauerhafter Live-Bereich */
+  function announce(text) {
+    let r = document.getElementById("live");
+    if (!r) { r = document.createElement("div"); r.id = "live"; r.className = "sr-only"; r.setAttribute("aria-live", "polite"); r.setAttribute("role", "status"); document.body.append(r); }
+    r.textContent = "";
+    setTimeout(() => { r.textContent = text; }, 60);
+  }
   function term(lines) {
-    return h(`<div class="term">${lines.map(([cls, txt]) => `<span class="ln ${cls}">${txt}</span>`).join("")}</div>`);
+    const el = h(`<div class="term">${lines.map(([cls, txt]) => `<span class="ln ${cls}">${txt}</span>`).join("")}</div>`);
+    if (!/auswertung/.test(String(lines[0] && lines[0][1]))) announce(el.textContent.replace(/\$\s*[^\n›]*›?/, "").trim() || el.textContent);
+    return el;
   }
 
   function blocks(s, t) {
@@ -28065,7 +28092,7 @@ window.LERNRAUM_I18N = {
       ${backupCard()}
       <input type="search" class="search-in" id="sq" placeholder="${esc(tr("Thema suchen …"))}" aria-label="${esc(tr("Thema suchen …"))}" autocomplete="off">
       <div class="list" id="sres" hidden></div>
-      <details class="alle" id="alle"${klasse ? "" : " open"}>
+      <details class="alle" id="alle">
         <summary class="alle-sum"><span>${tr("Alle Fächer")}</span><span class="v">${esc(fachs.length + "")}</span></summary>
         <div class="fach-chips" role="navigation" aria-label="Fächer"></div>
         <div id="list"></div>
@@ -29210,7 +29237,16 @@ window.LERNRAUM_I18N = {
       function paint() {
         rowEls.forEach((el, k) => {
           el.classList.toggle("active", k === active && !locked);
-          if (k === active && !locked && el.isConnected) el.scrollIntoView({ block: "nearest", behavior: reduced() ? "auto" : "smooth" });
+          if (k === active && !locked && el.isConnected) {
+            /* nach dem Layout messen (Prüfen-Knopf kommt erst danach in die Leiste), damit das aktive Feld nie hinter dem Zahlenfeld liegt */
+            requestAnimationFrame(() => {
+              if (!el.isConnected) return;
+              const dh = (ctx.dock.closest(".dock") || ctx.dock).offsetHeight;
+              ctx.root.style.paddingBottom = (dh + 40) + "px";
+              el.style.scrollMarginBottom = (dh + 16) + "px";
+              el.scrollIntoView({ block: "nearest", behavior: reduced() ? "auto" : "smooth" });
+            });
+          }
           if (!locked) el.querySelector(".cell").textContent = show(vals[k]);
         });
         const n = vals.filter((x) => x !== "" && x !== "-").length;
@@ -30659,20 +30695,23 @@ window.LERNRAUM_I18N = {
     return list.sort((a, b) => a.front.localeCompare(b.front, "de"));
   }
 
-  function glossaryBox(subject) {
+  function glossaryBox(subject, lazy) {
     const items = glossary(subject);
     const box = h(`<div>
       <label class="field" for="gsearch"><span>Begriff suchen</span>
         <input class="input" id="gsearch" type="search" placeholder="z. B. Zugang" autocomplete="off"></label>
       <dl class="terms glossary" style="margin-top:12px"></dl>
-      <p class="hint" id="gempty" hidden>Kein Begriff gefunden.</p>
+      <p class="hint" id="gempty" hidden></p>
     </div>`);
     const dl = box.querySelector("dl");
     const draw = (q) => {
       q = (q || "").trim().toLowerCase();
-      const hits = items.filter((c) => !q || c.front.toLowerCase().includes(q) || c.back.toLowerCase().includes(q));
+      /* lazy (Hilfe-Seite): erst nach Eingabe zeigen, sonst wäre die Seite viele tausend Pixel lang */
+      const hits = lazy && q.length < 2 ? [] : items.filter((c) => !q || c.front.toLowerCase().includes(q) || c.back.toLowerCase().includes(q));
       dl.innerHTML = hits.map((c) => `<dt>${esc(c.front)}</dt><dd>${esc(c.back)}</dd>`).join("");
-      box.querySelector("#gempty").hidden = hits.length > 0;
+      const e = box.querySelector("#gempty");
+      const msg = lazy && q.length < 2 ? tr("Tippe einen Begriff ein, z. B. „Skonto“. So bleibt die Seite kurz.") : hits.length ? "" : tr("Kein Begriff gefunden.");
+      e.textContent = msg; e.hidden = !msg;
       dl.hidden = !hits.length;
     };
     box.querySelector("input").addEventListener("input", (e) => draw(e.target.value));
@@ -30799,14 +30838,27 @@ window.LERNRAUM_I18N = {
       <div class="win"><div class="bar"><span class="d"></span>${tr("Aufgabentypen")}<span class="r">${Object.keys(HOWTO).length}</span></div>
         <dl class="terms" style="border:0">${Object.keys(HOWTO).map((k) => `<dt>${STEP_LABEL[k]}</dt><dd>${esc(HOWTO[k])}</dd>`).join("")}</dl></div>
     </main>`);
+    /* Merkkästen nach Kurs gruppiert: zuerst die Kurse „Meiner Klasse“, alle anderen eingeklappt (weniger Scrollen) */
     const merk = v.querySelector("#merk");
-    subjects.forEach((s) => s.topics.filter((t) => t.help).forEach((t) => {
-      merk.append(h(`<details class="win merk-win">
-        <summary class="bar"><span class="d"></span>${esc(t.title)}<span class="r">${esc(t.kicker || "")} ▾</span></summary>
+    const kl = myKlasse(), mine = kl ? new Set(klasseCourses(kl).map((x) => x.id)) : null;
+    const group = (s) => {
+      const items = s.topics.filter((t) => t.help);
+      if (!items.length) return null;
+      const g = h(`<div class="merk-group"><p class="merk-course">${esc(s.fach || s.id)}${s.name && s.name !== s.fach ? " · " + esc(s.name) : ""}</p></div>`);
+      items.forEach((t) => g.append(h(`<details class="win merk-win">
+        <summary class="bar"><span class="d"></span><span class="mw-t">${esc(t.title)}</span>${t.kicker ? `<span class="mw-k">${esc(t.kicker)}</span>` : ""}<span class="mw-c" aria-hidden="true">▾</span></summary>
         <div class="body merk">${t.help}</div>
-      </details>`));
-    }));
-    v.querySelector("#gloss").append(glossaryBox(SINGLE));
+      </details>`)));
+      return g;
+    };
+    const rest = [];
+    subjects.forEach((s) => { const g = group(s); if (!g) return; (!mine || mine.has(s.id) ? merk : { append: (n) => rest.push(n) }).append(g); });
+    if (rest.length) {
+      const more = h(`<details class="merk-more"><summary class="btn ghost">${tr("Weitere Kurse")} (${rest.length})</summary></details>`);
+      rest.forEach((n) => more.append(n));
+      merk.append(more);
+    }
+    v.querySelector("#gloss").append(glossaryBox(SINGLE, true));
     return v;
   }
 
@@ -30820,6 +30872,10 @@ window.LERNRAUM_I18N = {
     const sc = progress.score(s, t);
     const pct = sc.n ? Math.round((sc.c / sc.n) * 100) : null;   // ohne bewertete Aufgaben keine Prozentzahl
     const msg = pct === null ? tr("Alles durchgesehen. Als Nächstes kommt das Üben.") : tr(pct >= 90 ? "Stark. Das sitzt." : pct >= 70 ? "Richtig gut." : pct >= 50 ? "Solide – schau dir die Fehler nochmal an." : "Dranbleiben. Einmal wiederholen hilft.");
+    /* Feed forward: die schwächste Aufgabe beim Namen nennen (Prozessebene statt nur Prozentzahl) */
+    const weak = t.steps.map((st, k) => ({ st, d: p.done[k] })).filter((x) => x.d && typeof x.d === "object" && x.d.t > 0 && x.d.c < x.d.t)
+      .sort((a, b) => a.d.c / a.d.t - b.d.c / b.d.t)[0];
+    const weakLine = weak ? `<p class="hint finish-weak" style="margin-top:10px">${tr("Noch nicht sicher: {t}. Öffne die Aufgabe nochmal oder übe sie im Fehler-Stapel.", { t: esc(weak.st.title) })}</p>` : "";
     const idx = s.topics.indexOf(t);
     const nextTopic = s.topics.slice(idx + 1).concat(s.topics.slice(0, idx)).find((x) => x.steps.length && progress.ratio(s, x) < 1);
     const log = t.steps.map((st, k) => {
@@ -30836,6 +30892,7 @@ window.LERNRAUM_I18N = {
         <p class="finish-num">${pct === null ? "✓" : `${pct}<small>%</small>`}</p>
         <p class="h2" style="margin-top:16px">${msg}</p>
         <p class="eyebrow" style="margin-top:10px">${esc(t.title)} · ${sc.n ? tr("{a} von {b} Punkten", { a: sc.c, b: sc.n }) : tr("abgeschlossen")}</p>
+        ${weakLine}
       </section>
       <div id="log"></div>
       ${fehler.countTopic(s.id, t.id) ? `<a class="win topic-win fehler-card" href="#/fehler" style="margin-top:22px"><div class="bar"><span class="d"></span>${tr("Fehler-Stapel")}<span class="r">${fehler.countTopic(s.id, t.id)}</span></div><div class="body"><span class="title">${tr("Das nochmal üben")}</span><span class="meta">${tr("Falsche Aufgaben aus diesem Thema liegen im Stapel.")}</span></div></a>` : ""}
