@@ -3478,20 +3478,23 @@
     return list.sort((a, b) => a.front.localeCompare(b.front, "de"));
   }
 
-  function glossaryBox(subject) {
+  function glossaryBox(subject, lazy) {
     const items = glossary(subject);
     const box = h(`<div>
       <label class="field" for="gsearch"><span>Begriff suchen</span>
         <input class="input" id="gsearch" type="search" placeholder="z. B. Zugang" autocomplete="off"></label>
       <dl class="terms glossary" style="margin-top:12px"></dl>
-      <p class="hint" id="gempty" hidden>Kein Begriff gefunden.</p>
+      <p class="hint" id="gempty" hidden></p>
     </div>`);
     const dl = box.querySelector("dl");
     const draw = (q) => {
       q = (q || "").trim().toLowerCase();
-      const hits = items.filter((c) => !q || c.front.toLowerCase().includes(q) || c.back.toLowerCase().includes(q));
+      /* lazy (Hilfe-Seite): erst nach Eingabe zeigen, sonst wäre die Seite viele tausend Pixel lang */
+      const hits = lazy && q.length < 2 ? [] : items.filter((c) => !q || c.front.toLowerCase().includes(q) || c.back.toLowerCase().includes(q));
       dl.innerHTML = hits.map((c) => `<dt>${esc(c.front)}</dt><dd>${esc(c.back)}</dd>`).join("");
-      box.querySelector("#gempty").hidden = hits.length > 0;
+      const e = box.querySelector("#gempty");
+      const msg = lazy && q.length < 2 ? tr("Tippe einen Begriff ein, z. B. „Skonto“. So bleibt die Seite kurz.") : hits.length ? "" : tr("Kein Begriff gefunden.");
+      e.textContent = msg; e.hidden = !msg;
       dl.hidden = !hits.length;
     };
     box.querySelector("input").addEventListener("input", (e) => draw(e.target.value));
@@ -3618,14 +3621,27 @@
       <div class="win"><div class="bar"><span class="d"></span>${tr("Aufgabentypen")}<span class="r">${Object.keys(HOWTO).length}</span></div>
         <dl class="terms" style="border:0">${Object.keys(HOWTO).map((k) => `<dt>${STEP_LABEL[k]}</dt><dd>${esc(HOWTO[k])}</dd>`).join("")}</dl></div>
     </main>`);
+    /* Merkkästen nach Kurs gruppiert: zuerst die Kurse „Meiner Klasse“, alle anderen eingeklappt (weniger Scrollen) */
     const merk = v.querySelector("#merk");
-    subjects.forEach((s) => s.topics.filter((t) => t.help).forEach((t) => {
-      merk.append(h(`<details class="win merk-win">
-        <summary class="bar"><span class="d"></span>${esc(t.title)}<span class="r">${esc(t.kicker || "")} ▾</span></summary>
+    const kl = myKlasse(), mine = kl ? new Set(klasseCourses(kl).map((x) => x.id)) : null;
+    const group = (s) => {
+      const items = s.topics.filter((t) => t.help);
+      if (!items.length) return null;
+      const g = h(`<div class="merk-group"><p class="merk-course">${esc(s.fach || s.id)}${s.name && s.name !== s.fach ? " · " + esc(s.name) : ""}</p></div>`);
+      items.forEach((t) => g.append(h(`<details class="win merk-win">
+        <summary class="bar"><span class="d"></span><span class="mw-t">${esc(t.title)}</span>${t.kicker ? `<span class="mw-k">${esc(t.kicker)}</span>` : ""}<span class="mw-c" aria-hidden="true">▾</span></summary>
         <div class="body merk">${t.help}</div>
-      </details>`));
-    }));
-    v.querySelector("#gloss").append(glossaryBox(SINGLE));
+      </details>`)));
+      return g;
+    };
+    const rest = [];
+    subjects.forEach((s) => { const g = group(s); if (!g) return; (!mine || mine.has(s.id) ? merk : { append: (n) => rest.push(n) }).append(g); });
+    if (rest.length) {
+      const more = h(`<details class="merk-more"><summary class="btn ghost">${tr("Weitere Kurse")} (${rest.length})</summary></details>`);
+      rest.forEach((n) => more.append(n));
+      merk.append(more);
+    }
+    v.querySelector("#gloss").append(glossaryBox(SINGLE, true));
     return v;
   }
 
