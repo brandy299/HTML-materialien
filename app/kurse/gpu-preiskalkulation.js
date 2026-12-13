@@ -193,15 +193,6 @@ LERNRAUM.subjects.push({
           hints: ["Von 799,00 € auf 750,00 €: Rabatt und Skonto ziehen ab, die Bezugskosten kommen dazu.", "Skonto wird immer vom Zieleinkaufspreis gerechnet."],
           explain: "Guter Antwortsatz: Ergebnis → Vergleich mit dem Ausgangswert → Begründung mit den Fachbegriffen."
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann den Bezugspreis in drei Stufen berechnen.",
-            "Ich kann erklären, warum Skonto vom Zieleinkaufspreis gerechnet wird.",
-            "Ich kann Bezugskosten von Gemeinkosten unterscheiden."
-          ]
-        }
       ]
     },
 
@@ -379,15 +370,6 @@ LERNRAUM.subjects.push({
           hints: ["Das Endergebnis steht in der letzten Zeile des Rechenschemas.", "Selbstkosten = Bezugspreis + Gemeinkosten = 750 + 150."],
           explain: "Guter Antwortsatz: Ergebnis mit Einheit → Bezug auf die Rechnung → Fachbegriff richtig."
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann den Listenverkaufspreis mit dem Rechenschema berechnen.",
-            "Ich kann Skonto und Rabatt hochrechnen.",
-            "Ich kann die drei Wege der Preisgestaltung unterscheiden."
-          ]
-        }
       ]
     },
 
@@ -592,16 +574,6 @@ LERNRAUM.subjects.push({
           hints: ["Der höchste Einkaufspreis ist der Bezugspreis aus A1.", "Aufschläge werden rückwärts durch Teilen weggerechnet."],
           explain: "Guter Antwortsatz: Ergebnis mit Einheit → Fachbegriff (Bezugspreis) → kurze Begründung mit dem Rechenweg."
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann von einem festen Listenverkaufspreis rückwärts rechnen.",
-            "Ich kann den höchsten zulässigen Einkaufspreis (Bezugspreis) bestimmen.",
-            "Ich weiß, dass Gewinn und Gemeinkosten rückwärts geteilt werden – nicht abgezogen.",
-            "Ich kann Skonto und Rabatt rückwärts mit × 0,96 bzw. × 0,90 zurückrechnen."
-          ]
-        }
       ]
     },
 

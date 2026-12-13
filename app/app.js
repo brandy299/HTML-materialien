@@ -29,7 +29,7 @@
     complete(s, t, i, score) { const p = this.of(s, t); p.done = { ...p.done, [i]: score || true }; p.last = i; this.save(s, t, p); },
     touch(s, t, i) { const p = this.of(s, t); p.last = i; this.save(s, t, p); },
     uncomplete(s, t, i) { const p = this.of(s, t); if (p.done) delete p.done[i]; this.save(s, t, p); },
-    count(s, t) { return Object.keys(this.of(s.id, t.id).done).length; },
+    count(s, t) { return Object.keys(this.of(s.id, t.id).done).filter((k) => +k < t.steps.length).length; },   // alte Einträge (z. B. entfernte Kann-Liste) zählen nicht mit
     ratio(s, t) { return t.steps.length ? this.count(s, t) / t.steps.length : 0; },
     score(s, t) {
       let c = 0, n = 0;
@@ -37,7 +37,7 @@
       return { c, n };
     },
     resetTopic(s, t) { const all = this.all(); delete all[s.id + "/" + t.id]; store.set("progress", all); fehler.clearTopic(s.id, t.id); },
-    reset() { store.set("progress", {}); store.set("self", {}); store.set("fehler", {}); }
+    reset() { store.set("progress", {}); store.set("self", {}); store.set("fehler", {}); store.set("wdh", {}); }
   };
 
   /* ── Fehler-Stapel ──────────────────────────────────────────
@@ -94,6 +94,47 @@
       store.set("fehler", all);
     },
     clearTopic(sid, tid) { const all = this.all(); Object.keys(all).filter((k) => k.startsWith(`${sid}/${tid}/`)).forEach((k) => delete all[k]); store.set("fehler", all); }
+  };
+
+  /* ── Heute wiederholen (feste Abstände 1 / 3 / 7 Tage) ─────
+     Wer ein Thema geschafft hat (alle Schritte erledigt), bekommt es nach 1, 3 und 7 Tagen mit je 3 Fragen zurück
+     (nur Quiz, Fehler finden, Zuordnen – automatisch prüfbar). Nur lokal im Browser (`lernraum.wdh`), ohne Punkte.
+     Eintrag je Thema: { t0: Zeitpunkt des Abschlusses, stage: 0..3, last: Datum der letzten Runde } */
+  const wdh = {
+    DAYS: [1, 3, 7], PER_TOPIC: 3,
+    all() { return store.get("wdh", {}); },
+    day: (ts) => { const d = new Date(ts); d.setHours(0, 0, 0, 0); return d.getTime(); },
+    eligible(t) { return t.steps.length && !t.exam && !t.gen && !t.drill && t.steps.some((st) => fehler.parts(st)); },
+    /* neu abgeschlossene Themen eintragen (Abschlusszeit = letzte Aktivität) */
+    sync() {
+      const all = this.all(); let dirty = false;
+      for (const s of allSubjects()) for (const t of s.topics || []) {
+        const k = s.id + "/" + t.id;
+        if (all[k] || !this.eligible(t) || progress.ratio(s, t) < 1) continue;
+        all[k] = { t0: progress.of(s.id, t.id).ts || Date.now(), stage: 0, last: 0 }; dirty = true;
+      }
+      if (dirty) store.set("wdh", all);
+      return all;
+    },
+    due(e, now = Date.now()) { return e.stage < this.DAYS.length && now >= e.t0 + this.DAYS[e.stage] * 864e5 && this.day(e.last || 0) !== this.day(now); },
+    /* fällige Themen als Gruppen im Format des Fehler-Stapels: { s, t, step, play, n } */
+    groups() {
+      const all = this.sync(), kl = myKlasse(), mine = kl ? new Set(klasseCourses(kl).map((x) => x.id)) : null, out = [];
+      for (const [k, e] of Object.entries(all)) {
+        if (!this.due(e)) continue;
+        const [sid, tid] = k.split("/"), s = findSubject(sid), t = s && findTopic(s, tid);
+        if (!t || (mine && !mine.has(sid))) continue;
+        const pool = t.steps.filter((st) => fehler.parts(st)).flatMap((st) => fehler.parts(st).map((x) => ({ st, x })));
+        const pick = shuffle(pool).slice(0, this.PER_TOPIC);
+        if (!pick.length) continue;
+        const step = pick[0].st, parts = pick.filter((q) => q.st === step).map((q) => q.x);
+        out.push({ k, s, t, step, play: fehler.withParts(step, parts), n: parts.length, parts });
+      }
+      return out;
+    },
+    count() { return this.groups().length; },
+    /* Runde abgeschlossen: nächste Stufe */
+    done(gs) { const all = this.all(); gs.forEach((g) => { if (all[g.k]) { all[g.k].stage += 1; all[g.k].last = Date.now(); } }); store.set("wdh", all); }
   };
 
   /* ── Sprache (nur Bedienoberfläche – Inhalte bleiben deutsch) ── */
@@ -329,7 +370,6 @@
     cloze: "Tippe zuerst eine Lücke an und dann das passende Wort unten. Einige Wörter passen nirgends.",
     calc: "Tippe ein Feld an und gib die Zahl über das Zahlenfeld ein. Mit ± machst du eine Zahl negativ, mit ↓ springst du ins nächste Feld.",
     cards: "Überlege dir die Antwort, dann tippe zum Umdrehen. Ehrlich bleiben: „Nochmal“ legt die Karte nach hinten.",
-    selfcheck: "Tippe jede Aussage so oft an, bis sie zu dir passt: leer = noch unsicher, halb = geht so, voll = sitzt.",
     link: "Das Material öffnet sich in einem neuen Tab. Komm danach zurück und tippe auf „Erledigt“.",
     video: "Tippe auf Start. Mit „Szene“ links und rechts springst du eine Szene zurück oder vor (oder tippe links/rechts ins Bild), in die Mitte für Pause. „Text“ zeigt alles zum Lesen.",
     sentence: "Tippe eine Lücke an und wähle unten den passenden Baustein. So entsteht Schritt für Schritt ein vollständiger Antwortsatz.",
@@ -375,8 +415,17 @@
     setTimeout(() => t.remove(), 2200);
   }
 
+  /* Rückmeldung (richtig/falsch) zusätzlich für Screenreader ansagen: unsichtbarer, dauerhafter Live-Bereich */
+  function announce(text) {
+    let r = document.getElementById("live");
+    if (!r) { r = document.createElement("div"); r.id = "live"; r.className = "sr-only"; r.setAttribute("aria-live", "polite"); r.setAttribute("role", "status"); document.body.append(r); }
+    r.textContent = "";
+    setTimeout(() => { r.textContent = text; }, 60);
+  }
   function term(lines) {
-    return h(`<div class="term">${lines.map(([cls, txt]) => `<span class="ln ${cls}">${txt}</span>`).join("")}</div>`);
+    const el = h(`<div class="term">${lines.map(([cls, txt]) => `<span class="ln ${cls}">${txt}</span>`).join("")}</div>`);
+    if (!/auswertung/.test(String(lines[0] && lines[0][1]))) announce(el.textContent.replace(/\$\s*[^\n›]*›?/, "").trim() || el.textContent);
+    return el;
   }
 
   function blocks(s, t) {
@@ -483,6 +532,7 @@
     [/^#\/klasse$/, viewPickKlasse, "home"],
     [/^#\/hilfe$/, viewHelp, "hilfe"],
     [/^#\/fehler$/, viewFehler, null],
+    [/^#\/wdh$/, () => viewFehler({ wdh: true }), null],
     [/^#\/sichern$/, () => viewBackup(), "profil"],
     [/^#\/qr$/, viewQR, null],
     [/^#\/f\/([\w-]+)$/, viewSubject, "home"],
@@ -549,6 +599,7 @@
       <form style="margin-top:24px">
         <label class="field" for="n"><span>${tr("Wie heißt du?")}</span>
           <input class="input" id="n" name="n" autocomplete="given-name" placeholder="${tr("Vorname")}" maxlength="24" required></label>
+        ${!s && allKlassen().length ? `<div class="field" style="margin-top:18px"><span>${tr("In welcher Klasse bist du?")}</span><div id="wk" style="margin-top:8px"></div><p class="hint" style="margin-top:8px">${tr("Einmal tippen: Danach siehst du oben nur deine Kurse.")}</p></div>` : ""}
         <button class="btn block" style="margin-top:14px" type="submit">${tr("Los geht's")} ${ICON.arrow}</button>
         <button class="btn ghost block" style="margin-top:10px" type="button" id="guest">${tr("Ohne Namen weitermachen")}</button>
         <p class="hint">${LANG !== "de" ? tr("Die Aufgaben bleiben auf Deutsch – wie in deiner Prüfung.") : tr("Den Namen kannst du später unter „Ich“ ändern.")}</p>
@@ -557,6 +608,9 @@
     </main>`);
     dither(v.querySelector("canvas"));
     bindLang(v);
+    /* Klasse schon im Willkommensbildschirm wählen (optional): danach zeigt die Startseite sofort nur die eigenen Kurse */
+    const wk = v.querySelector("#wk");
+    if (wk) { const draw = () => wk.replaceChildren(klassePicker(draw)); draw(); }
     v.querySelector("form").addEventListener("submit", (e) => {
       e.preventDefault();
       const n = e.target.n.value.trim();
@@ -826,7 +880,7 @@
         </div>
         <h1 class="display">${esc(s.name).replace("bedarf", "&shy;bedarf")}.${s.description ? `<small>${esc(s.description)}</small>` : ""}</h1>
       </section>
-      ${fehlerCard()}
+      ${wdhCard()}${fehlerCard()}
       <div id="list"></div>
     </main>`);
     dither(v.querySelector("canvas"));
@@ -847,6 +901,14 @@
   }
 
   /* Karte „Deine N Baustellen“ (Fehler-Stapel) auf der Startseite – nur wenn etwas im Stapel liegt */
+  function wdhCard() {
+    const n = wdh.count();
+    if (!n) return "";
+    return `<a class="win topic-win fehler-card wdh-card" href="#/wdh">
+      <div class="bar"><span class="d"></span>${tr("Heute wiederholen")}<span class="r">${n}</span></div>
+      <div class="body"><span class="title">${tr(n === 1 ? "1 Thema ist dran" : "{n} Themen sind dran", { n })}</span>
+        <span class="meta">${tr("Wenige Fragen aus Themen, die du schon geschafft hast. Das festigt, was du gelernt hast.")}</span></div></a>`;
+  }
   function fehlerCard() {
     const n = fehler.count();
     if (!n) return "";
@@ -878,13 +940,14 @@
         <h1 class="display">Lernraum.</h1>
         ${bigArt("hero-phone", "hero-art")}
       </section>
+      ${wdhCard()}
       <section class="klasse" id="klasse"></section>
       ${fehlerCard()}
       ${installCard(false)}
       ${backupCard()}
       <input type="search" class="search-in" id="sq" placeholder="${esc(tr("Thema suchen …"))}" aria-label="${esc(tr("Thema suchen …"))}" autocomplete="off">
       <div class="list" id="sres" hidden></div>
-      <details class="alle" id="alle"${klasse ? "" : " open"}>
+      <details class="alle" id="alle">
         <summary class="alle-sum"><span>${tr("Alle Fächer")}</span><span class="v">${esc(fachs.length + "")}</span></summary>
         <div class="fach-chips" role="navigation" aria-label="Fächer"></div>
         <div id="list"></div>
@@ -2029,7 +2092,16 @@
       function paint() {
         rowEls.forEach((el, k) => {
           el.classList.toggle("active", k === active && !locked);
-          if (k === active && !locked && el.isConnected) el.scrollIntoView({ block: "nearest", behavior: reduced() ? "auto" : "smooth" });
+          if (k === active && !locked && el.isConnected) {
+            /* nach dem Layout messen (Prüfen-Knopf kommt erst danach in die Leiste), damit das aktive Feld nie hinter dem Zahlenfeld liegt */
+            requestAnimationFrame(() => {
+              if (!el.isConnected) return;
+              const dh = (ctx.dock.closest(".dock") || ctx.dock).offsetHeight;
+              ctx.root.style.paddingBottom = (dh + 40) + "px";
+              el.style.scrollMarginBottom = (dh + 16) + "px";
+              el.scrollIntoView({ block: "nearest", behavior: reduced() ? "auto" : "smooth" });
+            });
+          }
           if (!locked) el.querySelector(".cell").textContent = show(vals[k]);
         });
         const n = vals.filter((x) => x !== "" && x !== "-").length;
@@ -3290,8 +3362,9 @@
 
   /* ── Fehler-Stapel ──────────────────────────────────────────
      Eigene Übungsrunde aus allen falsch gelösten Aufgaben. Ein Durchgang je Aufgabe, danach wandert Richtiges aus dem Stapel. */
-  function viewFehler() {
-    const gs = fehler.groups();
+  function viewFehler(cfg = {}) {
+    const W = !!cfg.wdh, LABEL = tr(W ? "Heute wiederholen" : "Fehler-Stapel");
+    const gs = W ? wdh.groups() : fehler.groups();
     const total = gs.reduce((a, g) => a + g.n, 0);
     const v = h(`<main class="player">
       <div class="player-top">
@@ -3299,7 +3372,7 @@
         <div class="progress">${gs.map(() => "<i></i>").join("") || "<i></i>"}</div>
         <button class="icon-btn help-btn" id="helpBtn" aria-label="${tr("Ich brauche Hilfe")}" hidden>${ICON.help}</button>
       </div>
-      <header class="player-head"><p class="eyebrow" id="eb">${tr("Fehler-Stapel")}</p><h1 class="h1" id="ttl"></h1></header>
+      <header class="player-head"><p class="eyebrow" id="eb">${LABEL}</p><h1 class="h1" id="ttl"></h1></header>
       <section class="player-body"></section>
       <div class="dock"><div class="dock-inner"><button class="btn block" id="act"></button></div></div>
     </main>`);
@@ -3312,7 +3385,7 @@
       action(label, fn, { enabled = true, variant = "" } = {}) { btn.innerHTML = label; btn.disabled = !enabled; btn.className = "btn block " + variant; btn.onclick = fn; },
       finish(score) {
         const before = cur.n;
-        fehler.settle(cur, score);
+        if (!W) fehler.settle(cur, score);
         const left = typeof score === "object" && score.c < score.t ? (cur.parts ? fehler.wrongOf(cur.play, cur.parts, score).length : 1) : 0;
         solved += before - left;
         buzz(15);
@@ -3335,8 +3408,8 @@
     function intro() {
       reset();
       help.hidden = true;
-      ttl.textContent = tr(total === 1 ? "Deine 1 Baustelle" : "Deine {n} Baustellen", { n: total });
-      body.append(h(`<div><p class="lead">${tr("Hier liegt, was noch nicht geklappt hat. Richtig gelöste Aufgaben verschwinden aus dem Stapel.")}</p>
+      ttl.textContent = W ? tr(gs.length === 1 ? "1 Thema ist dran" : "{n} Themen sind dran", { n: gs.length }) : tr(total === 1 ? "Deine 1 Baustelle" : "Deine {n} Baustellen", { n: total });
+      body.append(h(`<div><p class="lead">${W ? tr("Wenige Fragen aus Themen, die du schon geschafft hast. Das festigt, was du gelernt hast.") : tr("Hier liegt, was noch nicht geklappt hat. Richtig gelöste Aufgaben verschwinden aus dem Stapel.")}</p>
         <div class="list fehler-list">${gs.map((g) => `<div class="list-row"><span>${esc(g.t.title)}<small class="s-sub">${esc(g.s.course || g.s.name)} · ${esc(STEP_LABEL[g.step.type] || "")}</small></span><span class="v">${g.n}</span></div>`).join("")}</div></div>`));
       ctx.action(`${tr("Los geht's")} ${ICON.arrow}`, () => show(0));
     }
@@ -3347,12 +3420,23 @@
       if (ph >= gs.length) return result();
       cur = gs[ph];
       help.hidden = false;
-      eb.textContent = `${tr("Fehler-Stapel")} · ${ph + 1}/${gs.length} · ${cur.t.title}`;
+      eb.textContent = `${LABEL} · ${ph + 1}/${gs.length} · ${cur.t.title}`;
       ttl.textContent = cur.step.title || STEP_LABEL[cur.step.type] || "";
       PLAYERS[cur.step.type](cur.play, ctx);
     }
     function result() {
       help.hidden = true;
+      if (W) {
+        wdh.done(gs);
+        bars.forEach((b) => b.style.setProperty("--f", 1));
+        ttl.textContent = tr("Wiederholt.");
+        buzz([20, 60, 20]);
+        body.append(h(`<div><p class="finish-num" style="margin-top:8px">${solved}<small>/${total}</small></p>
+          <p class="lead">${tr("{a} von {b} richtig. Die nächste Wiederholung kommt in ein paar Tagen automatisch.", { a: solved, b: total })}</p></div>`));
+        ctx.dock.classList.remove("col");
+        ctx.action(`${tr("Zur Startseite")} ${ICON.arrow}`, () => { location.hash = "#/"; });
+        return;
+      }
       const left = fehler.count();
       bars.forEach((b) => b.style.setProperty("--f", 1));
       ttl.textContent = tr(left ? "Geschafft – fast." : "Stapel leer.");
@@ -3365,8 +3449,8 @@
       else ctx.action(`${tr("Zur Startseite")} ${ICON.arrow}`, () => { location.hash = "#/"; });
     }
     if (!gs.length) {
-      ttl.textContent = tr("Stapel leer.");
-      body.append(h(`<p class="lead">${tr("Gerade ist nichts im Stapel. Falsch gelöste Aufgaben landen automatisch hier.")}</p>`));
+      ttl.textContent = tr(W ? "Heute ist nichts dran." : "Stapel leer.");
+      body.append(h(`<p class="lead">${tr(W ? "Du hast alles wiederholt. Neue Themen kommen ein paar Tage nach dem Abschluss dazu." : "Gerade ist nichts im Stapel. Falsch gelöste Aufgaben landen automatisch hier.")}</p>`));
       ctx.action(`${tr("Zur Startseite")} ${ICON.arrow}`, () => { location.hash = "#/"; });
     } else intro();
     return v;
@@ -3478,20 +3562,23 @@
     return list.sort((a, b) => a.front.localeCompare(b.front, "de"));
   }
 
-  function glossaryBox(subject) {
+  function glossaryBox(subject, lazy) {
     const items = glossary(subject);
     const box = h(`<div>
       <label class="field" for="gsearch"><span>Begriff suchen</span>
         <input class="input" id="gsearch" type="search" placeholder="z. B. Zugang" autocomplete="off"></label>
       <dl class="terms glossary" style="margin-top:12px"></dl>
-      <p class="hint" id="gempty" hidden>Kein Begriff gefunden.</p>
+      <p class="hint" id="gempty" hidden></p>
     </div>`);
     const dl = box.querySelector("dl");
     const draw = (q) => {
       q = (q || "").trim().toLowerCase();
-      const hits = items.filter((c) => !q || c.front.toLowerCase().includes(q) || c.back.toLowerCase().includes(q));
+      /* lazy (Hilfe-Seite): erst nach Eingabe zeigen, sonst wäre die Seite viele tausend Pixel lang */
+      const hits = lazy && q.length < 2 ? [] : items.filter((c) => !q || c.front.toLowerCase().includes(q) || c.back.toLowerCase().includes(q));
       dl.innerHTML = hits.map((c) => `<dt>${esc(c.front)}</dt><dd>${esc(c.back)}</dd>`).join("");
-      box.querySelector("#gempty").hidden = hits.length > 0;
+      const e = box.querySelector("#gempty");
+      const msg = lazy && q.length < 2 ? tr("Tippe einen Begriff ein, z. B. „Skonto“. So bleibt die Seite kurz.") : hits.length ? "" : tr("Kein Begriff gefunden.");
+      e.textContent = msg; e.hidden = !msg;
       dl.hidden = !hits.length;
     };
     box.querySelector("input").addEventListener("input", (e) => draw(e.target.value));
@@ -3618,14 +3705,27 @@
       <div class="win"><div class="bar"><span class="d"></span>${tr("Aufgabentypen")}<span class="r">${Object.keys(HOWTO).length}</span></div>
         <dl class="terms" style="border:0">${Object.keys(HOWTO).map((k) => `<dt>${STEP_LABEL[k]}</dt><dd>${esc(HOWTO[k])}</dd>`).join("")}</dl></div>
     </main>`);
+    /* Merkkästen nach Kurs gruppiert: zuerst die Kurse „Meiner Klasse“, alle anderen eingeklappt (weniger Scrollen) */
     const merk = v.querySelector("#merk");
-    subjects.forEach((s) => s.topics.filter((t) => t.help).forEach((t) => {
-      merk.append(h(`<details class="win merk-win">
-        <summary class="bar"><span class="d"></span>${esc(t.title)}<span class="r">${esc(t.kicker || "")} ▾</span></summary>
+    const kl = myKlasse(), mine = kl ? new Set(klasseCourses(kl).map((x) => x.id)) : null;
+    const group = (s) => {
+      const items = s.topics.filter((t) => t.help);
+      if (!items.length) return null;
+      const g = h(`<div class="merk-group"><p class="merk-course">${esc(s.fach || s.id)}${s.name && s.name !== s.fach ? " · " + esc(s.name) : ""}</p></div>`);
+      items.forEach((t) => g.append(h(`<details class="win merk-win">
+        <summary class="bar"><span class="d"></span><span class="mw-t">${esc(t.title)}</span>${t.kicker ? `<span class="mw-k">${esc(t.kicker)}</span>` : ""}<span class="mw-c" aria-hidden="true">▾</span></summary>
         <div class="body merk">${t.help}</div>
-      </details>`));
-    }));
-    v.querySelector("#gloss").append(glossaryBox(SINGLE));
+      </details>`)));
+      return g;
+    };
+    const rest = [];
+    subjects.forEach((s) => { const g = group(s); if (!g) return; (!mine || mine.has(s.id) ? merk : { append: (n) => rest.push(n) }).append(g); });
+    if (rest.length) {
+      const more = h(`<details class="merk-more"><summary class="btn ghost">${tr("Weitere Kurse")} (${rest.length})</summary></details>`);
+      rest.forEach((n) => more.append(n));
+      merk.append(more);
+    }
+    v.querySelector("#gloss").append(glossaryBox(SINGLE, true));
     return v;
   }
 
@@ -3639,6 +3739,10 @@
     const sc = progress.score(s, t);
     const pct = sc.n ? Math.round((sc.c / sc.n) * 100) : null;   // ohne bewertete Aufgaben keine Prozentzahl
     const msg = pct === null ? tr("Alles durchgesehen. Als Nächstes kommt das Üben.") : tr(pct >= 90 ? "Stark. Das sitzt." : pct >= 70 ? "Richtig gut." : pct >= 50 ? "Solide – schau dir die Fehler nochmal an." : "Dranbleiben. Einmal wiederholen hilft.");
+    /* Feed forward: die schwächste Aufgabe beim Namen nennen (Prozessebene statt nur Prozentzahl) */
+    const weak = t.steps.map((st, k) => ({ st, d: p.done[k] })).filter((x) => x.d && typeof x.d === "object" && x.d.t > 0 && x.d.c < x.d.t)
+      .sort((a, b) => a.d.c / a.d.t - b.d.c / b.d.t)[0];
+    const weakLine = weak ? `<p class="hint finish-weak" style="margin-top:10px">${tr("Noch nicht sicher: {t}. Öffne die Aufgabe nochmal oder übe sie im Fehler-Stapel.", { t: esc(weak.st.title) })}</p>` : "";
     const idx = s.topics.indexOf(t);
     const nextTopic = s.topics.slice(idx + 1).concat(s.topics.slice(0, idx)).find((x) => x.steps.length && progress.ratio(s, x) < 1);
     const log = t.steps.map((st, k) => {
@@ -3655,6 +3759,7 @@
         <p class="finish-num">${pct === null ? "✓" : `${pct}<small>%</small>`}</p>
         <p class="h2" style="margin-top:16px">${msg}</p>
         <p class="eyebrow" style="margin-top:10px">${esc(t.title)} · ${sc.n ? tr("{a} von {b} Punkten", { a: sc.c, b: sc.n }) : tr("abgeschlossen")}</p>
+        ${weakLine}
       </section>
       <div id="log"></div>
       ${fehler.countTopic(s.id, t.id) ? `<a class="win topic-win fehler-card" href="#/fehler" style="margin-top:22px"><div class="bar"><span class="d"></span>${tr("Fehler-Stapel")}<span class="r">${fehler.countTopic(s.id, t.id)}</span></div><div class="body"><span class="title">${tr("Das nochmal üben")}</span><span class="meta">${tr("Falsche Aufgaben aus diesem Thema liegen im Stapel.")}</span></div></a>` : ""}

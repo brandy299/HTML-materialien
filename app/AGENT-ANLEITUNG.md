@@ -54,7 +54,7 @@ stehen in `app/README.md`. Kurzüberblick:
 | `spot` | „Finde den Fehler“: Briefausschnitt, eine Zeile ist falsch – antippen; Erklärung nach dem Tippen (siehe `app/README.md`) |
 | `word` | Word-Simulation: Dokument wie in Word formatieren – geführt (Aufgabe für Aufgabe) oder frei (Live-Checkliste); automatisch geprüft |
 | `cards` | Lernkarten Begriff/Erklärung |
-| `selfcheck` | Kann-Liste am Ende eines Themas |
+| `selfcheck` | **Entfernt (12.12.2026):** Kann-Listen nicht mehr verwenden. Engine-Typ bleibt nur für Rückfall. |
 
 Grafiken: nur die Bausteine `zeitstrahl()` und `ablauf()` (siehe `app/README.md` → „Grafiken“), keine eigenen SVGs/Bilder.
 Zusätzlich möglich: `help` (Merkkasten) pro Thema, `hints` (gestufte Tipps) pro Schritt,
@@ -74,7 +74,9 @@ Für Material, das nicht in die App passt (z. B. eine eigene interaktive Seite):
 - **Niveau niedrig halten:** kurze Sätze, ein Gedanke pro Folie, Fachbegriffe erklären.
   Ablenker in Quiz/Satzbausteinen = typische Schülerfehler (z. B. Vorzeichen vertauscht).
 - **Ordner:** Bei vielen Themen (z. B. Übungs- und Klausurmaterial) im Kurs `folders` anlegen und an den Themen `folder: "<id>"` setzen (siehe `app/README.md`). Die Hauptseite bleibt dann übersichtlich.
-- **Aufbau eines Themas:** `slides` → 2–4 Übungen (steigende Schwierigkeit) → optional `sentence` → optional `selfcheck`.
+- **Aufbau eines Themas:** `slides` → 2–4 Übungen (steigende Schwierigkeit) → optional `sentence`. Keine Kann-Liste (entfernt, Entscheidung yb 12.12.2026).
+- **Rechenthemen mit Ausblenden der Hilfe („Fading“):** Reihenfolge je Thema: (1) vollständig gelöstes Beispiel in einer Folie (eigene Zahlen, alle Schritte sichtbar), (2) Rechnung mit **einem fehlenden Schritt** (die übrigen Zwischenwerte stehen in der Fallbeschreibung; vorbelegte Rechenfelder gibt es noch nicht, bei Bedarf Issue mit Label `design`), (3) Rechnung mit mehreren fehlenden Schritten, (4) freie Aufgabe mit **anderen Zahlen und anderer Sachlage** (Transfer). Grund: Gelöste Beispiele helfen Anfänger/innen; das schrittweise Ausblenden ist der in der Literatur beschriebene Weg zum Selberlösen (Renkl & Atkinson 2003, nach Sweller et al. 2011, Kap. 13). Ein einzelnes Beispiel allein brachte in der Studie von Sweller & Cooper 1985 keinen Vorteil bei unähnlichen Aufgaben (siehe `docs/DIDAKTIK.md`, Zeile 6).
+- **Lesbarkeit:** Kurze Sätze (Ziel ≤ 15 Wörter pro Satz), ein Gedanke pro Satz. `node app/tools/check-kurse.js` meldet Folien mit Ø über 16 Wörtern pro Satz oder mehr als einem Satz über 25 Wörtern als Hinweis (kein Fehler).
 - **Inhalte aus den gelieferten Materialien** der Lehrkraft übernehmen (Zahlen, Namen, Modellunternehmen).
   Eigene Ergänzungen sparsam und fachlich korrekt; in der Commit-/PR-Beschreibung auflisten, was ergänzt wurde.
 - Rechnungen immer nachrechnen. Jede `calc`-Zeile braucht einen korrekten `value`.

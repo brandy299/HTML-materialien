@@ -327,17 +327,6 @@ LERNRAUM.subjects.push({
           text: "Mia {wakes} up at six o’clock. She {eats} breakfast with her mother. Then she {goes} to work by train. Mia doesn’t {drive} a car. {Does} she like her job? Yes, she does.",
           distractors: ["wake", "go", "eating"]
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann über Gewohnheiten und Fakten im Simple Present sprechen.",
-            "Ich weiß, dass he / she / it ein -s bekommt.",
-            "Ich kann das -s richtig schreiben (watches, studies, goes).",
-            "Ich kann Fragen mit do / does bilden.",
-            "Ich kann Kurzantworten geben (Yes, he does.)."
-          ]
-        }
       ]
     },
 
@@ -637,17 +626,6 @@ LERNRAUM.subjects.push({
           text: "It is eight o’clock in the office. Mia {is} drinking coffee. Her colleagues {are} talking about the weekend. I {am} writing an email. The boss is {not} working today. I {want} some coffee too.",
           distractors: ["do", "wanting", "were"]
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann sagen, was gerade jetzt passiert.",
-            "Ich kann am / is / are + -ing richtig bilden.",
-            "Ich kann das -ing richtig schreiben (making, running).",
-            "Ich kann Fragen und Verneinungen im Present Progressive bilden.",
-            "Ich weiß, welche Verben kein -ing bekommen (know, like, want)."
-          ]
-        }
       ]
     },
 
@@ -949,17 +927,6 @@ LERNRAUM.subjects.push({
           text: "Last weekend Mia {went} to the city. She {met} her friend Lina at the station. They {bought} new shoes. In the evening they watched a film. Mia {didn’t} stay long, because she was tired.",
           distractors: ["go", "buy", "goed"]
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann über die Vergangenheit erzählen.",
-            "Ich kann regelmäßige und unregelmäßige Formen bilden.",
-            "Ich kenne die wichtigsten unregelmäßigen Verben (went, saw, took …).",
-            "Ich kann Fragen und Verneinungen mit did bilden.",
-            "Ich weiß, wann es was / were heißt."
-          ]
-        }
       ]
     },
 
@@ -1304,17 +1271,6 @@ LERNRAUM.subjects.push({
           text: "Mia has lived in Oberhausen {*for|since} five years. She has worked at the bank {*since|for} 2022. I have known Tom {*for|since} three weeks. We have been here {*since|for} eight o’clock.",
           explain: "for + Zeitraum (five years, three weeks). since + Startpunkt (2022, eight o’clock)."
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann das Present Perfect mit have / has + 3. Form bilden.",
-            "Ich kenne wichtige 3. Formen (gone, seen, taken, written).",
-            "Ich kenne die Signalwörter already, just, yet, ever, never.",
-            "Ich kann for und since richtig benutzen.",
-            "Ich kann Present Perfect und Simple Past unterscheiden."
-          ]
-        }
       ]
     },
 
@@ -1446,15 +1402,6 @@ LERNRAUM.subjects.push({
           text: "At eight o’clock last night Harry {*was|were|is} flying on his broom. The students {*were|was|are} sitting in the Great Hall. Hermione was reading {*when|while|during} the owl arrived.",
           explain: "was / were + -ing für die laufende Handlung. Die kurze Unterbrechung steht mit when + Simple Past."
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann was / were + -ing bilden.",
-            "Ich kann sagen, was gerade lief, als etwas anderes passierte.",
-            "Ich kann while und when richtig benutzen."
-          ]
-        }
       ]
     },
 
@@ -1581,15 +1528,6 @@ LERNRAUM.subjects.push({
           text: "The phone is ringing. I {*will|am going to|go} answer it. We have already bought the tickets, so we {*are going to|will|go} watch the match. Look at the clouds! It {*is going to|will|goes} rain.",
           explain: "Spontan (Telefon klingelt) → will. Plan (Tickets gekauft) → going to. Beweis (Look!) → going to."
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann spontane Entscheidungen mit will ausdrücken.",
-            "Ich kann Pläne mit going to ausdrücken.",
-            "Ich kann will und going to mit ihren Signalen unterscheiden."
-          ]
-        }
       ]
     },
 
