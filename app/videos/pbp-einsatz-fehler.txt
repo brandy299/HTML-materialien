@@ -1,0 +1,36 @@
+Plan-Fehler sicher finden
+=========================
+
+PBP · Fehlersuche
+Vier Fehler im Plan. Wo?
+Mediaworld · Prüfen mit System.
+
+01 · Nicht raten
+Ein fertiger Plan liegt vor dir.
+Auf den ersten Blick wirkt er gut.
+Prüfe vier Punkte nacheinander.
+
+02 · Die Prüfliste
+1. Besetzung · 2. Azubis · 3. Tage-Spalte · 4. Pausen
+Prüfe Tag für Tag jede Schicht.
+Am Schluss die Spalte Tage.
+
+03 · Die Pausen-Falle
+Verstoß § 4 ArbZG
+Sonderschicht 09:00–17:00: 8 h
+! Pause im Plan: 0 Min.
+Ab mehr als 6 h: 30 Min. Pause.
+
+04 · Ersatz bei Ausfall
+Jemand meldet sich krank.
+Prüfe zuerst: Wer hat frei?
+Prüfe danach: Fachkraft & Tage?
+
+05 · Kurz testen
+Eine Teilzeitkraft (max. 3) arbeitet 4 Tage. Welche Regel?
+A) Ruhezeit verletzt
+B) Einsatztage überschritten
+C) Azubi allein
+Antwort: Einsatztage überschritten
+
+Jetzt Fehler finden.
