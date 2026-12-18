@@ -101,6 +101,8 @@
   --safe-t: env(safe-area-inset-top, 0px);
   --ease: cubic-bezier(.2, .8, .2, 1);
   --shadow: 4px 4px 0 var(--ink);
+  --shadow-sm: 3px 3px 0 var(--ink);
+  --ts-scale: 1;
 
   color-scheme: light;
 }
@@ -138,25 +140,39 @@ mark { background: var(--pink-fill); color: var(--ink); padding: 0 .12em; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 
-/* ── Typo ───────────────────────────────────────────────── */
+/* ── Typo & Umbruchschutz ───────────────────────────────── */
 .eyebrow { font: 500 12px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
 .display {
   font-family: var(--grot); font-weight: 800;
-  font-size: clamp(52px, 17vw, 96px); line-height: .86; letter-spacing: -.055em;
-  text-wrap: balance; hyphens: manual;
+  font-size: clamp(32px, calc(min(100vw / var(--ts-scale, 1), 560px) * 0.13), 72px);
+  line-height: .92; letter-spacing: -.05em;
+  text-wrap: balance; overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 10 4 4;
 }
-.display small { display: block; font-size: 15px; font-weight: 600; letter-spacing: -.005em; line-height: 1.35; color: var(--ink-2); margin-top: 14px; }
-.h1 { font-weight: 800; font-size: 34px; line-height: .95; letter-spacing: -.045em; text-wrap: balance; }
-.h2 { font-weight: 800; font-size: 26px; line-height: 1; letter-spacing: -.035em; text-wrap: balance; }
+.display small { display: block; font-size: 15px; font-weight: 600; letter-spacing: -.005em; line-height: 1.38; color: var(--ink-2); margin-top: 14px; }
+.h1 {
+  font-weight: 800;
+  font-size: clamp(24px, calc(min(100vw / var(--ts-scale, 1), 560px) * 0.075), 34px);
+  line-height: 1.02; letter-spacing: -.04em; text-wrap: balance;
+}
+.h2 {
+  font-weight: 800;
+  font-size: clamp(21px, calc(min(100vw / var(--ts-scale, 1), 560px) * 0.062), 26px);
+  line-height: 1.08; letter-spacing: -.03em; text-wrap: balance;
+}
 .lead { font-size: 16px; color: var(--ink-2); line-height: 1.5; }
+.h1, .h2, .lead, .win .say, .win .kick, .topic-win .title, .topic-win .meta, .s-title, .s-body,
+.q-text, .option, .sort-card .txt, .bin, .word, .pick, .crow .lbl, .flash .txt, .btn,
+.merk, .sol, .task-row .tt, .vc-txt b, .fh-title, .list-row, .action-strip, .path-title, .fl-title {
+  overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 10 4 4;
+}
 .section-head {
-  display: flex; align-items: center; gap: 10px; margin: 34px 0 14px;
+  display: flex; align-items: center; gap: 10px; margin: 30px 0 14px;
   font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink);
 }
 .section-head::after { content: ""; flex: 1; height: 1px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 5px); }
 
 /* ── Kopfzeile ──────────────────────────────────────────── */
-.topstrip { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; position: relative; z-index: 2; }
+.topstrip { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; min-height: 40px; position: relative; z-index: 2; }
 .tag-box {
   display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px;
   background: var(--paper); border: 1px solid var(--ink);
@@ -175,7 +191,7 @@ a.tag-box.ink { min-height: 44px; display: inline-flex; align-items: center; }
 .icon-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: square; }
 
 /* ── Hero mit Pixelwolke ────────────────────────────────── */
-.hero { position: relative; margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter) 8px; }
+.hero { position: relative; margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter) 14px; }
 .hero > canvas {
   position: absolute; left: 0; top: calc((var(--safe-t) + 12px) * -1);
   width: 100%; height: calc(100% + var(--safe-t) + 12px);
@@ -186,46 +202,101 @@ a.tag-box.ink { min-height: 44px; display: inline-flex; align-items: center; }
   background: linear-gradient(180deg, rgba(var(--paper-rgb),0) 45%, rgba(var(--paper-rgb),.8) 80%, var(--paper) 100%);
 }
 .hero > *:not(canvas) { position: relative; z-index: 1; }
-.hero .win { margin: 28px auto 0; max-width: 400px; }
-.hero .display { margin-top: 30px; }
+.hero .win { margin: 18px auto 0; max-width: 100%; }
+.hero .win > .body { background: var(--paper); padding: 18px; }
+.hero-prog { height: 8px; border: 1.5px solid var(--ink); background: var(--paper-2); margin-top: 12px; }
+.hero-prog i { display: block; height: 100%; background: var(--pink-deep); transition: width .35s var(--ease); }
+.hero .display { margin-top: 24px; }
 
-/* ── Fenster ────────────────────────────────────────────── */
+/* ── Ebene 1: Fokus-Fenster ─────────────────────────────── */
 .win { background: var(--paper); border: 2px solid var(--ink); box-shadow: var(--shadow); display: block; }
 .bar {
-  display: flex; align-items: center; gap: 8px; min-height: 28px; padding: 5px 9px;
+  display: flex; align-items: center; flex-wrap: nowrap; gap: 6px 8px; min-height: 28px; padding: 5px 9px;
   background: var(--ink); color: var(--paper);
-  font: 500 12px/1.2 var(--mono); letter-spacing: .02em;
+  font: 500 12px/1.25 var(--mono); letter-spacing: .02em;
+  overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto;
 }
+.bar > * { min-width: 0; }
 .bar .d { width: 9px; height: 9px; border-radius: 50%; background: var(--pink-fill); flex: none; }
 .bar .id { background: var(--pink-fill); color: var(--ink); font-weight: 700; padding: 2px 6px; }
-.bar .r { margin-left: auto; opacity: .7; white-space: nowrap; }
+.bar .badge-new { flex: none; }
+.bar .r { margin-left: auto; flex: 0 1 auto; max-width: 45%; opacity: .78; white-space: normal; text-align: right; }
 .win > .body { padding: 16px; background: var(--panel); }
-.win .kick { font: 500 13px/1.5 var(--mono); letter-spacing: .02em; text-transform: uppercase; }
-.win .say { font: 800 26px/1.05 var(--grot); letter-spacing: -.035em; margin: 8px 0 6px; }
+.win .kick { font: 500 13px/1.45 var(--mono); letter-spacing: .02em; text-transform: uppercase; color: var(--ink-2); }
+.win .say { font: 800 clamp(22px, 6vw, 26px)/1.08 var(--grot); letter-spacing: -.03em; margin: 6px 0; }
 .win .sub { font: 400 13px/1.5 var(--mono); color: var(--ink-2); }
 .win .actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
-a.win { transition: transform .12s, box-shadow .12s; }
-a.win:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
+a.win { transition: transform .12s var(--ease), box-shadow .12s var(--ease); }
+a.win:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+
+/* ── Ebene 2: Kompakte Aktions-Streifen ─────────────────── */
+.action-strip {
+  display: flex; align-items: center; gap: 12px;
+  padding: 13px 14px; margin-top: 14px; min-height: 62px;
+  background: var(--paper); border: 2px solid var(--ink); border-left: 7px solid var(--pink-deep);
+  box-shadow: var(--shadow-sm); color: var(--ink);
+  transition: transform .12s var(--ease), box-shadow .12s var(--ease), background .15s;
+}
+.action-strip:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+.action-strip.warn { border-left-color: var(--bad); }
+.action-strip.urgent { background: var(--pink-soft); border-left-color: var(--pink-deep); }
+.as-body { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.as-kick { font: 600 11px/1.25 var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--pink-ink); }
+.action-strip.warn .as-kick { color: var(--bad); }
+.as-title { font: 800 18px/1.15 var(--grot); letter-spacing: -.025em; color: var(--ink); }
+.as-sub { font: 400 13px/1.35 var(--grot); color: var(--ink-2); }
+.as-badge {
+  flex: none; min-width: 30px; height: 30px; padding: 0 8px; display: grid; place-items: center;
+  background: var(--ink); color: var(--paper); font: 700 13px/1 var(--mono); font-variant-numeric: tabular-nums;
+}
+.action-strip.warn .as-badge { background: var(--bad); color: var(--paper); }
+.as-go { flex: none; width: 18px; height: 18px; color: var(--ink-2); transition: transform .15s var(--ease), color .15s; }
+.as-go svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: square; }
 
 /* Pixel-Fortschritt */
-.blocks { display: flex; gap: 3px; margin-top: 12px; }
-.blocks i { flex: 1; height: 10px; border: 1.5px solid var(--ink); background: var(--paper); }
-.blocks i.on { background: var(--ink); }
+.blocks { display: flex; gap: 3px; margin-top: 10px; }
+.blocks i { flex: 1; height: 10px; border: 1.5px solid var(--ink); background: var(--paper-2); }
+.blocks i.on { background: var(--good); border-color: var(--good); }
+.blocks i.warn { background: var(--pink-fill); border-color: var(--ink); }
 
-/* Themenliste */
-.topics { display: grid; gap: 16px; }
-.topic-win .body { display: grid; gap: 4px; }
-.topic-win .title { font: 800 25px/1 var(--grot); letter-spacing: -.035em; }
-.topic-win .meta { font: 400 12px/1.4 var(--mono); color: var(--ink-2); margin-top: 4px; }
-.topic-win.done .bar { background: var(--pink-fill); color: var(--ink); }
-.topic-win.done .bar .d { background: var(--ink); }
-.topic-win.locked { opacity: .45; box-shadow: none; }
+/* ── Ebene 3: Ruhige Themen- & Kurskarten ───────────────── */
+.topics { display: grid; gap: 14px; }
+.topic-win { box-shadow: var(--shadow-sm); }
+.topic-win > .body { display: grid; gap: 6px; padding: 14px 16px 15px; background: var(--paper); }
+.topic-win:not(.exam-win):not(.drill-win) > .bar { background: var(--paper-2); color: var(--ink-2); border-bottom: 1.5px solid var(--panel-2); }
+.topic-win:not(.exam-win):not(.drill-win) > .bar .d { width: 8px; height: 8px; border-radius: 0; background: var(--pink-deep); }
+.card-head-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.card-head-row .title { flex: 1; min-width: 0; }
+.card-arrow { flex: none; width: 18px; height: 18px; margin-top: 3px; color: var(--ink-2); transition: transform .15s var(--ease), color .15s; }
+.card-arrow svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: square; }
+.topic-win .title { font: 800 22px/1.1 var(--grot); letter-spacing: -.03em; }
+.topic-win .meta { font: 400 13.5px/1.42 var(--grot); color: var(--ink-2); margin-top: 2px; }
+.topic-win.done:not(.exam-win) { border-left: 5px solid var(--good); }
+.topic-win.done:not(.exam-win) > .bar { background: var(--good-soft); color: var(--good); border-bottom-color: var(--good); }
+.topic-win.done:not(.exam-win) > .bar .d { background: var(--good); }
+.topic-win.done:not(.exam-win) > .bar .r { opacity: 1; font-weight: 700; }
+.topic-win.exam-win > .bar { background: var(--pink-fill); color: var(--ink); }
+.topic-win.exam-win > .bar .d { background: var(--ink); }
+.topic-win.exam-win > .bar .r { opacity: .92; }
+.topic-win.exam-win.done > .bar { background: var(--good); color: var(--paper); }
+.topic-win.drill-win { border-left: 5px solid var(--good); }
+.topic-win.drill-win > .bar { background: var(--ink); color: var(--paper); }
+.topic-win.drill-win > .bar .d { background: var(--term-ok); }
+.topic-win.drill-win > .bar .r { color: var(--term-ok); opacity: 1; }
+.topic-win.locked { opacity: .48; box-shadow: none; }
+.topic-win.locked > .body { background: var(--panel); }
+
+@media (hover: hover) {
+  a.win:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
+  a.win:hover .card-arrow, .action-strip:hover .as-go { transform: translateX(3px); color: var(--ink); }
+  .action-strip:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+}
 
 /* ── Buttons ────────────────────────────────────────────── */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 52px; padding: 0 20px;
-  font: 700 15px/1 var(--grot); letter-spacing: .04em; text-transform: uppercase;
+  height: auto; min-height: 52px; padding: 12px 18px; text-align: center; white-space: normal;
+  font: 700 15px/1.2 var(--grot); letter-spacing: .04em; text-transform: uppercase;
   background: var(--ink); color: var(--paper); border: 2px solid var(--ink);
   box-shadow: 4px 4px 0 rgba(30, 30, 30, .35);
   transition: transform .12s, box-shadow .12s, opacity .2s;
@@ -236,9 +307,9 @@ a.win:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
 .btn.ghost { background: var(--paper); color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
 .btn.pink { background: var(--pink-fill); color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
 .btn.good { background: var(--good); color: var(--paper); }
-.btn.small { min-height: 44px; padding: 0 14px; font-size: 13px; }
-.btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: square; }
-.u-link { font: 500 13px/1 var(--mono); text-decoration: underline; text-underline-offset: 3px; color: var(--ink-2); padding: 16px 4px; }
+.btn.small { min-height: 44px; padding: 10px 14px; font-size: 13px; }
+.btn svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: square; }
+.u-link { font: 500 13px/1.3 var(--mono); text-decoration: underline; text-underline-offset: 3px; color: var(--ink-2); padding: 14px 4px; }
 
 .dock {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
@@ -255,9 +326,9 @@ a.win:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
   display: flex; justify-content: center; gap: 6px;
   padding: 8px var(--gutter) calc(var(--safe-b) + 8px);
   background: var(--paper); border-top: 2px solid var(--ink);
-  transition: transform .3s var(--ease);
+  transition: transform .3s var(--ease), visibility 0s;
 }
-.tabbar.hidden { transform: translateY(110%); pointer-events: none; }
+.tabbar.hidden { transform: translateY(110%); visibility: hidden; pointer-events: none; transition: transform .3s var(--ease), visibility 0s linear .3s; }
 .tabbar a {
   flex: 1; max-width: 150px; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 6px;
   height: 44px; border: 1px solid var(--ink); background: var(--paper);
@@ -271,11 +342,17 @@ a.win:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
    ============================================================ */
 .player { max-width: 560px; margin: 0 auto; min-height: 100dvh; display: flex; flex-direction: column; padding: calc(var(--safe-t) + 12px) 0 calc(var(--safe-b) + 110px); }
 .player.has-pad { padding-bottom: calc(var(--safe-b) + 300px); }
-.player-top { display: flex; align-items: center; gap: 12px; padding: 0 var(--gutter); }
-.progress { flex: 1; display: flex; gap: 3px; }
-.progress i { flex: 1; height: 12px; border: 1.5px solid var(--ink); background: var(--paper); position: relative; overflow: hidden; }
+.player-top { display: flex; align-items: center; gap: 10px; padding: 0 var(--gutter); }
+.player-top .exit-btn { border: 1.5px solid var(--ink); box-shadow: none; background: var(--paper-2); }
+.progress { flex: 1; min-width: 0; display: flex; gap: 3px; }
+.progress i { flex: 1; height: 10px; border: 1.5px solid var(--ink); background: var(--paper); position: relative; overflow: hidden; }
 .progress i::after { content: ""; position: absolute; inset: 0; background: var(--ink); transform: scaleX(var(--f, 0)); transform-origin: left; transition: transform .4s var(--ease); }
-.player-head { padding: 20px var(--gutter) 4px; }
+.progress i.seg-ok::after { background: var(--good); }
+.progress i.seg-warn::after { background: var(--pink-deep); }
+.progress i.seg-cur { border-color: var(--pink-deep); }
+.progress i.seg-cur::after { background: var(--pink-fill); }
+.progress-cnt { flex: none; font: 700 12px/1 var(--mono); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.player-head { padding: 18px var(--gutter) 4px; }
 .player-head .h1 { margin-top: 8px; }
 .player-body { flex: 1; padding: 16px var(--gutter) 0; animation: enter .35s var(--ease) both; }
 
@@ -323,10 +400,11 @@ a.win:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
 .slide.dark .s-body .note { color: var(--term-mut); }
 .s-body .formula { font: 700 14.5px/1.45 var(--mono); padding: 10px 12px; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); }
 .slide.dark .s-body .formula { background: transparent; color: var(--paper); border-color: var(--pink); }
-.s-body .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.s-body .pair > div { padding: 12px; background: var(--panel); border: 1.5px solid var(--ink); color: var(--ink); font-size: 14.5px; line-height: 1.4; }
+.s-body .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.s-body .pair > div { min-width: 0; padding: 12px; background: var(--panel); border: 1.5px solid var(--ink); color: var(--ink); font-size: 14.5px; line-height: 1.4; }
 .s-body .pair b { display: block; font: 700 12px/1.3 var(--mono); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
 .s-body .pair > div:first-child b { color: var(--pink-ink); }
+@media (max-width: 360px) { .s-body .pair { grid-template-columns: 1fr; } }
 .terms { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr); max-width: 100%; border: 2px solid var(--ink); }
 .terms dt, .terms dd { padding: 9px 10px; border-top: 1px solid var(--panel-2); font-size: 14px; line-height: 1.35; }
 .terms dt { font: 700 12px/1.35 var(--mono); background: var(--panel); color: var(--ink); border-right: 1.5px solid var(--ink); }
@@ -340,14 +418,57 @@ a.win:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
 .dots i.on { background: var(--ink); }
 .swipe-hint { text-align: center; font: 400 12px/1 var(--mono); color: var(--ink-2); margin-top: 12px; }
 
+/* ── Lernpfad (Themenansicht) ───────────────────────────── */
+.path-list { list-style: none; border: 0; margin: 0; padding: 6px 0; background: var(--paper); }
+.path-step { position: relative; }
+.path-step + .path-step::before {
+  content: ""; position: absolute; left: 27px; top: -10px; height: 22px; width: 2px;
+  background: var(--panel-2); z-index: 0; pointer-events: none;
+}
+.path-step.is-done + .path-step::before { background: var(--good); }
+.path-step.is-warn + .path-step::before { background: var(--bad); }
+.path-row {
+  position: relative; z-index: 1; display: flex; align-items: center; gap: 12px;
+  min-height: 58px; padding: 10px 12px; color: var(--ink);
+  transition: background .15s;
+}
+.path-row + .path-row, .path-step + .path-step .path-row { border-top: 1px solid var(--panel-2); }
+.path-step.is-next .path-row { background: var(--pink-soft); }
+.path-node {
+  flex: none; width: 32px; height: 32px; display: grid; place-items: center;
+  border: 2px solid var(--ink); background: var(--paper);
+  font: 700 13px/1 var(--mono); font-variant-numeric: tabular-nums;
+}
+.path-step.is-done .path-node { background: var(--good); border-color: var(--good); color: var(--paper); }
+.path-step.is-warn .path-node { background: var(--bad); border-color: var(--bad); color: var(--paper); }
+.path-step.is-next .path-node { background: var(--pink-fill); border-color: var(--ink); color: var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+.path-main { flex: 1; min-width: 0; display: grid; gap: 3px; }
+.path-title { font: 700 15.5px/1.25 var(--grot); color: var(--ink); }
+.path-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font: 500 12px/1.3 var(--mono); color: var(--ink-2); }
+.path-ico { flex: none; width: 13px; height: 13px; display: inline-grid; place-items: center; color: var(--pink-ink); }
+.path-ico svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: square; }
+.path-score { flex: none; font: 700 12.5px/1 var(--mono); padding: 4px 7px; border: 1.5px solid var(--panel-2); background: var(--paper-2); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.path-score.ok { border-color: var(--good); background: var(--good-soft); color: var(--good); }
+.path-score.warn { border-color: var(--bad); background: var(--bad-soft); color: var(--bad); }
+.path-row .card-arrow { margin-top: 0; }
+@media (hover: hover) {
+  .path-row:hover { background: var(--paper-2); }
+  .path-step.is-next .path-row:hover { background: var(--pink-soft); }
+  .path-row:hover .card-arrow { transform: translateX(3px); color: var(--ink); }
+}
+
 /* ── Terminal ───────────────────────────────────────────── */
 .term {
   margin-top: 14px; padding: 12px 14px; background: var(--term-bg); color: var(--term-text);
-  font: 500 13.5px/1.6 var(--mono); border: 2px solid var(--ink);
+  font: 500 13.5px/1.6 var(--mono); border: 2px solid var(--ink); overflow-wrap: break-word;
   animation: enter .3s var(--ease) both;
 }
+.term.is-ok { border-left: 6px solid var(--term-ok); }
+.term.is-no { border-left: 6px solid var(--pink); }
 .term .ln { display: block; white-space: pre-wrap; }
-.term .p { color: var(--pink); }
+.term .ln.p { color: var(--pink); font: 600 11.5px/1.3 var(--mono); opacity: .88; margin-bottom: 4px; }
+.term.is-fb .ln:not(.p) { font: 500 15px/1.5 var(--grot); letter-spacing: 0; }
+.term.is-fb .ok, .term.is-fb .no { font: 700 14.5px/1.5 var(--mono); }
 .term .ok { color: var(--term-ok); }
 .term .no { color: var(--pink); }
 .term .mut { color: var(--term-mut); }
@@ -359,17 +480,19 @@ a.win:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
 .option {
   display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
   min-height: 58px; padding: 10px 12px; background: var(--paper);
-  border: 2px solid var(--ink); font-size: 15.5px; line-height: 1.3;
-  transition: background .15s, transform .1s;
+  border: 2px solid var(--ink); font-size: 15.5px; line-height: 1.32;
+  transition: background .15s, transform .1s, box-shadow .15s;
 }
+.option > span:last-child { flex: 1; min-width: 0; }
 .option:active { transform: translate(2px, 2px); }
 .option .key { flex: none; width: 28px; height: 28px; display: grid; place-items: center; font: 700 13px/1 var(--mono); border: 1.5px solid var(--ink); background: var(--panel); }
-.option.sel { background: var(--ink); color: var(--paper); }
-.option.sel .key { background: var(--pink-fill); color: var(--ink); border-color: var(--pink); }
-.option.right { background: var(--good-soft); }
-.option.right .key { background: var(--good); color: var(--paper); }
-.option.wrong { background: var(--bad-soft); text-decoration: line-through; text-decoration-thickness: 1.5px; }
-.option.wrong .key { background: var(--bad); color: var(--paper); }
+.option.sel { background: var(--pink-soft); color: var(--ink); box-shadow: inset 6px 0 0 var(--pink-deep); }
+.option.sel .key { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.option.right { background: var(--good-soft); border-color: var(--good); box-shadow: inset 6px 0 0 var(--good); }
+.option.right .key { background: var(--good); color: var(--paper); border-color: var(--good); }
+.option.wrong { background: var(--bad-soft); border-color: var(--bad); box-shadow: inset 6px 0 0 var(--bad); text-decoration: none; }
+.option.wrong > span:last-child { opacity: .82; }
+.option.wrong .key { background: var(--bad); color: var(--paper); border-color: var(--bad); }
 .options.locked .option { pointer-events: none; }
 
 /* ── Zuordnen ───────────────────────────────────────────── */
@@ -383,12 +506,13 @@ a.win:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
 @keyframes pop { from { opacity: 0; transform: translateY(14px); } }
 @keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
 .bins { display: grid; gap: 10px; }
-.bins.two { grid-template-columns: 1fr 1fr; }
+.bins.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .bin {
-  min-height: 60px; padding: 10px; text-align: center;
+  min-width: 0; min-height: 60px; padding: 10px; text-align: center;
   background: var(--panel); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
   font: 700 14.5px/1.2 var(--grot); transition: transform .1s, box-shadow .1s;
 }
+@media (max-width: 340px) { .bins.two { grid-template-columns: 1fr; } }
 .bin:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
 .bin .cnt { display: block; font: 500 11px/1 var(--mono); color: var(--ink-2); margin-top: 5px; }
 .bins.locked .bin { pointer-events: none; }
@@ -397,8 +521,9 @@ a.win:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
 .cloze { font-size: 17px; line-height: 2.3; padding: 14px; background: var(--paper); }
 .gap {
   display: inline-flex; align-items: center; justify-content: center; vertical-align: middle;
-  min-width: 84px; min-height: 34px; padding: 0 10px; margin: 0 2px;
-  font: 700 13px/1.2 var(--mono); background: var(--panel); border: 1.5px dashed var(--ink); color: var(--ink-3);
+  min-width: 84px; max-width: 100%; height: auto; min-height: 34px; padding: 4px 10px; margin: 0 2px;
+  white-space: normal; overflow-wrap: break-word; text-align: center;
+  font: 700 13px/1.3 var(--mono); background: var(--panel); border: 1.5px dashed var(--ink); color: var(--ink-3);
 }
 .gap.active { border: 2px solid var(--ink); background: var(--pink-fill); color: var(--ink); }
 .gap.filled { border-style: solid; background: var(--paper); color: var(--ink); }
@@ -406,7 +531,8 @@ a.win:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
 .gap.wrong { background: var(--bad-soft); color: var(--bad); border: 1.5px solid var(--bad); text-decoration: line-through; }
 .bank { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .word {
-  min-height: 42px; padding: 0 12px; font: 600 13.5px/1 var(--mono);
+  min-height: 44px; max-width: 100%; padding: 8px 12px; font: 600 13.5px/1.25 var(--mono);
+  white-space: normal; text-align: left;
   background: var(--paper); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
   transition: transform .1s, box-shadow .1s, opacity .2s;
 }
@@ -427,10 +553,10 @@ a.win:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
 .crow:first-of-type { border-top: 0; }
 .crow.sum { background: var(--panel); border-top: 1.5px solid var(--ink); }
 .crow.sep { border-top: 2px solid var(--ink); }
-.crow .lbl { flex: 1; font-size: 14px; line-height: 1.3; }
+.crow .lbl { flex: 1; min-width: 0; font-size: 14px; line-height: 1.3; }
 .crow.sum .lbl { font-weight: 700; }
 .cell {
-  flex: none; min-width: 96px; height: 44px; display: flex; align-items: center; justify-content: flex-end; gap: 6px; padding: 0 10px;
+  flex: none; min-width: 84px; height: 44px; display: flex; align-items: center; justify-content: flex-end; gap: 6px; padding: 0 10px;
   font: 700 19px/1 var(--mono); border: 2px solid var(--ink); background: var(--paper); color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
@@ -486,8 +612,31 @@ a.win:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
 .material p { color: var(--ink-2); margin: 8px 0 16px; }
 
 /* ── Abschluss ──────────────────────────────────────────── */
-.finish-num { font: 800 clamp(96px, 34vw, 170px)/.8 var(--grot); letter-spacing: -.07em; margin-top: 36px; font-variant-numeric: tabular-nums; }
+.finish-num { font: 800 clamp(64px, calc(min(100vw / var(--ts-scale, 1), 560px) * 0.25), 144px)/.82 var(--grot); letter-spacing: -.06em; margin-top: 28px; font-variant-numeric: tabular-nums; }
 .finish-num small { font-size: .3em; letter-spacing: -.03em; }
+.finish-log { margin-top: 18px; }
+.finish-log .bar .p { color: var(--pink); }
+.fl-list { display: grid; background: var(--paper); }
+.fl-row {
+  display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 9px 12px;
+  color: var(--ink); transition: background .15s;
+}
+.fl-row + .fl-row { border-top: 1px solid var(--panel-2); }
+.fl-st {
+  flex: none; width: 24px; height: 24px; display: grid; place-items: center;
+  border: 1.5px solid var(--ink); font: 700 11px/1 var(--mono); background: var(--paper-2);
+}
+.fl-st.ok { background: var(--good); border-color: var(--good); color: var(--paper); }
+.fl-st.warn { background: var(--bad); border-color: var(--bad); color: var(--paper); }
+.fl-title { flex: 1; min-width: 0; font: 600 14.5px/1.3 var(--grot); }
+.fl-sc { flex: none; font: 700 13px/1 var(--mono); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.fl-sc.ok { color: var(--good); }
+.fl-sc.warn { color: var(--bad); }
+.fl-row .card-arrow { margin-top: 0; }
+@media (hover: hover) {
+  .fl-row:hover { background: var(--paper-2); }
+  .fl-row:hover .card-arrow { transform: translateX(3px); color: var(--ink); }
+}
 
 /* ── Profil ─────────────────────────────────────────────── */
 .input {
@@ -497,15 +646,16 @@ a.win:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
 .input:focus { outline: none; background: var(--pink-soft); }
 .field { display: block; }
 .field span { display: block; font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 8px; }
-.stat-row { display: grid; grid-template-columns: repeat(3, 1fr); border: 2px solid var(--ink); box-shadow: var(--shadow); }
-.stat { padding: 12px; background: var(--paper); }
+.stat-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 2px solid var(--ink); box-shadow: var(--shadow); }
+.stat { min-width: 0; padding: 10px 8px; background: var(--paper); }
 .stat + .stat { border-left: 1.5px solid var(--ink); }
-.stat .v { font: 800 34px/1 var(--grot); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
-.stat .k { font: 400 11px/1.3 var(--mono); color: var(--ink-2); margin-top: 6px; text-transform: uppercase; letter-spacing: .04em; }
+.stat .v { font: 800 clamp(22px, 6.5vw, 34px)/1 var(--grot); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.stat .k { font: 400 11px/1.3 var(--mono); color: var(--ink-2); margin-top: 6px; text-transform: uppercase; letter-spacing: .04em; overflow-wrap: break-word; hyphens: auto; }
 .list { border: 2px solid var(--ink); background: var(--paper); }
-.list-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 54px; padding: 0 14px; width: 100%; text-align: left; font-size: 15px; }
+.list-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 54px; padding: 8px 14px; width: 100%; text-align: left; font-size: 15px; }
+.list-row > span:first-child { min-width: 0; }
 .list-row + .list-row { border-top: 1px solid var(--panel-2); }
-.list-row .v { font: 500 13px/1 var(--mono); color: var(--ink-2); }
+.list-row .v { flex: none; font: 500 13px/1 var(--mono); color: var(--ink-2); }
 .list-row.danger { color: var(--bad); font-weight: 600; }
 
 /* Kuratierung */
@@ -574,14 +724,14 @@ a.win:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
 .timer.low { background: var(--pink-fill); color: var(--ink); animation: blink 1s steps(1) infinite; }
 .timer.over { background: var(--bad); color: var(--paper); }
 @keyframes blink { 50% { opacity: .55; } }
-.exam-win .bar { background: var(--pink-deep); }
-.exam-win.done .bar { background: var(--pink-fill); }
+.exam-win > .bar { background: var(--pink-deep); color: var(--paper); }
+.exam-win.done > .bar { background: var(--good); color: var(--paper); }
 .task-row { border-top: 1px solid var(--panel-2); }
 .task-row:first-child { border-top: 0; }
 .task-row summary { display: flex; align-items: center; gap: 10px; padding: 12px; cursor: pointer; list-style: none; }
 .task-row summary::-webkit-details-marker { display: none; }
 .task-row .tn { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border: 2px solid var(--ink); font: 700 12px/1 var(--mono); }
-.task-row .tt { flex: 1; font-weight: 600; font-size: 14.5px; line-height: 1.3; }
+.task-row .tt { flex: 1; min-width: 0; font-weight: 600; font-size: 14.5px; line-height: 1.3; }
 .task-row .tp { flex: none; font: 700 14px/1 var(--mono); padding: 6px 8px; border: 1.5px solid var(--ink); font-variant-numeric: tabular-nums; }
 .task-row .tp.ok { background: var(--good-soft); color: var(--good); border-color: var(--good); }
 .task-row .tp.part { background: var(--pink-soft); }
@@ -651,8 +801,8 @@ a.win:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
 /* ── Toast ──────────────────────────────────────────────── */
 .toast {
   position: fixed; left: 50%; bottom: calc(var(--safe-b) + 90px); z-index: 60; transform: translateX(-50%);
-  padding: 10px 14px; background: var(--ink); color: var(--paper); font: 500 13px/1 var(--mono);
-  border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--pink); animation: enter .25s var(--ease) both; white-space: nowrap;
+  max-width: calc(100vw - 32px); padding: 10px 14px; background: var(--ink); color: var(--paper); font: 500 13px/1.35 var(--mono);
+  border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--pink); animation: enter .25s var(--ease) both; white-space: normal; text-align: center;
 }
 
 /* Pixel-Konfetti */
@@ -688,6 +838,7 @@ body.sim-on .sim-file span { overflow: hidden; text-overflow: ellipsis; white-sp
 body.sim-on .player-top .progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; gap: 0; }
 body.sim-on .player-top .progress i { height: 3px; border: 0; background: #ececec; }
 body.sim-on .player-top .progress i::after { background: var(--sim-blue); transition: transform .3s var(--ease); }
+body.sim-on .player-top .progress-cnt { display: none; }
 body.sim-on .player-body { flex: 1; min-height: 0; padding: 0; overflow: hidden; animation: none; display: flex; flex-direction: column; }
 body.sim-on .dock { position: static; border-top: 1px solid var(--sim-line); background: #fff; padding: 8px 10px calc(env(safe-area-inset-bottom, 0px) + 8px); }
 body.sim-on .dock-inner { max-width: none; flex-wrap: nowrap; align-items: center; gap: 8px; }
@@ -889,7 +1040,7 @@ body.sim-on .dock-inner .btn svg { width: 15px; height: 15px; }
 .dia-time .dt-card { position: absolute; max-width: 58%; padding: 5px 8px; background: var(--paper); border: 1.5px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); }
 .dia-time .dt-card.hi { background: var(--pink-soft); }
 .dia-time .dt-card b { display: block; font: 700 10.5px/1.25 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--pink-ink); }
-.dia-time .dt-card span { display: block; font: 700 13.5px/1.2 var(--grot); letter-spacing: -.01em; white-space: nowrap; }
+.dia-time .dt-card span { display: block; font: 700 13.5px/1.2 var(--grot); letter-spacing: -.01em; white-space: normal; overflow-wrap: break-word; }
 .dia-time .dt-axis { position: absolute; left: 0; right: 0; bottom: 0; height: 14px; font: 500 10.5px/14px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
 .dia-time .dt-axis span { position: absolute; top: 0; white-space: nowrap; }
 .dia-flow { display: grid; justify-items: stretch; }
@@ -928,6 +1079,11 @@ body.sim-on .dock-inner .btn svg { width: 15px; height: 15px; }
 html.lang-ar {
   --mono: "JetBrains Mono", "Noto Sans Arabic", "Segoe UI", Tahoma, "Geeza Pro", system-ui, sans-serif;
   --grot: "Archivo", "Noto Sans Arabic", "Segoe UI", Tahoma, "Geeza Pro", "Helvetica Neue", Arial, system-ui, sans-serif;
+}
+html.lang-ar :is(.display, .h1, .h2, .lead, .win .say, .win .kick, .topic-win .title, .topic-win .meta, .s-title, .s-body,
+  .q-text, .option, .sort-card .txt, .bin, .word, .pick, .crow .lbl, .flash .txt, .btn, .merk, .sol, .task-row .tt,
+  .vc-txt b, .fh-title, .list-row, .action-strip, .path-title, .fl-title, .stat .k) {
+  hyphens: none; -webkit-hyphens: none;
 }
 html.lang-ar .kick, html.lang-ar .eyebrow, html.lang-ar .section-head, html.lang-ar .bar, html.lang-ar .btn,
 html.lang-ar .hint, html.lang-ar .tip-n, html.lang-ar .q-count, html.lang-ar .swipe-hint, html.lang-ar .stat .k,
@@ -992,7 +1148,6 @@ html.lang-ar .s-body li[dir="rtl"]::before, html.lang-ar .merk li[dir="rtl"]::be
    Tinte und Papier tauschen die Rollen; gefüllte Flächen (Knöpfe, Tabs) werden
    dadurch hell mit dunkler Schrift. Rosa-Flächen werden dunkler (--pink-fill). */
 :root[data-theme="dark"] {
-  --good: #2FB67F;
   --paper: #141414; --paper-2: #1B1B1B; --panel: #242424; --panel-2: #343434;
   --ink: #F2F2EF; --ink-2: #BDBDB9; --ink-3: #85857F;
   --pink: #F386A1; --pink-deep: #E06BC4; --pink-soft: #3A1F2B; --pink-ink: #F7A3D4; --pink-fill: #B03B78;
@@ -1000,14 +1155,22 @@ html.lang-ar .s-body li[dir="rtl"]::before, html.lang-ar .merk li[dir="rtl"]::be
   --term-bg: #0A0A0A; --term-text: #E8E8E6; --term-ok: #5CE0A8; --term-mut: #9A9A98;
   --paper-rgb: 20, 20, 20;
   --shadow: 4px 4px 0 #5C2A43;
+  --shadow-sm: 3px 3px 0 #5C2A43;
   color-scheme: dark;
 }
 :root[data-theme="dark"] .btn.pink { box-shadow: 4px 4px 0 #5C2A43; }
 :root[data-theme="dark"] .term { border-color: var(--pink-deep); }
+:root[data-theme="dark"] .term.is-ok { border-left-color: var(--term-ok); }
+:root[data-theme="dark"] .term.is-no { border-left-color: var(--pink); }
 :root[data-theme="dark"] .qr-box { background: #fff; }
 :root[data-theme="dark"] .qr-box svg { color: #000; }
+@media (hover: hover) {
+  :root[data-theme="dark"] a.win:hover, :root[data-theme="dark"] .action-strip:hover { box-shadow: 5px 5px 0 #5C2A43; }
+}
 
 /* ── Textgröße (Profil → Darstellung) ──────────────────────── */
+:root[data-ts="l"] { --ts-scale: 1.12; }
+:root[data-ts="xl"] { --ts-scale: 1.25; }
 :root[data-ts="l"] body { zoom: 1.12; }
 :root[data-ts="xl"] body { zoom: 1.25; }
 
@@ -1372,7 +1535,6 @@ body.sim-win { --sim-blue: #0067c0; --sim-blue-soft: #dbeafa; --sim-sel: #cce4f7
   .wn-win { inset: 24px 8vw 12px; border: 1px solid #aaa; box-shadow: 0 12px 40px rgba(0, 0, 0, .45); border-radius: 8px; overflow: hidden; }
   .wn-pop { left: 8vw; right: 8vw; }
 }
-=======
 /* Einklappbare Einleitung (Probeklausur): offen beim ersten Besuch, danach zu */
 .fold > summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; list-style: none; }
 .fold > summary::-webkit-details-marker { display: none; }
@@ -1421,20 +1583,28 @@ body.sim-win { --sim-blue: #0067c0; --sim-blue-soft: #dbeafa; --sim-sel: #cce4f7
 .intro-line { margin: 8px 0 0; font: 500 13px/1.5 var(--mono); color: var(--ink-2); }
 @media (max-width: 520px) { .hero .big-art { display: none; } }
 
-/* Kompakte Kurskarten (Startseite): ohne Bild, schmaler Fortschrittsbalken, Beschreibung auf 2 Zeilen */
+/* Kompakte Kurskarten (Startseite): papierweiß, klarer Fortschrittsbalken, Beschreibung auf 2 Zeilen */
 .course-card .body { gap: 6px; }
-.course-card .title { font-size: 22px; }
-.course-card .cc-bar { height: 6px; border: 1.5px solid var(--ink); background: var(--paper); }
-.course-card .cc-bar i { display: block; height: 100%; background: var(--ink); }
+.course-card .title { font-size: 21px; }
+.course-card .cc-foot { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+.course-card .cc-bar { flex: 1; min-width: 0; height: 8px; border: 1.5px solid var(--ink); background: var(--paper-2); }
+.course-card .cc-bar.big { height: 10px; }
+.course-card .cc-bar i { display: block; height: 100%; background: var(--pink-deep); transition: width .35s var(--ease); }
+.course-card .cc-bar.full i { background: var(--good); }
+.course-card .cc-pct { flex: none; font: 700 12.5px/1 var(--mono); color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .course-card .meta { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 0; }
 @media (max-width: 600px) { .topics { gap: 12px; } }
 
 /* ── Meine Klasse (Startseite) ─────────────────────────── */
-.klasse { margin-top: 26px; }
-.klasse-head { margin-top: 0; }
-.klasse-head .u-link { display: inline-block; margin-top: 8px; min-height: 44px; line-height: 44px; margin-top: 0; }
-.klasse-head { margin-bottom: 4px; }
-.klasse-ask .body { gap: 0; }
+.klasse { margin-top: 22px; }
+.klasse-head {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  margin: 0 0 12px; padding-top: 10px; border-top: 2px solid var(--ink);
+}
+.klasse-head .u-link { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 0; margin: 0; }
+.klasse-ask > .bar { background: var(--paper-2); color: var(--ink-2); border-bottom: 1.5px solid var(--panel-2); }
+.klasse-ask > .bar .d { width: 8px; height: 8px; border-radius: 0; background: var(--pink-deep); }
+.klasse-ask > .body { background: var(--paper); gap: 0; }
 .klasse-pick { display: flex; flex-wrap: wrap; gap: 8px; }
 .klasse-pick .tag-box { min-height: 44px; padding: 0 16px; box-shadow: 2px 2px 0 var(--ink); font-size: 15px; }
 .klasse-pick .tag-box[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
@@ -1442,10 +1612,8 @@ body.sim-win { --sim-blue: #0067c0; --sim-blue-soft: #dbeafa; --sim-sel: #cce4f7
 .klausur-hint .kh-k { display: block; font: 500 12px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
 .klausur-hint svg { width: 22px; height: 22px; flex: none; }
 .klausur-hint .kh-b { display: flex; align-items: center; gap: 8px; margin-top: 6px; min-height: 44px; font: 800 20px/1.1 var(--grot); letter-spacing: -.02em; }
-.course-card .cc-bar.big { height: 12px; }
-.course-card .cc-pct { font: 700 13px/1 var(--mono); }
-.alle { margin-top: 30px; }
-.alle-sum { display: flex; justify-content: space-between; align-items: center; min-height: 52px; padding: 0 16px; border: 2px solid var(--ink); background: var(--paper); font: 800 20px/1 var(--grot); letter-spacing: -.02em; cursor: pointer; list-style: none; }
+.alle { margin-top: 26px; }
+.alle-sum { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 52px; padding: 10px 16px; border: 2px solid var(--ink); background: var(--paper); font: 800 20px/1.1 var(--grot); letter-spacing: -.02em; cursor: pointer; list-style: none; }
 .alle-sum::-webkit-details-marker { display: none; }
 .alle-sum .v { font: 500 13px var(--mono); }
 .alle[open] > .alle-sum { background: var(--ink); color: var(--paper); }
@@ -1463,20 +1631,28 @@ body.sim-win { --sim-blue: #0067c0; --sim-blue-soft: #dbeafa; --sim-sel: #cce4f7
   .view.home-view .topics > .topic-win:only-child { grid-column: 1 / -1; }
 }
 
-/* Hilfe: Merkkästen nach Kurs gruppiert, Kopfzeile zweizeilig und einheitlich */
-.merk-group { display: grid; gap: 12px; }
+/* Hilfe: Merkkästen nach Kurs gruppiert, ruhige papierweiße Karten statt schwarzer Balken-Wand */
+.merk-group { display: grid; gap: 10px; }
 .merk-course { font: 600 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin: 18px 0 8px; }
-.merk-win > summary.bar { display: grid; grid-template-columns: auto 1fr auto; column-gap: 10px; align-items: center; min-height: 48px; padding-block: 8px; height: auto; }
-.merk-win > summary.bar .mw-t { grid-column: 2; min-width: 0; overflow-wrap: anywhere; }
-.merk-win > summary.bar .mw-k { grid-column: 2; font: 400 12px/1.3 var(--mono); color: var(--term-mut, #bbb); }
-.merk-win > summary.bar .mw-c { grid-row: 1 / span 2; grid-column: 3; }
+.merk-win { box-shadow: var(--shadow-sm); }
+.merk-win > summary.bar {
+  display: grid; grid-template-columns: auto 1fr auto; column-gap: 10px; align-items: center;
+  min-height: 52px; padding: 10px 12px; height: auto;
+  background: var(--paper); color: var(--ink); border-left: 5px solid var(--pink-fill);
+}
+.merk-win > summary.bar .d { width: 8px; height: 8px; border-radius: 0; background: var(--pink-deep); }
+.merk-win[open] > summary.bar { background: var(--paper-2); border-bottom: 1.5px solid var(--panel-2); }
+.merk-win > summary.bar .mw-t { grid-column: 2; min-width: 0; font: 700 15.5px/1.25 var(--grot); color: var(--ink); overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
+.merk-win > summary.bar .mw-k { grid-column: 2; font: 400 12px/1.3 var(--mono); color: var(--ink-2); }
+.merk-win > summary.bar .mw-c { grid-row: 1 / span 2; grid-column: 3; font-size: 14px; color: var(--ink-2); transition: transform .2s var(--ease); }
+.merk-win[open] > summary.bar .mw-c { transform: rotate(180deg); color: var(--ink); }
 .merk-more > summary { cursor: pointer; margin-top: 14px; list-style: none; }
 .merk-more > summary::-webkit-details-marker { display: none; }
-.terms dd, .terms dt { overflow-wrap: anywhere; }
+.terms dd, .terms dt { overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
 .terms dt { max-width: 11em; }
 
 /* Lesbarkeit: Kurzbeschreibungen in Grotesk statt Schreibmaschinenschrift (Mono nur für Labels) */
-.topic-win .meta { font-family: var(--grot, "Archivo", system-ui, sans-serif); font-size: 14px; line-height: 1.45; }
+.topic-win .meta { font-family: var(--grot, "Archivo", system-ui, sans-serif); font-size: 13.5px; line-height: 1.45; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
@@ -27987,6 +28163,23 @@ window.LERNRAUM_I18N = {
     reset: '<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5"/></svg>',
     del: '<svg viewBox="0 0 24 24"><path d="M9 6h11v12H9l-6-6zM12 9l5 6M17 9l-5 6"/></svg>'
   };
+  const STEP_ICO = {
+    slides: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14"/><path d="M8 21h8M12 18v3"/></svg>',
+    quiz: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.5 1.5c0 1.5-2 2-2 3.2M12 17.2v.3"/></svg>',
+    sort: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="16"/><rect x="13" y="4" width="8" height="16"/></svg>',
+    cloze: '<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h7M14 12h6M4 17h12"/></svg>',
+    sentence: '<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h7M14 12h6M4 17h12"/></svg>',
+    calc: '<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>',
+    cards: '<svg viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="15"/><path d="M4 7v14h12"/></svg>',
+    spot: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>',
+    video: ICON.play,
+    word: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13"/><path d="M8 20h8M12 17v3"/></svg>',
+    ppt: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13"/><path d="M8 20h8M12 17v3"/></svg>',
+    xls: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13"/><path d="M8 20h8M12 17v3"/></svg>',
+    win: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13"/><path d="M8 20h8M12 17v3"/></svg>',
+    link: ICON.link
+  };
+  const stepIcon = (type) => `<span class="path-ico" aria-hidden="true">${STEP_ICO[type] || ICON.arrow}</span>`;
   const HOWTO = {
     slides: "Tippe auf ‹ › oder wische nach links, um weiterzublättern. Lies jede Folie in Ruhe – die Aufgaben danach bauen darauf auf.",
     quiz: "Tippe eine Antwort an und dann auf „Prüfen“. Genau eine Antwort ist richtig.",
@@ -28047,14 +28240,22 @@ window.LERNRAUM_I18N = {
     setTimeout(() => { r.textContent = text; }, 60);
   }
   function term(lines) {
-    const el = h(`<div class="term">${lines.map(([cls, txt]) => `<span class="ln ${cls}">${txt}</span>`).join("")}</div>`);
+    const html = lines.map(([cls, txt]) => `<span class="ln ${cls}">${txt}</span>`).join("");
+    const hasOk = /class="ok"/.test(html), hasNo = /class="no"/.test(html);
+    const isFb = lines[0] && /^\$\s*(prüfe|tipp|level-check)/.test(String(lines[0][1]));
+    const st = (hasOk && !hasNo ? " is-ok" : hasNo && !hasOk ? " is-no" : "") + (isFb ? " is-fb" : "");
+    const el = h(`<div class="term${st}">${html}</div>`);
     if (!/auswertung/.test(String(lines[0] && lines[0][1]))) announce(el.textContent.replace(/\$\s*[^\n›]*›?/, "").trim() || el.textContent);
     return el;
   }
 
   function blocks(s, t) {
     const done = progress.of(s.id, t.id).done;
-    return `<div class="blocks">${t.steps.map((_, i) => `<i class="${done[i] ? "on" : ""}"></i>`).join("")}</div>`;
+    return `<div class="blocks">${t.steps.map((_, i) => {
+      const d = done[i];
+      const cls = d && typeof d === "object" && d.t > 0 && d.c < d.t ? "warn" : d ? "on" : "";
+      return `<i class="${cls}"></i>`;
+    }).join("")}</div>`;
   }
 
   /* Gerasterte Pixelwolke (Bayer 8×8), angelehnt an die Typesafe-Stilstudie */
@@ -28271,12 +28472,13 @@ window.LERNRAUM_I18N = {
   }
 
   function topicWin(s, t) {
+    const arrow = `<span class="card-arrow" aria-hidden="true">${ICON.arrow}</span>`;
     if (t.drill) {
       const ds = drillStats(t);
       return h(`<a class="win topic-win drill-win" href="#/f/${s.id}/${t.id}">
         <div class="bar"><span class="d"></span>${esc(t.kicker || "Training")}<span class="r">${tr("∞ Aufgaben")}</span></div>
         <div class="body">
-          <span class="title">${esc(t.title)}</span>
+          <span class="card-head-row"><span class="title">${esc(t.title)}</span>${arrow}</span>
           <span class="meta">${ds.rounds ? tr("{a} gelöst · {b} perfekt · Serie {c}", { a: ds.rounds, b: ds.perfect, c: ds.streak }) : esc(t.description || tr("Immer neue Aufgaben – üben, bis es sitzt."))}</span>
         </div>
       </a>`);
@@ -28293,7 +28495,7 @@ window.LERNRAUM_I18N = {
       return h(`<a class="win topic-win exam-win ${done ? "done" : ""}" href="#/f/${s.id}/${t.id}">
         <div class="bar"><span class="d"></span>${esc(t.kicker || "Übungsklausur")}<span class="r">${gd ? "" : t.exam.minutes + " min · "}${examPoints(t)} P</span></div>
         <div class="body">
-          <span class="title">${esc(t.title)}</span>
+          <span class="card-head-row"><span class="title">${esc(t.title)}</span>${arrow}</span>
           ${blocks(s, t)}
           <span class="meta">${done ? `Ergebnis: ${fmtP(pts)} von ${examPoints(t)} Punkten · Note ${grade(pts / examPoints(t) * 100, t)[1]}` : n ? `${n}/${total} Aufgaben · läuft` : gd ? `${nTasks} Aufgaben, vor jeder eine Erklärung · Rückmeldung sofort · Note am Ende` : "Wie in der echten Klausur: Timer, keine Hilfe, Note am Ende"}</span>
         </div>
@@ -28302,7 +28504,7 @@ window.LERNRAUM_I18N = {
     return h(`<a class="win topic-win ${done ? "done" : ""}" href="#/f/${s.id}/${t.id}">
       <div class="bar"><span class="d"></span>${esc(t.kicker || "")}<span class="r">${done ? tr("✓ erledigt") : tr("ca. {m} min", { m: t.minutes || 10 })}</span></div>
       <div class="body">
-        <span class="title">${esc(t.title)}</span>
+        <span class="card-head-row"><span class="title">${esc(t.title)}</span>${arrow}</span>
         ${blocks(s, t)}
         <span class="meta">${tr("{a}/{b} Schritte", { a: n, b: total })}${sc.n ? " · " + hitText(sc.c, sc.n) : ""}</span>
       </div>
@@ -28329,7 +28531,7 @@ window.LERNRAUM_I18N = {
     const done = tops.filter((t) => progress.ratio(s, t) >= 1).length;
     return h(`<a class="win topic-win folder-win" href="#/f/${s.id}/ordner/${f.id}">
       <div class="bar"><span class="d"></span>${esc(f.kicker || tr("Ordner"))}<span class="r">${tr("{a}/{b} Themen", { a: done, b: tops.length })}</span></div>
-      <div class="body"><span class="title">${esc(f.title)}</span>
+      <div class="body"><span class="card-head-row"><span class="title">${esc(f.title)}</span><span class="card-arrow" aria-hidden="true">${ICON.arrow}</span></span>
         <div class="blocks">${tops.map((t) => `<i class="${progress.ratio(s, t) >= 1 ? "on" : ""}"></i>`).join("")}</div>
         ${f.description ? `<span class="meta">${esc(f.description)}</span>` : ""}</div>
     </a>`);
@@ -28363,10 +28565,16 @@ window.LERNRAUM_I18N = {
     });
     return frag;
   }
-  /* Überschrift passt sich langen Wörtern an (kein seitliches Überlaufen am Handy) */
-  const fitDisplay = (txt) => { const L = Math.max(0, ...String(txt).replace(/&shy;|\u00ad/g, "").split(/[\s-]+/).map((w) => w.length)); return L > 9 ? `font-size:min(${(138 / L).toFixed(1)}vw,64px);` : ""; };
-  /* Themen-Überschrift: sehr lange Wörter („Anforderungsprofil“) verkleinern, damit nichts seitlich überläuft */
-  const titleFit = (txt, base) => { const L = Math.max(0, ...String(txt).replace(/&shy;|\u00ad/g, "").split(/[\s-]+/).map((w) => w.length)); return `font-size:min(${base},${(170 / Math.max(L, 1)).toFixed(1)}vw);`; };
+  /* Überschrift passt sich langen Wörtern container-sicher an (kein Überlauf auf Desktop/XL) */
+  const fitDisplay = (txt) => {
+    const L = Math.max(0, ...String(txt).replace(/&shy;|\u00ad/g, "").split(/[\s-]+/).map((w) => w.length));
+    return L > 9 ? `font-size:clamp(26px,calc(min(100vw / var(--ts-scale,1),560px) * ${(1.38 / L).toFixed(4)}),56px);` : "";
+  };
+  /* Themen-Überschrift: lange Wörter container-sicher skalieren + Silbentrennung per CSS */
+  const titleFit = (txt, base) => {
+    const L = Math.max(0, ...String(txt).replace(/&shy;|\u00ad/g, "").split(/[\s-]+/).map((w) => w.length));
+    return `font-size:clamp(24px,min(${base},calc(min(100vw / var(--ts-scale,1),560px) * ${(1.65 / Math.max(L, 1)).toFixed(4)})),56px);`;
+  };
   function viewFolder(sid, fid) {
     const s = findSubject(sid), f = s && folderOf(s, fid);
     if (!s || !f) { location.hash = SINGLE ? "#/" : `#/f/${sid}`; return h("<div></div>"); }
@@ -28459,8 +28667,10 @@ window.LERNRAUM_I18N = {
     const n = daysTo(soon.klausur), tops = courseTopics(soon);
     const to = tops.find((t) => t.id === soon.klausurLink) || tops.find((t) => t.drill) || tops.find((t) => t.exam && t.exam.guided) || tops.find((t) => t.exam);
     const when = n === 0 ? tr("heute") : n === 1 ? tr("morgen") : tr("in {n} Tagen", { n });
-    return `<a class="klausur-hint" href="#/f/${soon.id}${to ? "/" + to.id : ""}"><span class="kh-k">${tr("Nächste KA")} · ${esc(soon.fach || soon.name)} · ${when}</span>
-      <span class="kh-b">${tr("Direkt zum Training")} →</span></a>`;
+    return `<a class="action-strip urgent ka-strip" href="#/f/${soon.id}${to ? "/" + to.id : ""}">
+      <span class="as-body"><span class="as-kick">${tr("Nächste KA")} · ${esc(soon.fach || soon.name)} · ${when}</span>
+      <span class="as-title">${tr("Direkt zum Training")}</span></span>
+      <span class="as-go" aria-hidden="true">${ICON.arrow}</span></a>`;
   }
   function klassePicker(onPick) {
     const box = h(`<div class="klasse-pick" role="group" aria-label="${esc(tr("Klasse auswählen"))}"></div>`);
@@ -28512,34 +28722,39 @@ window.LERNRAUM_I18N = {
     return v;
   }
 
-  function resumeBody(target, name, count) {
+  function resumeBody(target, name, count, isH1) {
+    const tag = isH1 ? "h1" : "p";
     if (target) {
       const i = nextStepIndex(target.s, target.t);
       const st = target.t.steps[i];
+      const pct = target.t.steps.length ? Math.round(100 * progress.count(target.s, target.t) / target.t.steps.length) : 0;
       return `<p class="kick">${tr("Hallo {n}", { n: esc(name) })}${count ? " · " + count : ""}</p>
-        <p class="say">${tr(target.fresh ? "Starte mit:" : "Weiter mit:")} ${esc(target.t.title)}</p>
+        <${tag} class="say"><span>${tr(target.fresh ? "Starte mit:" : "Weiter mit:")}</span> ${esc(target.t.title)}</${tag}>
         <p class="sub">${esc(target.s.course || target.s.name)}${st ? " · " + tr("Schritt {a} von {b}", { a: i + 1, b: target.t.steps.length }) : ""}</p>
-        <div class="actions"><a class="btn" href="#/f/${target.s.id}/${target.t.id}/${i}">${tr(target.fresh ? "Starten" : "Weitermachen")} ${ICON.arrow}</a></div>`;
+        ${!target.fresh && pct > 0 ? `<div class="hero-prog" aria-hidden="true"><i style="width:${pct}%"></i></div>` : ""}
+        <div class="actions"><a class="btn pink" href="#/f/${target.s.id}/${target.t.id}/${i}"><span>${tr(target.fresh ? "Starten" : "Weitermachen")}</span> ${ICON.arrow}</a></div>`;
     }
-    return `<p class="kick">${tr("Hallo {n}", { n: esc(name) })}</p><p class="say">${tr("Alles erledigt.")}</p><p class="sub">${tr("Wiederhole die Lernkarten vor der Klausur.")}</p>`;
+    return `<p class="kick">${tr("Hallo {n}", { n: esc(name) })}</p><${tag} class="say">${tr("Alles erledigt.")}</${tag}><p class="sub">${tr("Wiederhole die Lernkarten vor der Klausur.")}</p>`;
   }
 
-  /* Karte „Deine N Baustellen“ (Fehler-Stapel) auf der Startseite – nur wenn etwas im Stapel liegt */
+  /* Kompakte Aktions-Streifen (Ebene 2) auf der Startseite */
   function wdhCard() {
     const n = wdh.count();
     if (!n) return "";
-    return `<a class="win topic-win fehler-card wdh-card" href="#/wdh">
-      <div class="bar"><span class="d"></span>${tr("Heute wiederholen")}<span class="r">${n}</span></div>
-      <div class="body"><span class="title">${tr(n === 1 ? "1 Thema ist dran" : "{n} Themen sind dran", { n })}</span>
-        <span class="meta">${tr("Wenige Fragen aus Themen, die du schon geschafft hast. Das festigt, was du gelernt hast.")}</span></div></a>`;
+    return `<a class="action-strip wdh-strip" href="#/wdh">
+      <span class="as-body"><span class="as-kick">${tr("Heute wiederholen")}</span>
+      <span class="as-title">${tr(n === 1 ? "1 Thema ist dran" : "{n} Themen sind dran", { n })}</span>
+      <span class="as-sub">${tr("Wenige Fragen aus Themen, die du schon geschafft hast. Das festigt, was du gelernt hast.")}</span></span>
+      <span class="as-badge">${n}</span><span class="as-go" aria-hidden="true">${ICON.arrow}</span></a>`;
   }
   function fehlerCard() {
     const n = fehler.count();
     if (!n) return "";
-    return `<a class="win topic-win fehler-card" href="#/fehler">
-      <div class="bar"><span class="d"></span>${tr("Fehler-Stapel")}<span class="r">${n}</span></div>
-      <div class="body"><span class="title">${tr(n === 1 ? "Deine 1 Baustelle" : "Deine {n} Baustellen", { n })}</span>
-        <span class="meta">${tr("Das hat noch nicht geklappt. Üb es nochmal – wenige Minuten reichen.")}</span></div></a>`;
+    return `<a class="action-strip warn fehler-strip" href="#/fehler">
+      <span class="as-body"><span class="as-kick">${tr("Fehler-Stapel")}</span>
+      <span class="as-title">${tr(n === 1 ? "Deine 1 Baustelle" : "Deine {n} Baustellen", { n })}</span>
+      <span class="as-sub">${tr("Das hat noch nicht geklappt. Üb es nochmal – wenige Minuten reichen.")}</span></span>
+      <span class="as-badge">${n}</span><span class="as-go" aria-hidden="true">${ICON.arrow}</span></a>`;
   }
 
   /* Startseite bei mehreren Fächern: Fach → Kurse & Materialsammlungen */
@@ -28559,9 +28774,8 @@ window.LERNRAUM_I18N = {
         </div>
         <div class="win">
           <div class="bar"><span class="d"></span>${esc(DATA.school)}<span class="r">${new Date().getFullYear()}</span></div>
-          <div class="body">${courses.length || mine.length ? resumeBody(target, name, "") : `<p class="kick">${tr("Hallo {n}", { n: esc(name) })}</p><p class="say">${tr("Wähle dein Fach.")}</p>`}</div>
+          <div class="body">${courses.length || mine.length ? resumeBody(target, name, "", true) : `<p class="kick">${tr("Hallo {n}", { n: esc(name) })}</p><h1 class="say">${tr("Wähle dein Fach.")}</h1>`}</div>
         </div>
-        <h1 class="display">Lernraum.</h1>
         ${bigArt("hero-phone", "hero-art")}
       </section>
       ${wdhCard()}
@@ -28588,8 +28802,8 @@ window.LERNRAUM_I18N = {
     const sq = v.querySelector("#sq"), sres = v.querySelector("#sres");
     const kbox = v.querySelector("#klasse"), alle = v.querySelector("#alle");
     if (klasse && mine.length) {
-      kbox.append(h(`<header class="fach-head klasse-head"><p class="fh-kick">${tr("Meine Klasse")}</p>
-        <h2 class="fh-title">${esc(klasse)}</h2><a class="u-link" href="#/klasse">${tr("Klasse ändern")}</a></header>`));
+      kbox.append(h(`<header class="fach-head klasse-head"><div><p class="fh-kick">${tr("Meine Klasse")}</p>
+        <h2 class="fh-title">${esc(klasse)}</h2></div><a class="u-link" href="#/klasse">${tr("Klasse ändern")}</a></header>`));
       const hint = klausurHint(mine);
       if (hint) kbox.append(h(hint));
       const grid = h(`<div class="topics"></div>`);
@@ -28638,19 +28852,23 @@ window.LERNRAUM_I18N = {
     ? `<img class="big-art ${cls}" src="art/${name}.webp" alt="" width="1000" height="667" decoding="async">` : "");
   const isNew = (x) => x.added && (Date.now() - new Date(x.added)) / 864e5 <= 14;
   function subjectWin(x, mineView) {
+    const arrow = `<span class="card-arrow" aria-hidden="true">${ICON.arrow}</span>`;
     if (x.materials) {
       const groups = [...new Set(x.topics.map((t) => t.group).filter(Boolean))];
       return h(`<a class="win topic-win mat-win" href="#/f/${x.id}">
         <div class="bar"><span class="d"></span>Materialsammlung<span class="r">${x.topics.length} Materialien</span></div>
-        <div class="body"><span class="title">${esc(x.fach)}: Materialien</span>
+        <div class="body"><span class="card-head-row"><span class="title">${esc(x.fach)}: Materialien</span>${arrow}</span>
           <span class="meta">${esc(groups.slice(0, 4).join(" · "))}${groups.length > 4 ? " …" : ""}</span></div></a>`);
     }
     const tops = courseTopics(x).filter((t) => t.steps.length);
     const done = tops.filter((t) => progress.ratio(x, t) >= 1).length;
-    return h(`<a class="win topic-win course-card" href="#/f/${x.id}">
+    const ratio = mineView ? courseRatio(x) : (tops.length ? done / tops.length : 0);
+    const pct = Math.round(100 * ratio);
+    const allDone = tops.length > 0 && done >= tops.length;
+    return h(`<a class="win topic-win course-card${allDone ? " done" : ""}" href="#/f/${x.id}">
       <div class="bar"><span class="d"></span>Kurs · ${esc(x.course || x.fach || "")}${isNew(x) ? ` <span class="badge-new">${tr("Neu")}</span>` : ""}<span class="r">${tr("{a}/{b} Themen", { a: done, b: tops.length })}</span></div>
-      <div class="body"><span class="title">${esc(x.name)}</span>
-        <div class="cc-bar${mineView ? " big" : ""}" aria-hidden="true"><i style="width:${mineView ? Math.round(100 * courseRatio(x)) : tops.length ? Math.round(100 * done / tops.length) : 0}%"></i></div>${mineView ? `<span class="cc-pct">${Math.round(100 * courseRatio(x))} %</span>` : ""}
+      <div class="body"><span class="card-head-row"><span class="title">${esc(x.name)}</span>${arrow}</span>
+        <div class="cc-foot"><div class="cc-bar${mineView ? " big" : ""}${pct >= 100 ? " full" : ""}" aria-hidden="true"><i style="width:${pct}%"></i></div>${mineView ? `<span class="cc-pct">${pct} %</span>` : ""}</div>
         <span class="meta">${esc(x.description || "")}</span></div></a>`);
   }
 
@@ -28736,7 +28954,7 @@ window.LERNRAUM_I18N = {
       ${t.video && !SINGLE && location.protocol !== "file:" ? videoCard(s, t, p) : ""}
       <div class="win" style="margin-top:24px">
         <div class="bar"><span class="d"></span>${tr("Lernpfad")}<span class="r">${progress.count(s, t)}/${t.steps.length}</span></div>
-        <ol class="list" id="path" style="border:0;list-style:none"></ol>
+        <ol class="path-list" id="path"></ol>
       </div>
       ${started ? `<button class="u-link reset-topic" type="button">↺ ${tr("Thema zurücksetzen")}</button>` : ""}
       <div class="dock"><div class="dock-inner">
@@ -28755,11 +28973,15 @@ window.LERNRAUM_I18N = {
     t.steps.forEach((st, i) => {
       const d = p.done[i];
       const isNext = i === next && !allDone;
-      path.append(h(`<li><a class="list-row" href="#/f/${s.id}/${t.id}/${i}" style="padding:10px 12px;gap:12px;justify-content:flex-start${isNext ? ";background:var(--pink-soft)" : ""}">
-        <span style="flex:none;width:30px;height:30px;display:grid;place-items:center;border:2px solid var(--ink);font:700 13px/1 var(--mono);${d ? "background:var(--ink);color:var(--paper)" : isNext ? "background:var(--pink)" : ""}">${d ? "✓" : String(i + 1).padStart(2, "0")}</span>
-        <span style="flex:1;min-width:0"><span style="display:block;font-weight:700;line-height:1.25">${esc(st.title)}</span>
-        <span style="display:block;font:400 12px/1.4 var(--mono);color:var(--ink-2)">${STEP_LABEL[st.type]} · ${stepMeta(st)}</span></span>
-        ${scoreText(d) ? `<span class="v">${scoreText(d)}</span>` : ""}
+      const warn = d && typeof d === "object" && d.t > 0 && d.c < d.t;
+      const stCls = d ? (warn ? "is-warn" : "is-done") : isNext ? "is-next" : "";
+      const sc = scoreText(d);
+      path.append(h(`<li class="path-step ${stCls}"><a class="path-row" href="#/f/${s.id}/${t.id}/${i}">
+        <span class="path-node">${d ? (warn ? "!" : "✓") : String(i + 1).padStart(2, "0")}</span>
+        <span class="path-main"><span class="path-title">${esc(st.title)}</span>
+        <span class="path-meta">${stepIcon(st.type)}<span>${STEP_LABEL[st.type]} · ${stepMeta(st)}</span></span></span>
+        ${sc ? `<span class="path-score ${warn ? "warn" : "ok"}">${sc}</span>` : ""}
+        <span class="card-arrow" aria-hidden="true">${ICON.arrow}</span>
       </a></li>`));
     });
     return v;
@@ -28918,11 +29140,18 @@ window.LERNRAUM_I18N = {
       : `${STEP_LABEL[step.type]} · ${i + 1}/${t.steps.length} · ${esc(t.title)}`);
     if (exam && !progress.of(s.id, t.id).examStart) { const p = progress.of(s.id, t.id); p.examStart = Date.now(); progress.save(s.id, t.id, p); }
 
+    const pDone = exam ? null : progress.of(s.id, t.id).done;
     const v = h(`<main class="player">
       <div class="player-top">
-        <a class="icon-btn" href="#/f/${s.id}/${t.id}" aria-label="${tr("Schließen")}">${ICON.close}</a>
+        <a class="icon-btn exit-btn" href="#/f/${s.id}/${t.id}" aria-label="${tr("Schließen")}">${ICON.close}</a>
         ${i > 0 && !exam ? `<a class="icon-btn prev-btn" href="#/f/${s.id}/${t.id}/${i - 1}" aria-label="${tr("Vorherige Aufgabe")}">${ICON.back}</a>` : ""}
-        <div class="progress">${t.steps.map((_, k) => `<i style="--f:${k < i ? 1 : 0}"></i>`).join("")}</div>
+        <div class="progress">${t.steps.map((_, k) => {
+          if (exam) return `<i${k === i ? ` class="seg-cur"` : ""} style="--f:${k < i ? 1 : 0}"></i>`;
+          const d = pDone[k];
+          const cls = k === i ? "seg-cur" : d ? (typeof d === "object" && d.t > 0 && d.c < d.t ? "seg-warn" : "seg-ok") : "";
+          return `<i${cls ? ` class="${cls}"` : ""} style="--f:${d && k !== i ? 1 : 0}"></i>`;
+        }).join("")}</div>
+        <span class="progress-cnt">${i + 1}/${t.steps.length}</span>
         ${exam ? `<span class="timer" id="timer" aria-label="Restzeit">--:--</span>` : `<button class="icon-btn reset-btn" id="resetBtn" aria-label="${tr("Aufgabe zurücksetzen")}" title="${tr("Aufgabe zurücksetzen")}">${ICON.reset}</button><button class="icon-btn help-btn" id="helpBtn" aria-label="${tr("Ich brauche Hilfe")}">${ICON.help}</button>`}
       </div>
       <header class="player-head">
@@ -29052,7 +29281,7 @@ window.LERNRAUM_I18N = {
     if (!t || !t.video || SINGLE) { location.hash = t ? `#/f/${sid}/${tid}` : "#/"; return h("<div></div>"); }
     const v = h(`<main class="player">
       <div class="player-top">
-        <a class="icon-btn" href="#/f/${s.id}/${t.id}" aria-label="${tr("Schließen")}">${ICON.close}</a>
+        <a class="icon-btn exit-btn" href="#/f/${s.id}/${t.id}" aria-label="${tr("Schließen")}">${ICON.close}</a>
         <div class="progress"><i style="--f:0"></i></div>
         <span class="icon-btn" style="visibility:hidden" aria-hidden="true"></span>
       </div>
@@ -30889,7 +31118,7 @@ window.LERNRAUM_I18N = {
     let round, phase, scores;
     const v = h(`<main class="player">
       <div class="player-top">
-        <a class="icon-btn" href="#/f/${s.id}/${t.id}" aria-label="Training beenden">${ICON.close}</a>
+        <a class="icon-btn exit-btn" href="#/f/${s.id}/${t.id}" aria-label="Training beenden">${ICON.close}</a>
         <div class="progress"><i></i><i></i><i></i></div>
         <button class="icon-btn reset-btn" id="resetBtn" aria-label="Runde neu starten" title="Runde neu starten">${ICON.reset}</button>
         <button class="icon-btn help-btn" id="helpBtn" aria-label="Ich brauche Hilfe">${ICON.help}</button>
@@ -30992,7 +31221,7 @@ window.LERNRAUM_I18N = {
     const total = gs.reduce((a, g) => a + g.n, 0);
     const v = h(`<main class="player">
       <div class="player-top">
-        <a class="icon-btn" href="#/" aria-label="${tr("Schließen")}">${ICON.close}</a>
+        <a class="icon-btn exit-btn" href="#/" aria-label="${tr("Schließen")}">${ICON.close}</a>
         <div class="progress">${gs.map(() => "<i></i>").join("") || "<i></i>"}</div>
         <button class="icon-btn help-btn" id="helpBtn" aria-label="${tr("Ich brauche Hilfe")}" hidden>${ICON.help}</button>
       </div>
@@ -31364,16 +31593,24 @@ window.LERNRAUM_I18N = {
     const pct = sc.n ? Math.round((sc.c / sc.n) * 100) : null;   // ohne bewertete Aufgaben keine Prozentzahl
     const msg = pct === null ? tr("Alles durchgesehen. Als Nächstes kommt das Üben.") : tr(pct >= 90 ? "Stark. Das sitzt." : pct >= 70 ? "Richtig gut." : pct >= 50 ? "Solide – schau dir die Fehler nochmal an." : "Dranbleiben. Einmal wiederholen hilft.");
     /* Feed forward: die schwächste Aufgabe beim Namen nennen (Prozessebene statt nur Prozentzahl) */
-    const weak = t.steps.map((st, k) => ({ st, d: p.done[k] })).filter((x) => x.d && typeof x.d === "object" && x.d.t > 0 && x.d.c < x.d.t)
+    const weak = t.steps.map((st, k) => ({ st, d: p.done[k], k })).filter((x) => x.d && typeof x.d === "object" && x.d.t > 0 && x.d.c < x.d.t)
       .sort((a, b) => a.d.c / a.d.t - b.d.c / b.d.t)[0];
-    const weakLine = weak ? `<p class="hint finish-weak" style="margin-top:10px">${tr("Noch nicht sicher: {t}. Öffne die Aufgabe nochmal oder übe sie im Fehler-Stapel.", { t: esc(weak.st.title) })}</p>` : "";
+    const weakLine = weak ? `<a class="action-strip warn finish-weak" href="#/f/${s.id}/${t.id}/${weak.k}" style="margin-top:14px;text-align:left"><span class="as-body"><span class="as-kick">${tr("Tipp")}</span><span class="as-title">${tr("Das nochmal üben")}</span><span class="as-sub">${tr("Noch nicht sicher: {t}. Öffne die Aufgabe nochmal oder übe sie im Fehler-Stapel.", { t: esc(weak.st.title) })}</span></span><span class="as-badge">${scoreText(weak.d)}</span><span class="as-go">${ICON.arrow}</span></a>` : "";
     const idx = s.topics.indexOf(t);
     const nextTopic = s.topics.slice(idx + 1).concat(s.topics.slice(0, idx)).find((x) => x.steps.length && progress.ratio(s, x) < 1);
-    const log = t.steps.map((st, k) => {
+    const logRows = t.steps.map((st, k) => {
       const d = p.done[k];
-      const label = esc(st.title).padEnd(28, ".").slice(0, 28);
-      return ["", `› ${label} <span class="${d ? "ok" : "mut"}">${scoreText(d) || "–"}</span>`];
-    });
+      const warn = typeof d === "object" && d && d.t > 0 && d.c < d.t;
+      const stCls = warn ? "warn" : d ? "ok" : "mut";
+      const stSym = warn ? "!" : d ? "✓" : "–";
+      const scTxt = scoreText(d) || "–";
+      return `<a class="fl-row" href="#/f/${s.id}/${t.id}/${k}">
+        <span class="fl-st ${stCls}" aria-hidden="true">${stSym}</span>
+        <span class="fl-title">${esc(st.title)}</span>
+        <span class="fl-sc ${stCls}">${scTxt}</span>
+        <span class="card-arrow" aria-hidden="true">${ICON.arrow}</span>
+      </a>`;
+    }).join("");
 
     const v = h(`<main class="view no-tabbar finish">
       <section class="hero">
@@ -31385,17 +31622,19 @@ window.LERNRAUM_I18N = {
         <p class="eyebrow" style="margin-top:10px">${esc(t.title)} · ${sc.n ? tr("{a} von {b} Punkten", { a: sc.c, b: sc.n }) : tr("abgeschlossen")}</p>
         ${weakLine}
       </section>
-      <div id="log"></div>
-      ${fehler.countTopic(s.id, t.id) ? `<a class="win topic-win fehler-card" href="#/fehler" style="margin-top:22px"><div class="bar"><span class="d"></span>${tr("Fehler-Stapel")}<span class="r">${fehler.countTopic(s.id, t.id)}</span></div><div class="body"><span class="title">${tr("Das nochmal üben")}</span><span class="meta">${tr("Falsche Aufgaben aus diesem Thema liegen im Stapel.")}</span></div></a>` : ""}
+      <div class="win finish-log" style="margin-top:22px">
+        <div class="bar"><span class="d"></span>$ auswertung ${esc(t.id)}</div>
+        <div class="fl-list">${logRows}</div>
+      </div>
+      ${fehler.countTopic(s.id, t.id) ? `<a class="action-strip warn fehler-card" href="#/fehler" style="margin-top:22px"><span class="as-body"><span class="as-kick">${tr("Fehler-Stapel")}</span><span class="as-title">${tr("Das nochmal üben")}</span><span class="as-sub">${tr("Falsche Aufgaben aus diesem Thema liegen im Stapel.")}</span></span><span class="as-badge">${fehler.countTopic(s.id, t.id)}</span><span class="as-go">${ICON.arrow}</span></a>` : ""}
       <div class="dock"><div class="dock-inner col">
         ${nextTopic ? `<a class="btn block" href="#/f/${s.id}/${nextTopic.id}">${tr("Weiter:")} ${esc(nextTopic.title)} ${ICON.arrow}</a>` : ""}
         <a class="btn ${nextTopic ? "ghost" : ""} block" href="${backOf(s, t)}">${tr("Zur Übersicht")}</a>
       </div></div>
     </main>`);
-    v.querySelector("#log").append(term([["p", "$ auswertung " + esc(t.id)], ...log]));
     dither(v.querySelector("canvas"), 2);
     buzz([20, 60, 20]);
-    confetti();
+    if (pct === null || pct >= 67) confetti();
     return v;
   }
 
