@@ -363,6 +363,23 @@
     reset: '<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5"/></svg>',
     del: '<svg viewBox="0 0 24 24"><path d="M9 6h11v12H9l-6-6zM12 9l5 6M17 9l-5 6"/></svg>'
   };
+  const STEP_ICO = {
+    slides: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14"/><path d="M8 21h8M12 18v3"/></svg>',
+    quiz: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.5 1.5c0 1.5-2 2-2 3.2M12 17.2v.3"/></svg>',
+    sort: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="16"/><rect x="13" y="4" width="8" height="16"/></svg>',
+    cloze: '<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h7M14 12h6M4 17h12"/></svg>',
+    sentence: '<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h7M14 12h6M4 17h12"/></svg>',
+    calc: '<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>',
+    cards: '<svg viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="15"/><path d="M4 7v14h12"/></svg>',
+    spot: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>',
+    video: ICON.play,
+    word: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13"/><path d="M8 20h8M12 17v3"/></svg>',
+    ppt: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13"/><path d="M8 20h8M12 17v3"/></svg>',
+    xls: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13"/><path d="M8 20h8M12 17v3"/></svg>',
+    win: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13"/><path d="M8 20h8M12 17v3"/></svg>',
+    link: ICON.link
+  };
+  const stepIcon = (type) => `<span class="path-ico" aria-hidden="true">${STEP_ICO[type] || ICON.arrow}</span>`;
   const HOWTO = {
     slides: "Tippe auf ‹ › oder wische nach links, um weiterzublättern. Lies jede Folie in Ruhe – die Aufgaben danach bauen darauf auf.",
     quiz: "Tippe eine Antwort an und dann auf „Prüfen“. Genau eine Antwort ist richtig.",
@@ -423,14 +440,22 @@
     setTimeout(() => { r.textContent = text; }, 60);
   }
   function term(lines) {
-    const el = h(`<div class="term">${lines.map(([cls, txt]) => `<span class="ln ${cls}">${txt}</span>`).join("")}</div>`);
+    const html = lines.map(([cls, txt]) => `<span class="ln ${cls}">${txt}</span>`).join("");
+    const hasOk = /class="ok"/.test(html), hasNo = /class="no"/.test(html);
+    const isFb = lines[0] && /^\$\s*(prüfe|tipp|level-check)/.test(String(lines[0][1]));
+    const st = (hasOk && !hasNo ? " is-ok" : hasNo && !hasOk ? " is-no" : "") + (isFb ? " is-fb" : "");
+    const el = h(`<div class="term${st}">${html}</div>`);
     if (!/auswertung/.test(String(lines[0] && lines[0][1]))) announce(el.textContent.replace(/\$\s*[^\n›]*›?/, "").trim() || el.textContent);
     return el;
   }
 
   function blocks(s, t) {
     const done = progress.of(s.id, t.id).done;
-    return `<div class="blocks">${t.steps.map((_, i) => `<i class="${done[i] ? "on" : ""}"></i>`).join("")}</div>`;
+    return `<div class="blocks">${t.steps.map((_, i) => {
+      const d = done[i];
+      const cls = d && typeof d === "object" && d.t > 0 && d.c < d.t ? "warn" : d ? "on" : "";
+      return `<i class="${cls}"></i>`;
+    }).join("")}</div>`;
   }
 
   /* Gerasterte Pixelwolke (Bayer 8×8), angelehnt an die Typesafe-Stilstudie */
@@ -647,12 +672,13 @@
   }
 
   function topicWin(s, t) {
+    const arrow = `<span class="card-arrow" aria-hidden="true">${ICON.arrow}</span>`;
     if (t.drill) {
       const ds = drillStats(t);
       return h(`<a class="win topic-win drill-win" href="#/f/${s.id}/${t.id}">
         <div class="bar"><span class="d"></span>${esc(t.kicker || "Training")}<span class="r">${tr("∞ Aufgaben")}</span></div>
         <div class="body">
-          <span class="title">${esc(t.title)}</span>
+          <span class="card-head-row"><span class="title">${esc(t.title)}</span>${arrow}</span>
           <span class="meta">${ds.rounds ? tr("{a} gelöst · {b} perfekt · Serie {c}", { a: ds.rounds, b: ds.perfect, c: ds.streak }) : esc(t.description || tr("Immer neue Aufgaben – üben, bis es sitzt."))}</span>
         </div>
       </a>`);
@@ -669,7 +695,7 @@
       return h(`<a class="win topic-win exam-win ${done ? "done" : ""}" href="#/f/${s.id}/${t.id}">
         <div class="bar"><span class="d"></span>${esc(t.kicker || "Übungsklausur")}<span class="r">${gd ? "" : t.exam.minutes + " min · "}${examPoints(t)} P</span></div>
         <div class="body">
-          <span class="title">${esc(t.title)}</span>
+          <span class="card-head-row"><span class="title">${esc(t.title)}</span>${arrow}</span>
           ${blocks(s, t)}
           <span class="meta">${done ? `Ergebnis: ${fmtP(pts)} von ${examPoints(t)} Punkten · Note ${grade(pts / examPoints(t) * 100, t)[1]}` : n ? `${n}/${total} Aufgaben · läuft` : gd ? `${nTasks} Aufgaben, vor jeder eine Erklärung · Rückmeldung sofort · Note am Ende` : "Wie in der echten Klausur: Timer, keine Hilfe, Note am Ende"}</span>
         </div>
@@ -678,7 +704,7 @@
     return h(`<a class="win topic-win ${done ? "done" : ""}" href="#/f/${s.id}/${t.id}">
       <div class="bar"><span class="d"></span>${esc(t.kicker || "")}<span class="r">${done ? tr("✓ erledigt") : tr("ca. {m} min", { m: t.minutes || 10 })}</span></div>
       <div class="body">
-        <span class="title">${esc(t.title)}</span>
+        <span class="card-head-row"><span class="title">${esc(t.title)}</span>${arrow}</span>
         ${blocks(s, t)}
         <span class="meta">${tr("{a}/{b} Schritte", { a: n, b: total })}${sc.n ? " · " + hitText(sc.c, sc.n) : ""}</span>
       </div>
@@ -705,7 +731,7 @@
     const done = tops.filter((t) => progress.ratio(s, t) >= 1).length;
     return h(`<a class="win topic-win folder-win" href="#/f/${s.id}/ordner/${f.id}">
       <div class="bar"><span class="d"></span>${esc(f.kicker || tr("Ordner"))}<span class="r">${tr("{a}/{b} Themen", { a: done, b: tops.length })}</span></div>
-      <div class="body"><span class="title">${esc(f.title)}</span>
+      <div class="body"><span class="card-head-row"><span class="title">${esc(f.title)}</span><span class="card-arrow" aria-hidden="true">${ICON.arrow}</span></span>
         <div class="blocks">${tops.map((t) => `<i class="${progress.ratio(s, t) >= 1 ? "on" : ""}"></i>`).join("")}</div>
         ${f.description ? `<span class="meta">${esc(f.description)}</span>` : ""}</div>
     </a>`);
@@ -739,10 +765,16 @@
     });
     return frag;
   }
-  /* Überschrift passt sich langen Wörtern an (kein seitliches Überlaufen am Handy) */
-  const fitDisplay = (txt) => { const L = Math.max(0, ...String(txt).replace(/&shy;|\u00ad/g, "").split(/[\s-]+/).map((w) => w.length)); return L > 9 ? `font-size:min(${(138 / L).toFixed(1)}vw,64px);` : ""; };
-  /* Themen-Überschrift: sehr lange Wörter („Anforderungsprofil“) verkleinern, damit nichts seitlich überläuft */
-  const titleFit = (txt, base) => { const L = Math.max(0, ...String(txt).replace(/&shy;|\u00ad/g, "").split(/[\s-]+/).map((w) => w.length)); return `font-size:min(${base},${(170 / Math.max(L, 1)).toFixed(1)}vw);`; };
+  /* Überschrift passt sich langen Wörtern container-sicher an (kein Überlauf auf Desktop/XL) */
+  const fitDisplay = (txt) => {
+    const L = Math.max(0, ...String(txt).replace(/&shy;|\u00ad/g, "").split(/[\s-]+/).map((w) => w.length));
+    return L > 9 ? `font-size:clamp(26px,calc(min(100vw / var(--ts-scale,1),560px) * ${(1.38 / L).toFixed(4)}),56px);` : "";
+  };
+  /* Themen-Überschrift: lange Wörter container-sicher skalieren + Silbentrennung per CSS */
+  const titleFit = (txt, base) => {
+    const L = Math.max(0, ...String(txt).replace(/&shy;|\u00ad/g, "").split(/[\s-]+/).map((w) => w.length));
+    return `font-size:clamp(24px,min(${base},calc(min(100vw / var(--ts-scale,1),560px) * ${(1.65 / Math.max(L, 1)).toFixed(4)})),56px);`;
+  };
   function viewFolder(sid, fid) {
     const s = findSubject(sid), f = s && folderOf(s, fid);
     if (!s || !f) { location.hash = SINGLE ? "#/" : `#/f/${sid}`; return h("<div></div>"); }
@@ -835,8 +867,10 @@
     const n = daysTo(soon.klausur), tops = courseTopics(soon);
     const to = tops.find((t) => t.id === soon.klausurLink) || tops.find((t) => t.drill) || tops.find((t) => t.exam && t.exam.guided) || tops.find((t) => t.exam);
     const when = n === 0 ? tr("heute") : n === 1 ? tr("morgen") : tr("in {n} Tagen", { n });
-    return `<a class="klausur-hint" href="#/f/${soon.id}${to ? "/" + to.id : ""}"><span class="kh-k">${tr("Nächste KA")} · ${esc(soon.fach || soon.name)} · ${when}</span>
-      <span class="kh-b">${tr("Direkt zum Training")} →</span></a>`;
+    return `<a class="action-strip urgent ka-strip" href="#/f/${soon.id}${to ? "/" + to.id : ""}">
+      <span class="as-body"><span class="as-kick">${tr("Nächste KA")} · ${esc(soon.fach || soon.name)} · ${when}</span>
+      <span class="as-title">${tr("Direkt zum Training")}</span></span>
+      <span class="as-go" aria-hidden="true">${ICON.arrow}</span></a>`;
   }
   function klassePicker(onPick) {
     const box = h(`<div class="klasse-pick" role="group" aria-label="${esc(tr("Klasse auswählen"))}"></div>`);
@@ -888,34 +922,39 @@
     return v;
   }
 
-  function resumeBody(target, name, count) {
+  function resumeBody(target, name, count, isH1) {
+    const tag = isH1 ? "h1" : "p";
     if (target) {
       const i = nextStepIndex(target.s, target.t);
       const st = target.t.steps[i];
+      const pct = target.t.steps.length ? Math.round(100 * progress.count(target.s, target.t) / target.t.steps.length) : 0;
       return `<p class="kick">${tr("Hallo {n}", { n: esc(name) })}${count ? " · " + count : ""}</p>
-        <p class="say">${tr(target.fresh ? "Starte mit:" : "Weiter mit:")} ${esc(target.t.title)}</p>
+        <${tag} class="say"><span>${tr(target.fresh ? "Starte mit:" : "Weiter mit:")}</span> ${esc(target.t.title)}</${tag}>
         <p class="sub">${esc(target.s.course || target.s.name)}${st ? " · " + tr("Schritt {a} von {b}", { a: i + 1, b: target.t.steps.length }) : ""}</p>
-        <div class="actions"><a class="btn" href="#/f/${target.s.id}/${target.t.id}/${i}">${tr(target.fresh ? "Starten" : "Weitermachen")} ${ICON.arrow}</a></div>`;
+        ${!target.fresh && pct > 0 ? `<div class="hero-prog" aria-hidden="true"><i style="width:${pct}%"></i></div>` : ""}
+        <div class="actions"><a class="btn pink" href="#/f/${target.s.id}/${target.t.id}/${i}"><span>${tr(target.fresh ? "Starten" : "Weitermachen")}</span> ${ICON.arrow}</a></div>`;
     }
-    return `<p class="kick">${tr("Hallo {n}", { n: esc(name) })}</p><p class="say">${tr("Alles erledigt.")}</p><p class="sub">${tr("Wiederhole die Lernkarten vor der Klausur.")}</p>`;
+    return `<p class="kick">${tr("Hallo {n}", { n: esc(name) })}</p><${tag} class="say">${tr("Alles erledigt.")}</${tag}><p class="sub">${tr("Wiederhole die Lernkarten vor der Klausur.")}</p>`;
   }
 
-  /* Karte „Deine N Baustellen“ (Fehler-Stapel) auf der Startseite – nur wenn etwas im Stapel liegt */
+  /* Kompakte Aktions-Streifen (Ebene 2) auf der Startseite */
   function wdhCard() {
     const n = wdh.count();
     if (!n) return "";
-    return `<a class="win topic-win fehler-card wdh-card" href="#/wdh">
-      <div class="bar"><span class="d"></span>${tr("Heute wiederholen")}<span class="r">${n}</span></div>
-      <div class="body"><span class="title">${tr(n === 1 ? "1 Thema ist dran" : "{n} Themen sind dran", { n })}</span>
-        <span class="meta">${tr("Wenige Fragen aus Themen, die du schon geschafft hast. Das festigt, was du gelernt hast.")}</span></div></a>`;
+    return `<a class="action-strip wdh-strip" href="#/wdh">
+      <span class="as-body"><span class="as-kick">${tr("Heute wiederholen")}</span>
+      <span class="as-title">${tr(n === 1 ? "1 Thema ist dran" : "{n} Themen sind dran", { n })}</span>
+      <span class="as-sub">${tr("Wenige Fragen aus Themen, die du schon geschafft hast. Das festigt, was du gelernt hast.")}</span></span>
+      <span class="as-badge">${n}</span><span class="as-go" aria-hidden="true">${ICON.arrow}</span></a>`;
   }
   function fehlerCard() {
     const n = fehler.count();
     if (!n) return "";
-    return `<a class="win topic-win fehler-card" href="#/fehler">
-      <div class="bar"><span class="d"></span>${tr("Fehler-Stapel")}<span class="r">${n}</span></div>
-      <div class="body"><span class="title">${tr(n === 1 ? "Deine 1 Baustelle" : "Deine {n} Baustellen", { n })}</span>
-        <span class="meta">${tr("Das hat noch nicht geklappt. Üb es nochmal – wenige Minuten reichen.")}</span></div></a>`;
+    return `<a class="action-strip warn fehler-strip" href="#/fehler">
+      <span class="as-body"><span class="as-kick">${tr("Fehler-Stapel")}</span>
+      <span class="as-title">${tr(n === 1 ? "Deine 1 Baustelle" : "Deine {n} Baustellen", { n })}</span>
+      <span class="as-sub">${tr("Das hat noch nicht geklappt. Üb es nochmal – wenige Minuten reichen.")}</span></span>
+      <span class="as-badge">${n}</span><span class="as-go" aria-hidden="true">${ICON.arrow}</span></a>`;
   }
 
   /* Startseite bei mehreren Fächern: Fach → Kurse & Materialsammlungen */
@@ -935,9 +974,8 @@
         </div>
         <div class="win">
           <div class="bar"><span class="d"></span>${esc(DATA.school)}<span class="r">${new Date().getFullYear()}</span></div>
-          <div class="body">${courses.length || mine.length ? resumeBody(target, name, "") : `<p class="kick">${tr("Hallo {n}", { n: esc(name) })}</p><p class="say">${tr("Wähle dein Fach.")}</p>`}</div>
+          <div class="body">${courses.length || mine.length ? resumeBody(target, name, "", true) : `<p class="kick">${tr("Hallo {n}", { n: esc(name) })}</p><h1 class="say">${tr("Wähle dein Fach.")}</h1>`}</div>
         </div>
-        <h1 class="display">Lernraum.</h1>
         ${bigArt("hero-phone", "hero-art")}
       </section>
       ${wdhCard()}
@@ -964,8 +1002,8 @@
     const sq = v.querySelector("#sq"), sres = v.querySelector("#sres");
     const kbox = v.querySelector("#klasse"), alle = v.querySelector("#alle");
     if (klasse && mine.length) {
-      kbox.append(h(`<header class="fach-head klasse-head"><p class="fh-kick">${tr("Meine Klasse")}</p>
-        <h2 class="fh-title">${esc(klasse)}</h2><a class="u-link" href="#/klasse">${tr("Klasse ändern")}</a></header>`));
+      kbox.append(h(`<header class="fach-head klasse-head"><div><p class="fh-kick">${tr("Meine Klasse")}</p>
+        <h2 class="fh-title">${esc(klasse)}</h2></div><a class="u-link" href="#/klasse">${tr("Klasse ändern")}</a></header>`));
       const hint = klausurHint(mine);
       if (hint) kbox.append(h(hint));
       const grid = h(`<div class="topics"></div>`);
@@ -1014,19 +1052,23 @@
     ? `<img class="big-art ${cls}" src="art/${name}.webp" alt="" width="1000" height="667" decoding="async">` : "");
   const isNew = (x) => x.added && (Date.now() - new Date(x.added)) / 864e5 <= 14;
   function subjectWin(x, mineView) {
+    const arrow = `<span class="card-arrow" aria-hidden="true">${ICON.arrow}</span>`;
     if (x.materials) {
       const groups = [...new Set(x.topics.map((t) => t.group).filter(Boolean))];
       return h(`<a class="win topic-win mat-win" href="#/f/${x.id}">
         <div class="bar"><span class="d"></span>Materialsammlung<span class="r">${x.topics.length} Materialien</span></div>
-        <div class="body"><span class="title">${esc(x.fach)}: Materialien</span>
+        <div class="body"><span class="card-head-row"><span class="title">${esc(x.fach)}: Materialien</span>${arrow}</span>
           <span class="meta">${esc(groups.slice(0, 4).join(" · "))}${groups.length > 4 ? " …" : ""}</span></div></a>`);
     }
     const tops = courseTopics(x).filter((t) => t.steps.length);
     const done = tops.filter((t) => progress.ratio(x, t) >= 1).length;
-    return h(`<a class="win topic-win course-card" href="#/f/${x.id}">
+    const ratio = mineView ? courseRatio(x) : (tops.length ? done / tops.length : 0);
+    const pct = Math.round(100 * ratio);
+    const allDone = tops.length > 0 && done >= tops.length;
+    return h(`<a class="win topic-win course-card${allDone ? " done" : ""}" href="#/f/${x.id}">
       <div class="bar"><span class="d"></span>Kurs · ${esc(x.course || x.fach || "")}${isNew(x) ? ` <span class="badge-new">${tr("Neu")}</span>` : ""}<span class="r">${tr("{a}/{b} Themen", { a: done, b: tops.length })}</span></div>
-      <div class="body"><span class="title">${esc(x.name)}</span>
-        <div class="cc-bar${mineView ? " big" : ""}" aria-hidden="true"><i style="width:${mineView ? Math.round(100 * courseRatio(x)) : tops.length ? Math.round(100 * done / tops.length) : 0}%"></i></div>${mineView ? `<span class="cc-pct">${Math.round(100 * courseRatio(x))} %</span>` : ""}
+      <div class="body"><span class="card-head-row"><span class="title">${esc(x.name)}</span>${arrow}</span>
+        <div class="cc-foot"><div class="cc-bar${mineView ? " big" : ""}${pct >= 100 ? " full" : ""}" aria-hidden="true"><i style="width:${pct}%"></i></div>${mineView ? `<span class="cc-pct">${pct} %</span>` : ""}</div>
         <span class="meta">${esc(x.description || "")}</span></div></a>`);
   }
 
@@ -1112,7 +1154,7 @@
       ${t.video && !SINGLE && location.protocol !== "file:" ? videoCard(s, t, p) : ""}
       <div class="win" style="margin-top:24px">
         <div class="bar"><span class="d"></span>${tr("Lernpfad")}<span class="r">${progress.count(s, t)}/${t.steps.length}</span></div>
-        <ol class="list" id="path" style="border:0;list-style:none"></ol>
+        <ol class="path-list" id="path"></ol>
       </div>
       ${started ? `<button class="u-link reset-topic" type="button">↺ ${tr("Thema zurücksetzen")}</button>` : ""}
       <div class="dock"><div class="dock-inner">
@@ -1131,11 +1173,15 @@
     t.steps.forEach((st, i) => {
       const d = p.done[i];
       const isNext = i === next && !allDone;
-      path.append(h(`<li><a class="list-row" href="#/f/${s.id}/${t.id}/${i}" style="padding:10px 12px;gap:12px;justify-content:flex-start${isNext ? ";background:var(--pink-soft)" : ""}">
-        <span style="flex:none;width:30px;height:30px;display:grid;place-items:center;border:2px solid var(--ink);font:700 13px/1 var(--mono);${d ? "background:var(--ink);color:var(--paper)" : isNext ? "background:var(--pink)" : ""}">${d ? "✓" : String(i + 1).padStart(2, "0")}</span>
-        <span style="flex:1;min-width:0"><span style="display:block;font-weight:700;line-height:1.25">${esc(st.title)}</span>
-        <span style="display:block;font:400 12px/1.4 var(--mono);color:var(--ink-2)">${STEP_LABEL[st.type]} · ${stepMeta(st)}</span></span>
-        ${scoreText(d) ? `<span class="v">${scoreText(d)}</span>` : ""}
+      const warn = d && typeof d === "object" && d.t > 0 && d.c < d.t;
+      const stCls = d ? (warn ? "is-warn" : "is-done") : isNext ? "is-next" : "";
+      const sc = scoreText(d);
+      path.append(h(`<li class="path-step ${stCls}"><a class="path-row" href="#/f/${s.id}/${t.id}/${i}">
+        <span class="path-node">${d ? (warn ? "!" : "✓") : String(i + 1).padStart(2, "0")}</span>
+        <span class="path-main"><span class="path-title">${esc(st.title)}</span>
+        <span class="path-meta">${stepIcon(st.type)}<span>${STEP_LABEL[st.type]} · ${stepMeta(st)}</span></span></span>
+        ${sc ? `<span class="path-score ${warn ? "warn" : "ok"}">${sc}</span>` : ""}
+        <span class="card-arrow" aria-hidden="true">${ICON.arrow}</span>
       </a></li>`));
     });
     return v;
@@ -1294,11 +1340,18 @@
       : `${STEP_LABEL[step.type]} · ${i + 1}/${t.steps.length} · ${esc(t.title)}`);
     if (exam && !progress.of(s.id, t.id).examStart) { const p = progress.of(s.id, t.id); p.examStart = Date.now(); progress.save(s.id, t.id, p); }
 
+    const pDone = exam ? null : progress.of(s.id, t.id).done;
     const v = h(`<main class="player">
       <div class="player-top">
-        <a class="icon-btn" href="#/f/${s.id}/${t.id}" aria-label="${tr("Schließen")}">${ICON.close}</a>
+        <a class="icon-btn exit-btn" href="#/f/${s.id}/${t.id}" aria-label="${tr("Schließen")}">${ICON.close}</a>
         ${i > 0 && !exam ? `<a class="icon-btn prev-btn" href="#/f/${s.id}/${t.id}/${i - 1}" aria-label="${tr("Vorherige Aufgabe")}">${ICON.back}</a>` : ""}
-        <div class="progress">${t.steps.map((_, k) => `<i style="--f:${k < i ? 1 : 0}"></i>`).join("")}</div>
+        <div class="progress">${t.steps.map((_, k) => {
+          if (exam) return `<i${k === i ? ` class="seg-cur"` : ""} style="--f:${k < i ? 1 : 0}"></i>`;
+          const d = pDone[k];
+          const cls = k === i ? "seg-cur" : d ? (typeof d === "object" && d.t > 0 && d.c < d.t ? "seg-warn" : "seg-ok") : "";
+          return `<i${cls ? ` class="${cls}"` : ""} style="--f:${d && k !== i ? 1 : 0}"></i>`;
+        }).join("")}</div>
+        <span class="progress-cnt">${i + 1}/${t.steps.length}</span>
         ${exam ? `<span class="timer" id="timer" aria-label="Restzeit">--:--</span>` : `<button class="icon-btn reset-btn" id="resetBtn" aria-label="${tr("Aufgabe zurücksetzen")}" title="${tr("Aufgabe zurücksetzen")}">${ICON.reset}</button><button class="icon-btn help-btn" id="helpBtn" aria-label="${tr("Ich brauche Hilfe")}">${ICON.help}</button>`}
       </div>
       <header class="player-head">
@@ -1428,7 +1481,7 @@
     if (!t || !t.video || SINGLE) { location.hash = t ? `#/f/${sid}/${tid}` : "#/"; return h("<div></div>"); }
     const v = h(`<main class="player">
       <div class="player-top">
-        <a class="icon-btn" href="#/f/${s.id}/${t.id}" aria-label="${tr("Schließen")}">${ICON.close}</a>
+        <a class="icon-btn exit-btn" href="#/f/${s.id}/${t.id}" aria-label="${tr("Schließen")}">${ICON.close}</a>
         <div class="progress"><i style="--f:0"></i></div>
         <span class="icon-btn" style="visibility:hidden" aria-hidden="true"></span>
       </div>
@@ -3276,7 +3329,7 @@
     let round, phase, scores;
     const v = h(`<main class="player">
       <div class="player-top">
-        <a class="icon-btn" href="#/f/${s.id}/${t.id}" aria-label="Training beenden">${ICON.close}</a>
+        <a class="icon-btn exit-btn" href="#/f/${s.id}/${t.id}" aria-label="Training beenden">${ICON.close}</a>
         <div class="progress"><i></i><i></i><i></i></div>
         <button class="icon-btn reset-btn" id="resetBtn" aria-label="Runde neu starten" title="Runde neu starten">${ICON.reset}</button>
         <button class="icon-btn help-btn" id="helpBtn" aria-label="Ich brauche Hilfe">${ICON.help}</button>
@@ -3379,7 +3432,7 @@
     const total = gs.reduce((a, g) => a + g.n, 0);
     const v = h(`<main class="player">
       <div class="player-top">
-        <a class="icon-btn" href="#/" aria-label="${tr("Schließen")}">${ICON.close}</a>
+        <a class="icon-btn exit-btn" href="#/" aria-label="${tr("Schließen")}">${ICON.close}</a>
         <div class="progress">${gs.map(() => "<i></i>").join("") || "<i></i>"}</div>
         <button class="icon-btn help-btn" id="helpBtn" aria-label="${tr("Ich brauche Hilfe")}" hidden>${ICON.help}</button>
       </div>
@@ -3751,16 +3804,24 @@
     const pct = sc.n ? Math.round((sc.c / sc.n) * 100) : null;   // ohne bewertete Aufgaben keine Prozentzahl
     const msg = pct === null ? tr("Alles durchgesehen. Als Nächstes kommt das Üben.") : tr(pct >= 90 ? "Stark. Das sitzt." : pct >= 70 ? "Richtig gut." : pct >= 50 ? "Solide – schau dir die Fehler nochmal an." : "Dranbleiben. Einmal wiederholen hilft.");
     /* Feed forward: die schwächste Aufgabe beim Namen nennen (Prozessebene statt nur Prozentzahl) */
-    const weak = t.steps.map((st, k) => ({ st, d: p.done[k] })).filter((x) => x.d && typeof x.d === "object" && x.d.t > 0 && x.d.c < x.d.t)
+    const weak = t.steps.map((st, k) => ({ st, d: p.done[k], k })).filter((x) => x.d && typeof x.d === "object" && x.d.t > 0 && x.d.c < x.d.t)
       .sort((a, b) => a.d.c / a.d.t - b.d.c / b.d.t)[0];
-    const weakLine = weak ? `<p class="hint finish-weak" style="margin-top:10px">${tr("Noch nicht sicher: {t}. Öffne die Aufgabe nochmal oder übe sie im Fehler-Stapel.", { t: esc(weak.st.title) })}</p>` : "";
+    const weakLine = weak ? `<a class="action-strip warn finish-weak" href="#/f/${s.id}/${t.id}/${weak.k}" style="margin-top:14px;text-align:left"><span class="as-body"><span class="as-kick">${tr("Tipp")}</span><span class="as-title">${tr("Das nochmal üben")}</span><span class="as-sub">${tr("Noch nicht sicher: {t}. Öffne die Aufgabe nochmal oder übe sie im Fehler-Stapel.", { t: esc(weak.st.title) })}</span></span><span class="as-badge">${scoreText(weak.d)}</span><span class="as-go">${ICON.arrow}</span></a>` : "";
     const idx = s.topics.indexOf(t);
     const nextTopic = s.topics.slice(idx + 1).concat(s.topics.slice(0, idx)).find((x) => x.steps.length && progress.ratio(s, x) < 1);
-    const log = t.steps.map((st, k) => {
+    const logRows = t.steps.map((st, k) => {
       const d = p.done[k];
-      const label = esc(st.title).padEnd(28, ".").slice(0, 28);
-      return ["", `› ${label} <span class="${d ? "ok" : "mut"}">${scoreText(d) || "–"}</span>`];
-    });
+      const warn = typeof d === "object" && d && d.t > 0 && d.c < d.t;
+      const stCls = warn ? "warn" : d ? "ok" : "mut";
+      const stSym = warn ? "!" : d ? "✓" : "–";
+      const scTxt = scoreText(d) || "–";
+      return `<a class="fl-row" href="#/f/${s.id}/${t.id}/${k}">
+        <span class="fl-st ${stCls}" aria-hidden="true">${stSym}</span>
+        <span class="fl-title">${esc(st.title)}</span>
+        <span class="fl-sc ${stCls}">${scTxt}</span>
+        <span class="card-arrow" aria-hidden="true">${ICON.arrow}</span>
+      </a>`;
+    }).join("");
 
     const v = h(`<main class="view no-tabbar finish">
       <section class="hero">
@@ -3772,17 +3833,19 @@
         <p class="eyebrow" style="margin-top:10px">${esc(t.title)} · ${sc.n ? tr("{a} von {b} Punkten", { a: sc.c, b: sc.n }) : tr("abgeschlossen")}</p>
         ${weakLine}
       </section>
-      <div id="log"></div>
-      ${fehler.countTopic(s.id, t.id) ? `<a class="win topic-win fehler-card" href="#/fehler" style="margin-top:22px"><div class="bar"><span class="d"></span>${tr("Fehler-Stapel")}<span class="r">${fehler.countTopic(s.id, t.id)}</span></div><div class="body"><span class="title">${tr("Das nochmal üben")}</span><span class="meta">${tr("Falsche Aufgaben aus diesem Thema liegen im Stapel.")}</span></div></a>` : ""}
+      <div class="win finish-log" style="margin-top:22px">
+        <div class="bar"><span class="d"></span>$ auswertung ${esc(t.id)}</div>
+        <div class="fl-list">${logRows}</div>
+      </div>
+      ${fehler.countTopic(s.id, t.id) ? `<a class="action-strip warn fehler-card" href="#/fehler" style="margin-top:22px"><span class="as-body"><span class="as-kick">${tr("Fehler-Stapel")}</span><span class="as-title">${tr("Das nochmal üben")}</span><span class="as-sub">${tr("Falsche Aufgaben aus diesem Thema liegen im Stapel.")}</span></span><span class="as-badge">${fehler.countTopic(s.id, t.id)}</span><span class="as-go">${ICON.arrow}</span></a>` : ""}
       <div class="dock"><div class="dock-inner col">
         ${nextTopic ? `<a class="btn block" href="#/f/${s.id}/${nextTopic.id}">${tr("Weiter:")} ${esc(nextTopic.title)} ${ICON.arrow}</a>` : ""}
         <a class="btn ${nextTopic ? "ghost" : ""} block" href="${backOf(s, t)}">${tr("Zur Übersicht")}</a>
       </div></div>
     </main>`);
-    v.querySelector("#log").append(term([["p", "$ auswertung " + esc(t.id)], ...log]));
     dither(v.querySelector("canvas"), 2);
     buzz([20, 60, 20]);
-    confetti();
+    if (pct === null || pct >= 67) confetti();
     return v;
   }
 
