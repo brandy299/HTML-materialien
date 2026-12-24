@@ -21,7 +21,16 @@ const APP = path.resolve(__dirname, "..");
 const errors = [];
 const warns = [];
 const err = (where, msg) => errors.push(`✗ ${where}: ${msg}`);
-const warn = (where, msg) => warns.push(`! ${where}: ${msg}`);
+/* Hinweise aus den Varianten der Klausur-Simulation (Variante 0…299) werden zu einer Zeile zusammengefasst */
+const warnCount = new Map();
+const warn = (where, msg) => {
+  const line = `! ${where.replace(/Variante \d+/, "Varianten")}: ${msg}`;
+  if (/Varianten/.test(line)) {
+    if (warnCount.has(line)) return warnCount.set(line, warnCount.get(line) + 1);
+    warnCount.set(line, 1);
+  }
+  warns.push(line);
+};
 
 /* ── 1. Registrierung: index.html, sw.js, Dateien ───────────── */
 const indexHtml = fs.readFileSync(path.join(APP, "index.html"), "utf8");
@@ -452,9 +461,33 @@ for (const f of trListed) {
   });
 }
 
+/* ── 4b. Quiz: Antwortmuster (richtige Antwort erratbar?) ─────
+   Die App mischt die Antworten beim Anzeigen. Trotzdem soll die richtige Antwort nicht
+   auffällig oft die längste sein – sonst rät man sie am Umfang. */
+{
+  const perCourse = {};
+  const collect = (o, course) => {
+    if (!o || typeof o !== "object") return;
+    if (o.type === "quiz" && Array.isArray(o.questions)) {
+      o.questions.forEach((q) => {
+        if (!Array.isArray(q.options) || q.options.length < 3 || !Number.isInteger(q.answer) || !q.options[q.answer]) return;
+        const len = q.options.map((x) => String(x).length), right = len[q.answer], max = Math.max(...len);
+        const c = (perCourse[course] = perCourse[course] || { n: 0, longest: 0 });
+        c.n++;
+        if (right === max && len.filter((x) => x === max).length === 1 && right >= 1.25 * [...len].sort((a, b) => b - a)[1]) c.longest++;
+      });
+    }
+    for (const k in o) collect(o[k], course);
+  };
+  Object.values(subjectsByFile).flat().forEach((s) => (s.topics || []).forEach((t) => collect(t.steps, s.id)));
+  Object.entries(perCourse).forEach(([course, c]) => {
+    if (c.n >= 8 && c.longest / c.n > 0.5) warn(course, `Quiz: bei ${c.longest} von ${c.n} Fragen ist die richtige Antwort deutlich die längste – Ablenker angleichen (Antworten ähnlich lang formulieren)`);
+  });
+}
+
 /* ── 5. Ausgabe ─────────────────────────────────────────────── */
 const total = Object.values(subjectsByFile).flat().filter((s) => !s.materials).length;
-warns.forEach((w) => console.log(w));
+warns.forEach((w) => console.log(warnCount.get(w) > 1 ? `${w} (in ${warnCount.get(w)} Varianten)` : w));
 errors.forEach((e) => console.log(e));
 trStats.forEach((x) => console.log("· " + x));
 console.log(`\n${total} Kurse geprüft · ${errors.length} Fehler · ${warns.length} Hinweise`);
