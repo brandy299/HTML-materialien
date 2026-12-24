@@ -24,6 +24,7 @@ LERNRAUM.subjects.push({
   id: "vw-sechseck-sozialpolitik",
   fach: "VW",
   added: "2026-11-09",
+  updated: "2026-11-22",
   name: "Sechseck + Sozialpolitik",
   course: "VW · HHOF/KAOA",
   glyph: "V",
@@ -136,15 +137,6 @@ LERNRAUM.subjects.push({
           hints: ["„Magisch“ hat nichts mit Zauberei zu tun – es ist ein Bild dafür, dass etwas fast nicht geht.", "Wenn alle sechs Ziele zusammen nicht passen, muss man sich zwischen ihnen entscheiden."],
           explain: "Merksatz: Magisch heißt – nie sind alle sechs Ziele gleichzeitig optimal erreicht. Deshalb muss die Politik abwägen."
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann die sechs Ziele des magischen Sechsecks nennen.",
-            "Ich kann die Ziele in eigenen Worten erklären.",
-            "Ich kann Alltagssituationen den Zielen zuordnen."
-          ]
-        }
       ]
     },
 
@@ -284,15 +276,6 @@ LERNRAUM.subjects.push({
           hint: "Ziehe zuerst den alten Wert vom neuen Wert ab. Teile das Ergebnis durch den alten Wert und multipliziere mit 100.",
           result: "a) 2 % · b) 10 % · c) 2 %"
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann jedem Ziel eine Kennzahl zuordnen.",
-            "Ich kann erklären, wann ein Kennzahlenwert gut ist.",
-            "Ich kann eine Veränderung in Prozent berechnen."
-          ]
-        }
       ]
     },
 
@@ -353,7 +336,7 @@ LERNRAUM.subjects.push({
             { text: "Steuersenkung: mehr Investitionen, aber steigende Preise.", cat: 1 },
             { text: "Höheres Kindergeld: mehr Gerechtigkeit und weniger Kinderarmut.", cat: 0 },
             { text: "Mehr Konsum: mehr Wachstum, aber mehr Importe.", cat: 1 },
-            { text: "Kostenloser Nahverkehr: Entlastung und Umweltschutz.", cat: 0 },
+            { text: "Kostenloser Nahverkehr: Entlastung und Umweltschutz (Nutzen).", cat: 0 },
             { text: "Neue Autobahn: neue Jobs, aber mehr Abgase.", cat: 1 },
             { text: "Mehr Produktion: mehr Wachstum, aber mehr CO₂.", cat: 1 },
             { text: "Radwege: neue Jobs und weniger Abgase.", cat: 0 }
@@ -397,15 +380,6 @@ LERNRAUM.subjects.push({
           hints: ["Beim Bau und am Rand der Autobahn entstehen Jobs.", "Mehr Verkehr bringt mehr Abgase und Flächenverbrauch."],
           explain: "Die Autobahn schafft Jobs (Vollbeschäftigung), aber mehr Verkehr und Abgase schaden dem Umwelt- und Klimaschutz. Ein Ziel wird besser, ein anderes schlechter – das ist ein Zielkonflikt."
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann eine Zielharmonie erklären.",
-            "Ich kann einen Zielkonflikt erklären.",
-            "Ich kann bei einer Maßnahme sagen, welches Ziel besser und welches schlechter wird."
-          ]
-        }
       ]
     },
 
@@ -437,7 +411,7 @@ LERNRAUM.subjects.push({
                        <li><strong>Steuersenkung:</strong> mehr Investitionen, aber möglicherweise steigende Preise.</li>
                        <li><strong>Höheres Kindergeld:</strong> mehr Gerechtigkeit und weniger Kinderarmut.</li>
                        <li><strong>Mehr Konsum:</strong> mehr Wachstum, aber mehr Importe.</li>
-                       <li><strong>Kostenloser Nahverkehr:</strong> Entlastung und Umweltschutz.</li>
+                       <li><strong>Kostenloser Nahverkehr:</strong> Entlastung und Umweltschutz. Aber: Die Finanzierung (Steuern, Abgaben) kann das Wachstum bremsen – ein Zielkonflikt bei den Kosten.</li>
                      </ul>`
             },
             {
@@ -470,7 +444,7 @@ LERNRAUM.subjects.push({
           type: "sort",
           title: "A1 · Harmonie oder Konflikt?",
           prompt: "Ordne die fünf Vorschläge aus der Fallakte zu.",
-          hints: ["Ein Vorschlag ist eine Harmonie, wenn zwei Ziele gleichzeitig besser werden.", "Ein Vorschlag ist ein Konflikt, wenn ein Ziel besser und ein anderes schlechter wird."],
+          hints: ["Es geht um den Nutzen der Maßnahme. Bei den Kosten kann es trotzdem einen Konflikt geben, z. B. beim Nahverkehr.", "Ein Vorschlag ist eine Harmonie, wenn zwei Ziele gleichzeitig besser werden.", "Ein Vorschlag ist ein Konflikt, wenn ein Ziel besser und ein anderes schlechter wird."],
           categories: ["Zielharmonie", "Zielkonflikt"],
           items: [
             { text: "Solarpark", cat: 0 },
@@ -502,15 +476,6 @@ LERNRAUM.subjects.push({
           hint: "Eine gute Stellungnahme: Position + betroffenes Ziel + Begründung + Kompromiss.",
           explain: "Beispiel: dafür – 400 Arbeitsplätze (Vollbeschäftigung) – Kompromiss: Solar aufs Dach und Ausgleichsflächen. Wichtig ist, dass Position und Begründung zusammenpassen."
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann betroffene Ziele in einem Fall erkennen.",
-            "Ich kann Pro- und Contra-Argumente abwägen.",
-            "Ich kann einen Kompromiss vorschlagen."
-          ]
-        }
       ]
     },
 
@@ -527,8 +492,8 @@ LERNRAUM.subjects.push({
              ${ablauf([
                { text: "Bruttoentgelt", value: "3.000,00 €" },
                { op: "− Lohnsteuer", value: "315,00 €", note: "Steuer" },
-               { op: "− Sozialversicherung", value: "646,50 €", note: "Beiträge" },
-               { text: "Nettoentgelt", value: "2.038,50 €", hi: true }
+               { op: "− Sozialversicherung", value: "652,50 €", note: "Beiträge" },
+               { text: "Nettoentgelt", value: "2.032,50 €", hi: true }
              ], { title: "Lenas Abrechnung (fiktiv, gerundet)" })}
              <h3>Steuer oder Beitrag?</h3>
              <p><strong>Steuer:</strong> keine direkte Gegenleistung, z. B. Lohnsteuer. <strong>Beitrag:</strong> begründet einen Anspruch, z. B. Rente oder Krankengeld. <strong>Transferleistung:</strong> Zahlung des Staates an Menschen, z. B. Wohngeld oder Kindergeld.</p>`,
@@ -550,8 +515,8 @@ LERNRAUM.subjects.push({
               body: `${ablauf([
                        { text: "Bruttoentgelt", value: "3.000,00 €" },
                        { op: "− Lohnsteuer", value: "315,00 €", note: "Steuer" },
-                       { op: "− Sozialversicherung", value: "646,50 €", note: "Beiträge" },
-                       { text: "Nettoentgelt", value: "2.038,50 €", hi: true }
+                       { op: "− Sozialversicherung", value: "652,50 €", note: "Beiträge" },
+                       { text: "Nettoentgelt", value: "2.032,50 €", hi: true }
                      ], { title: "Lenas Abrechnung (fiktiv, gerundet)" })}
                      <p class="note">Die Abzüge sind echt – aber ein Teil davon sind Beiträge mit Gegenleistung.</p>`
             },
@@ -644,15 +609,6 @@ LERNRAUM.subjects.push({
           text: "Interaktives Modell: Segmente antippen, auseinanderziehen und die Abgabenquote sehen. Dazu ein Denkmodell zu Sicherheit und Gerechtigkeit.",
           href: "materialien/VW/Sozialpolitik/sozialpolitik-werkstatt.html"
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann Bruttoentgelt und Nettoentgelt unterscheiden.",
-            "Ich kann Steuer und Beitrag unterscheiden.",
-            "Ich kann Beispiele für Transferleistungen nennen."
-          ]
-        }
       ]
     },
 
@@ -667,19 +623,19 @@ LERNRAUM.subjects.push({
              <p>Bruttoentgelt: <strong>3.000,00 €</strong></p>
              <ul>
                <li>Lohnsteuer: 315,00 €</li>
-               <li>Krankenversicherung: 256,50 €</li>
+               <li>Krankenversicherung: 262,50 €</li>
                <li>Pflegeversicherung: 72,00 €</li>
                <li>Rentenversicherung: 279,00 €</li>
                <li>Arbeitslosenversicherung: 39,00 €</li>
              </ul>
-             <p>Summe der Abzüge: <strong>961,50 €</strong> · Nettoentgelt: <strong>2.038,50 €</strong></p>
+             <p>Summe der Abzüge: <strong>967,50 €</strong> · Nettoentgelt: <strong>2.032,50 €</strong></p>
              <p class="formula">Abgabenquote = alle Abzüge : Brutto · 100</p>
              <p class="formula">SV-Anteil = SV-Beiträge : alle Abzüge · 100</p>
              ${ablauf([
                { text: "Bruttoentgelt", value: "3.000,00 €" },
                { op: "− Lohnsteuer", value: "315,00 €", note: "10,5 %" },
-               { op: "− Sozialversicherung", value: "646,50 €", note: "21,55 %" },
-               { text: "Nettoentgelt", value: "2.038,50 €", hi: true }
+               { op: "− Sozialversicherung", value: "652,50 €", note: "21,75 %" },
+               { text: "Nettoentgelt", value: "2.032,50 €", hi: true }
              ], { title: "Von Brutto zu Netto" })}`,
       steps: [
         {
@@ -693,12 +649,12 @@ LERNRAUM.subjects.push({
               body: `<p><strong>Brutto:</strong> 3.000,00 €</p>
                      <ul>
                        <li>Lohnsteuer 315,00 €</li>
-                       <li>Krankenversicherung 256,50 €</li>
+                       <li>Krankenversicherung 262,50 €</li>
                        <li>Pflegeversicherung 72,00 €</li>
                        <li>Rentenversicherung 279,00 €</li>
                        <li>Arbeitslosenversicherung 39,00 €</li>
                      </ul>
-                     <p><strong>Netto: 2.038,50 €</strong></p>`
+                     <p><strong>Netto: 2.032,50 €</strong></p>`
             },
             {
               kicker: "Überblick",
@@ -706,8 +662,8 @@ LERNRAUM.subjects.push({
               body: `${ablauf([
                        { text: "Bruttoentgelt", value: "3.000,00 €" },
                        { op: "− Lohnsteuer", value: "315,00 €", note: "Steuer" },
-                       { op: "− Sozialversicherung", value: "646,50 €", note: "Beiträge" },
-                       { text: "Nettoentgelt", value: "2.038,50 €", hi: true }
+                       { op: "− Sozialversicherung", value: "652,50 €", note: "Beiträge" },
+                       { text: "Nettoentgelt", value: "2.032,50 €", hi: true }
                      ], { title: "Lenas Abrechnung (fiktiv, gerundet)" })}`
             },
             {
@@ -721,7 +677,7 @@ LERNRAUM.subjects.push({
               style: "accent",
               kicker: "Merke",
               title: "Fast ein Drittel – und zwei Drittel davon mit Anspruch.",
-              body: `<p>32,05 % des Bruttos gehen ab. Davon sind 67,2 % Sozialversicherungsbeiträge, die Ansprüche begründen.</p>`
+              body: `<p>32,25 % des Bruttos gehen ab. Davon sind 67,4 % Sozialversicherungsbeiträge, die Ansprüche begründen.</p>`
             }
           ]
         },
@@ -733,15 +689,15 @@ LERNRAUM.subjects.push({
           rows: [
             { label: "Bruttoentgelt", value: 3000 },
             { label: "− Lohnsteuer", value: 315 },
-            { label: "− Krankenversicherung", value: 256.5 },
+            { label: "− Krankenversicherung", value: 262.5 },
             { label: "− Pflegeversicherung", value: 72 },
             { label: "− Rentenversicherung", value: 279 },
             { label: "− Arbeitslosenversicherung", value: 39 },
-            { label: "= Summe der Abzüge", value: 961.5, sum: true },
-            { label: "= Nettoentgelt", value: 2038.5, sum: true }
+            { label: "= Summe der Abzüge", value: 967.5, sum: true },
+            { label: "= Nettoentgelt", value: 2032.5, sum: true }
           ],
           hint: "Addiere zuerst die fünf Abzüge. Ziehe die Summe dann vom Brutto ab.",
-          result: "Summe der Abzüge: 961,50 € · Netto: 2.038,50 €"
+          result: "Summe der Abzüge: 967,50 € · Netto: 2.032,50 €"
         },
         {
           type: "calc",
@@ -749,12 +705,12 @@ LERNRAUM.subjects.push({
           decimals: 2,
           case: `Nutze die Werte aus A1. Schreibe den Rechenweg im Kopf mit.`,
           rows: [
-            { label: "Summe der Sozialversicherungsbeiträge", value: 646.5 },
-            { label: "Abgabenquote in % (alle Abzüge : Brutto · 100)", value: 32.05 },
-            { label: "SV-Anteil an allen Abzügen in %", value: 67.2, dec: 1 }
+            { label: "Summe der Sozialversicherungsbeiträge", value: 652.5 },
+            { label: "Abgabenquote in % (alle Abzüge : Brutto · 100)", value: 32.25 },
+            { label: "SV-Anteil an allen Abzügen in %", value: 67.4, dec: 1 }
           ],
-          hint: "Sozialversicherung: Kranken, Pflege, Rente und Arbeitslosenversicherung zusammen. Abgabenquote: 961,50 : 3.000 · 100.",
-          result: "SV-Beiträge: 646,50 € · Abgabenquote: 32,05 % · SV-Anteil: 67,2 %"
+          hint: "Sozialversicherung: Kranken, Pflege, Rente und Arbeitslosenversicherung zusammen. Abgabenquote: 967,50 : 3.000 · 100.",
+          result: "SV-Beiträge: 652,50 € · Abgabenquote: 32,25 % · SV-Anteil: 67,4 %"
         },
         {
           type: "quiz",
@@ -762,39 +718,36 @@ LERNRAUM.subjects.push({
           questions: [
             {
               q: "Wie hoch ist die Summe der Sozialversicherungsbeiträge?",
-              options: ["315,00 €", "646,50 €", "961,50 €", "2.038,50 €"],
+              options: ["315,00 €", "652,50 €", "967,50 €", "2.032,50 €"],
               answer: 1,
-              explain: "256,50 + 72,00 + 279,00 + 39,00 = 646,50 €."
+              explain: "262,50 + 72,00 + 279,00 + 39,00 = 652,50 €."
             },
             {
               q: "Wie hoch ist die Abgabenquote?",
-              options: ["10,5 %", "21,55 %", "32,05 %", "67,2 %"],
+              options: ["10,5 %", "21,75 %", "32,25 %", "67,4 %"],
               answer: 2,
-              explain: "961,50 : 3.000 · 100 = 32,05 %."
+              explain: "967,50 : 3.000 · 100 = 32,25 %."
             },
             {
               q: "Wie hoch ist der Anteil der Sozialversicherung an allen Abzügen?",
-              options: ["32,05 %", "50 %", "67,2 %", "90 %"],
+              options: ["32,25 %", "50 %", "67,4 %", "90 %"],
               answer: 2,
-              explain: "646,50 : 961,50 · 100 = 67,2 %. Etwa zwei Drittel der Abzüge sind Beiträge mit Anspruch."
+              explain: "652,50 : 967,50 · 100 = 67,4 %. Etwa zwei Drittel der Abzüge sind Beiträge mit Anspruch."
             },
             {
               q: "Wie hoch ist Lenas Nettoentgelt?",
-              options: ["2.038,50 €", "2.354,00 €", "3.000,00 €", "1.961,50 €"],
+              options: ["2.032,50 €", "2.347,50 €", "3.000,00 €", "1.967,50 €"],
               answer: 0,
-              explain: "3.000,00 − 961,50 = 2.038,50 €."
+              explain: "3.000,00 − 967,50 = 2.032,50 €."
             }
           ]
         },
         {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann die Summe der Abzüge berechnen.",
-            "Ich kann die Abgabenquote berechnen.",
-            "Ich kann den Anteil der Sozialversicherung an den Abzügen berechnen."
-          ]
-        }
+          type: "link",
+          title: "Extra: Sozialpolitik interaktiv erkunden",
+          text: "Fünf Versicherungszweige, Prinzipien, Beitragsrechner, Zielkonflikte und Selbsttest – als interaktives Poster.",
+          href: "materialien/VW/Sozialpolitik/sozialpolitik-poster.html"
+        },
       ]
     },
 
@@ -879,15 +832,6 @@ LERNRAUM.subjects.push({
           hints: ["Bei Beiträgen bekommt man eine Gegenleistung, zum Beispiel Krankengeld oder Rente.", "Schulen und Straßen werden aus Steuern bezahlt."],
           explain: "Beiträge begründen Ansprüche. Steuern finanzieren Aufgaben für alle. Deshalb ist nicht jede Abgabe einfach weg."
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann soziale Sicherheit und soziale Gerechtigkeit unterscheiden.",
-            "Ich kann erklären, was Umverteilung ist.",
-            "Ich kann Maßnahmen den beiden Zielen zuordnen."
-          ]
-        }
       ]
     },
 
@@ -1002,15 +946,6 @@ LERNRAUM.subjects.push({
           hints: ["Rente nach Beitragsjahren: Wer mehr einzahlt, bekommt mehr.", "Grundsicherung: Wer wenig hat, bekommt Hilfe."],
           explain: "Die Leitbilder widersprechen sich nicht grundsätzlich. Eine gerechte Sozialpolitik kombiniert sie, zum Beispiel Rente nach Beitragsjahren (Leistung) und Grundsicherung (Bedarf)."
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann die drei Gerechtigkeitsleitbilder erklären.",
-            "Ich kann Fälle den Leitbildern zuordnen.",
-            "Ich kann erklären, warum die Leitbilder ausbalanciert werden müssen."
-          ]
-        }
       ]
     },
 
@@ -1117,15 +1052,6 @@ LERNRAUM.subjects.push({
           hints: ["Position A: Der Sozialstaat schützt alle; hohe Einkommen tragen mehr.", "Ein gutes Gegenargument nennt eine Schwäche der eigenen Position – hier die möglichen Leistungsanreize."],
           explain: "Beispiel für Position A: starke Schultern tragen mehr; Gegenargument: Leistungsanreize können sinken; Ziel: gerechte Verteilung; Leitbild: Bedürfnisprinzip. Für Position B wären die Bausteine anders."
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann die beiden Positionen unterscheiden.",
-            "Ich kann Argumente den Positionen zuordnen.",
-            "Ich kann eine Stellungnahme mit These, Argumenten, Gegenargument und Fazit bauen."
-          ]
-        }
       ]
     },
 
@@ -1286,20 +1212,9 @@ LERNRAUM.subjects.push({
           type: "cloze",
           title: "A2 · Zusammenfassung",
           prompt: "Drei Wörter passen nicht.",
-          text: "Das magische Sechseck hat {sechs} Ziele. Zwischen den Zielen gibt es {Zielharmonien} und Zielkonflikte. Ob eine Maßnahme hilft oder schadet, hängt von der {Maßnahme} ab. In Lenas Abrechnung sind {961,50} € Abzüge enthalten. Die Abgabenquote beträgt {32,05} %. Beiträge zur Sozialversicherung begründen einen {Anspruch}.",
+          text: "Das magische Sechseck hat {sechs} Ziele. Zwischen den Zielen gibt es {Zielharmonien} und Zielkonflikte. Ob eine Maßnahme hilft oder schadet, hängt von der {Maßnahme} ab. In Lenas Abrechnung sind {967,50} € Abzüge enthalten. Die Abgabenquote beträgt {32,25} %. Beiträge zur Sozialversicherung begründen einen {Anspruch}.",
           distractors: ["acht", "Rabatt", "Skonto"]
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann die sechs Ziele und ihre Kennzahlen nennen.",
-            "Ich kann Harmonien und Konflikte erklären.",
-            "Ich kann Lenas Abzüge und Quoten berechnen.",
-            "Ich kann die drei Gerechtigkeitsleitbilder unterscheiden.",
-            "Ich kann eine Stellungnahme begründet aufbauen."
-          ]
-        }
       ]
     }
 

@@ -9,7 +9,7 @@ LERNRAUM.subjects.push({
   fach: "PBP",
   added: "2026-09-24",          // Datum der Veröffentlichung (für „Neu“ auf der Startseite)
   updated: "2026-10-04",        // neue Inhalte: Ordner „Klausurvorbereitung“ (für „Aktualisiert“)
-  name: "Personalbedarf",
+  name: "Personalbedarf (KA 1)",
   course: "PBP · HS1",
   glyph: "P",
   color: "#F386A1",
@@ -342,16 +342,6 @@ LERNRAUM.subjects.push({
             }
           ]
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann den Personalbedarf mit dem Rechenschema berechnen.",
-            "Ich kann mein Ergebnis in eigenen Worten erklären.",
-            "Ich kann Ersatzbedarf und Neubedarf unterscheiden.",
-            "Ich kann begründet entscheiden, wie ein Unternehmen den Bedarf deckt."
-          ]
-        }
       ]
     },
 

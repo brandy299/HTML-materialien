@@ -21,7 +21,16 @@ const APP = path.resolve(__dirname, "..");
 const errors = [];
 const warns = [];
 const err = (where, msg) => errors.push(`✗ ${where}: ${msg}`);
-const warn = (where, msg) => warns.push(`! ${where}: ${msg}`);
+/* Hinweise aus den Varianten der Klausur-Simulation (Variante 0…299) werden zu einer Zeile zusammengefasst */
+const warnCount = new Map();
+const warn = (where, msg) => {
+  const line = `! ${where.replace(/Variante \d+/, "Varianten")}: ${msg}`;
+  if (/Varianten/.test(line)) {
+    if (warnCount.has(line)) return warnCount.set(line, warnCount.get(line) + 1);
+    warnCount.set(line, 1);
+  }
+  warns.push(line);
+};
 
 /* ── 1. Registrierung: index.html, sw.js, Dateien ───────────── */
 const indexHtml = fs.readFileSync(path.join(APP, "index.html"), "utf8");
@@ -91,6 +100,13 @@ function checkStep(where, st, topic) {
       if (!Array.isArray(st.slides) || !st.slides.length) err(where, "slides ist leer");
       else st.slides.forEach((sl, k) => {
         if (!str(sl.title)) err(`${where} Folie ${k + 1}`, "Folie ohne title");
+        /* Lesbarkeit (Zielgruppe: niedriges Leseniveau): lange Sätze melden – nur Hinweis, kein Fehler */
+        {
+          const plain = String(sl.body || "").replace(/<figure class="dia[\s\S]*?<\/figure>/g, " ").replace(/<\/(li|p|dd|dt|h\d|td|div)>|<br\s*\/?>/gi, ". ").replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/gi, " ");
+          const sents = plain.split(/(?<=[.!?:])\s+/).map((x) => x.trim().split(/\s+/).filter((w) => /[A-Za-zÄÖÜäöüß]/.test(w)).length).filter(Boolean);
+          const long = sents.filter((n) => n > 25).length, avg = sents.length ? sents.reduce((a, b) => a + b, 0) / sents.length : 0;
+          if (sents.length >= 2 && (avg > 16 || long >= 2)) warn(`${where} Folie ${k + 1}`, `Lesbarkeit: Ø ${avg.toFixed(0)} Wörter pro Satz, ${long} Sätze über 25 Wörter – Ziel: kurze Sätze (≤ 15 Wörter)`);
+        }
         if (/<(svg|img|canvas)\b/i.test(String(sl.body || "").replace(/<figure class="dia[\s\S]*?<\/figure>/g, ""))) warn(`${where} Folie ${k + 1}`, "eigene Grafik – bitte die Bausteine zeitstrahl() / ablauf() / sechseck() nutzen oder ein Issue mit Label design anlegen");
       });
       break;
@@ -364,6 +380,23 @@ for (const [file, subjects] of Object.entries(subjectsByFile)) {
       }
       if (!t.help && !t.exam && !t.steps.every((x) => x.type === "cards")) warn(WT, "kein Merkkasten (help) für den ?-Knopf");
       t.steps.forEach((st, k) => checkStep(`${WT} Schritt ${k + 1}`, st, t));
+      if (t.gen !== undefined) {
+        /* Generierte Klausur: viele Varianten durchspielen. Aufbau und Punkte müssen immer gleich sein (ausführlich: node app/tools/test-klausur-gen.js) */
+        if (typeof t.gen !== "function") err(WT, "gen muss eine Funktion gen(seed) → { steps, situation } sein");
+        else if (!t.exam) err(WT, "gen gibt es nur zusammen mit exam");
+        else {
+          const sig = (steps) => steps.map((x) => `${x.type}:${x.points}`).join(",");
+          for (let seed = 0; seed < 300; seed++) {
+            const before = errors.length;
+            let g;
+            try { g = t.gen(seed); } catch (e) { err(WT, `gen(${seed}) wirft einen Fehler: ${e.message}`); break; }
+            if (!g || !Array.isArray(g.steps) || !g.steps.length) { err(WT, `gen(${seed}) liefert keine steps`); break; }
+            if (sig(g.steps) !== sig(t.steps)) err(`${WT} Variante ${seed}`, "Aufgaben oder Punkte weichen von der Grundvariante ab");
+            g.steps.forEach((st, k) => checkStep(`${WT} Variante ${seed} Schritt ${k + 1}`, st, t));
+            if (errors.length > before) break;
+          }
+        }
+      }
       if (t.exam) {
         if (!Number.isInteger(t.exam.minutes)) err(WT, "exam.minutes fehlt");
         if (t.exam.guided !== undefined && typeof t.exam.guided !== "boolean") err(WT, "exam.guided muss true/false sein");
@@ -428,9 +461,33 @@ for (const f of trListed) {
   });
 }
 
+/* ── 4b. Quiz: Antwortmuster (richtige Antwort erratbar?) ─────
+   Die App mischt die Antworten beim Anzeigen. Trotzdem soll die richtige Antwort nicht
+   auffällig oft die längste sein – sonst rät man sie am Umfang. */
+{
+  const perCourse = {};
+  const collect = (o, course) => {
+    if (!o || typeof o !== "object") return;
+    if (o.type === "quiz" && Array.isArray(o.questions)) {
+      o.questions.forEach((q) => {
+        if (!Array.isArray(q.options) || q.options.length < 3 || !Number.isInteger(q.answer) || !q.options[q.answer]) return;
+        const len = q.options.map((x) => String(x).length), right = len[q.answer], max = Math.max(...len);
+        const c = (perCourse[course] = perCourse[course] || { n: 0, longest: 0 });
+        c.n++;
+        if (right === max && len.filter((x) => x === max).length === 1 && right >= 1.25 * [...len].sort((a, b) => b - a)[1]) c.longest++;
+      });
+    }
+    for (const k in o) collect(o[k], course);
+  };
+  Object.values(subjectsByFile).flat().forEach((s) => (s.topics || []).forEach((t) => collect(t.steps, s.id)));
+  Object.entries(perCourse).forEach(([course, c]) => {
+    if (c.n >= 8 && c.longest / c.n > 0.5) warn(course, `Quiz: bei ${c.longest} von ${c.n} Fragen ist die richtige Antwort deutlich die längste – Ablenker angleichen (Antworten ähnlich lang formulieren)`);
+  });
+}
+
 /* ── 5. Ausgabe ─────────────────────────────────────────────── */
 const total = Object.values(subjectsByFile).flat().filter((s) => !s.materials).length;
-warns.forEach((w) => console.log(w));
+warns.forEach((w) => console.log(warnCount.get(w) > 1 ? `${w} (in ${warnCount.get(w)} Varianten)` : w));
 errors.forEach((e) => console.log(e));
 trStats.forEach((x) => console.log("· " + x));
 console.log(`\n${total} Kurse geprüft · ${errors.length} Fehler · ${warns.length} Hinweise`);

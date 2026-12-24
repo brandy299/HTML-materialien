@@ -22,7 +22,7 @@
   const h = (html) => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstElementChild; };
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const de = (n) => n.toLocaleString("de-DE");
-  const plain = (s) => String(s ?? "").replace(/<br\s*\/?>/gi, " · ").replace(/<[^>]+>/g, "").replace(/&shy;/g, "").replace(/\s+/g, " ").trim();
+  const plain = (s) => String(s ?? "").replace(/<br\s*\/?>/gi, " · ").replace(/<[^>]+>/g, "").replace(/&shy;/g, "").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
   const wordCount = (s) => String(s).replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
 
   /* ── Ein- und Ausblenden ───────────────────────────────── */
@@ -540,7 +540,7 @@
     /* Abspielen: eigene Uhr, Musik wird nachgeführt */
     const subs = {};
     const emit = (ev, a, b) => (subs[ev] || []).forEach((f) => f(a, b));
-    let playing = false, raf = 0, last = 0, lastDraw = -1e3, audio = null, muted = false, ended = false;
+    let playing = false, raf = 0, last = 0, lastDraw = -1e3, audio = null, muted = false, ended = false, rate = 1;
     if (opts.audio) {
       audio = new Audio(); audio.preload = opts.preload || "metadata"; audio.src = opts.audio; audio.loop = false;
       audio.addEventListener("error", () => emit("audio-error"));
@@ -550,7 +550,7 @@
 
     function tick(now) {
       raf = 0; if (!playing) return;
-      t += (now - last) / 1000; last = now;
+      t += (now - last) / 1000 * rate; last = now;   // rate = Wiedergabetempo (0,75 / 1 / 1,25)
       if (audio && !audio.paused && Math.abs(audio.currentTime - t) > 0.3) { try { audio.currentTime = Math.min(t, audio.duration || t); } catch { /* noch nicht bereit */ } }
       if (t >= total) { t = total - 1e-3; render(); emit("time", t, total); playing = false; ended = true; if (audio) audio.pause(); emit("state", "end"); return; }
       if (now - lastDraw >= 30) { lastDraw = now; render(); emit("time", t, total); }   // höchstens ca. 33 Bilder/s: schont schwache Handys
@@ -564,7 +564,7 @@
       play() {
         if (ended || t >= total - 0.05) { t = 0; ended = false; }
         playing = true; last = performance.now();
-        if (audio) { audio.muted = muted; try { audio.currentTime = t; } catch { /* egal */ } const pr = audio.play(); if (pr && pr.catch) pr.catch(() => emit("audio-error")); }
+        if (audio) { audio.muted = muted; audio.playbackRate = rate; try { audio.currentTime = t; } catch { /* egal */ } const pr = audio.play(); if (pr && pr.catch) pr.catch(() => emit("audio-error")); }
         emit("state", "play"); if (!raf) raf = requestAnimationFrame(tick);
       },
       pause() { if (!playing) return; playing = false; if (audio) audio.pause(); emit("state", "pause"); },
@@ -573,6 +573,9 @@
       prevScene() { const k = sceneAt(t), here = scenes[k].start; api.seek(t - here > 1.2 || k === 0 ? here + 0.05 : scenes[k - 1].start + 0.05); },
       setMuted(b) { muted = !!b; if (audio) audio.muted = muted; },
       get muted() { return muted; },
+      setRate(r) { rate = clamp(+r || 1, 0.5, 2); if (audio) audio.playbackRate = rate; emit("rate", rate); },
+      get rate() { return rate; },
+      goto(k) { const s = scenes[clamp(k, 0, scenes.length - 1)]; api.seek(s.start + 0.05); },   // Szene direkt anspringen (Szenen-Leiste)
       preloadAudio() { if (audio) { audio.preload = "auto"; audio.load(); } },
       info() {
         const warn = [];
@@ -610,6 +613,8 @@
   let lastDef = null, cur = null;
   const LV = {
     ...C, ...S, E, defs, create,
+    /* Übersetzungen des Transkripts: app/videos/i18n/<id>.js ruft LV.i18n("<id>", { en: { "deutsche Zeile": "…" }, ar: {…} }) auf */
+    tx: {}, i18n(id, d) { LV.tx[id] = d; },
     video(def) { lastDef = def; if (def && def.id) defs[def.id] = def; },
     // Für player.html und den Renderer: eine Instanz in #stage, exakt 360 × 640
     start(o = {}) {

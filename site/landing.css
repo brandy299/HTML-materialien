@@ -88,41 +88,45 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 
 /* Kurse */
 .l-courses { display: grid; gap: 22px; }
-@media (min-width: 820px) { .l-courses { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 820px) { .l-courses { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .l-courses > *, .l-steps > *, .l-install > * { min-width: 0; }
-.l-course .l-topics a > span:nth-child(2) { min-width: 0; overflow-wrap: anywhere; }
+.l-title, .l-h2, .l-c-title, .l-step-t, .l-course .l-topics a > span:nth-child(2) {
+  overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 10 4 4;
+}
+.l-course .l-topics a > span:nth-child(2) { min-width: 0; }
+.l-news .win > .body { background: var(--paper); }
 .l-course .body { display: grid; gap: 8px; background: var(--paper); }
 .l-course .l-fach { font: 500 12px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
 .l-course .l-c-title { font: 800 34px/.95 var(--grot); letter-spacing: -.045em; }
 .l-course .l-c-desc { font-size: 15px; color: var(--ink-2); }
 .l-course .l-topics { list-style: none; border: 1.5px solid var(--ink); margin-top: 6px; }
 .l-course .l-topics li + li { border-top: 1px solid var(--panel-2); }
-.l-course .l-topics a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; min-height: 46px; font-weight: 600; font-size: 14.5px; }
+.l-course .l-topics a { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 10px 12px; min-height: 46px; font-weight: 600; font-size: 14.5px; }
 .l-course .l-topics a:hover { background: var(--pink-soft); }
 .l-course .l-topics .n { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border: 1.5px solid var(--ink); font: 700 11px/1 var(--mono); }
 .l-course .l-topics .n.done { background: var(--ink); color: var(--paper); }
-.l-course .l-topics .k { margin-left: auto; font: 400 11.5px/1 var(--mono); color: var(--ink-2); white-space: nowrap; }
-.l-course .l-actions { display: flex; gap: 10px; margin-top: 8px; }
-.l-course .l-actions .btn { flex: 1; }
+.l-course .l-topics .k { margin-left: auto; font: 400 11.5px/1.25 var(--mono); color: var(--ink-2); white-space: normal; text-align: right; max-width: 45%; overflow-wrap: break-word; }
+.l-course .l-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.l-course .l-actions .btn { flex: 1; min-width: 0; }
 
 /* Schritte */
 .l-steps { list-style: none; display: grid; gap: 18px; }
-@media (min-width: 720px) { .l-steps { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1040px) { .l-steps { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 720px) { .l-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1040px) { .l-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .l-steps .body { background: var(--paper); font-size: 15px; color: var(--ink-2); }
-.l-step-t { font: 800 22px/1 var(--grot); letter-spacing: -.035em; color: var(--ink); margin-bottom: 8px; }
+.l-step-t { font: 800 22px/1.05 var(--grot); letter-spacing: -.035em; color: var(--ink); margin-bottom: 8px; }
 
 /* Funktionen */
 .l-features { display: grid; gap: 0; border: 2px solid var(--ink); box-shadow: var(--shadow); }
-@media (min-width: 720px) { .l-features { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1040px) { .l-features { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 720px) { .l-features { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1040px) { .l-features { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .l-feature { padding: 18px; background: var(--paper); border-bottom: 1px solid var(--panel-2); font-size: 15px; color: var(--ink-2); }
 @media (min-width: 720px) { .l-feature { border-right: 1px solid var(--panel-2); } }
 .l-f-t { font: 700 13px/1.3 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink); margin-bottom: 8px; }
 
 /* Installieren */
 .l-install { display: grid; gap: 22px; }
-@media (min-width: 720px) { .l-install { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 720px) { .l-install { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .l-install .body { background: var(--paper); }
 .l-ol { padding-left: 22px; display: grid; gap: 8px; font-size: 15.5px; }
 .l-ol a { text-decoration: underline; text-underline-offset: 3px; }
@@ -141,7 +145,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 .l-foot-in { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; padding-block: 30px 20px; }
 .l-foot-brand { font: 800 28px/1 var(--grot); letter-spacing: -.04em; color: #fff; }
 .l-foot-sub { font: 400 12px/1.6 var(--mono); color: var(--term-mut); margin-top: 6px; }
-.l-foot-links { display: flex; gap: 16px; font: 500 13px/1 var(--mono); }
+.l-foot-links { display: flex; gap: 4px; font: 500 13px/1 var(--mono); }
+.l-foot-links a, .l-foot-bottom a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 10px; }
 .l-foot-links a:hover { color: #fff; }
 .l-foot-bottom { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; padding-block: 14px calc(env(safe-area-inset-bottom, 0px) + 24px); border-top: 1px solid #333; font: 400 11px/1.6 var(--mono); color: var(--term-mut); }
 
@@ -150,7 +155,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 
 /* ── Kompakte Startseite (Paket 1) ──────────────────────── */
 .l-hero { padding: 22px 20px 6px; }
-.l-title { margin-top: 6px; font-size: clamp(40px, 10vw, 96px); }
+.l-title { margin-top: 6px; font-size: clamp(36px, 10vw, 96px); }
 .l-news { margin: 18px auto 0; }
 .l-cta { margin-top: 18px; }
 .l-section { padding-block: 28px 8px; }
@@ -158,15 +163,23 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 .l-search { width: 100%; min-height: 48px; padding: 0 14px; margin-bottom: 14px; border: 1.5px solid var(--ink); background: var(--paper); font: 500 16px/1 var(--grot); border-radius: 0; }
 .l-search:focus { outline: 2px solid var(--pink); outline-offset: 2px; }
 .l-courses { display: block; }
-.l-course { border: 1.5px solid var(--ink); background: var(--paper); margin-bottom: 10px; }
+.l-course { border: 2px solid var(--ink); background: var(--paper); box-shadow: var(--shadow-sm); margin-bottom: 12px; transition: transform .12s var(--ease), box-shadow .12s var(--ease); }
+@media (hover: hover) { .l-course:hover { transform: translate(-1px, -1px); box-shadow: var(--shadow); } }
 .l-course > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 12px 14px; min-height: 60px; }
 .l-course > summary::-webkit-details-marker { display: none; }
-.l-course > summary::after { content: "+"; font: 700 20px/1 var(--mono); margin-left: 4px; }
+.l-course > summary::after { content: "+"; font: 700 20px/1 var(--mono); margin-left: 4px; flex: none; }
 .l-course[open] > summary::after { content: "–"; }
 .l-c-main { display: grid; gap: 4px; min-width: 0; flex: 1; }
-.l-course .l-c-title { font: 800 22px/1 var(--grot); letter-spacing: -.035em; overflow-wrap: anywhere; }
+.l-course .l-c-title { font: 800 22px/1.05 var(--grot); letter-spacing: -.035em; overflow-wrap: break-word; }
 .l-c-meta { font: 400 12px/1.2 var(--mono); color: var(--ink-2); white-space: nowrap; }
-.l-c-body { display: grid; gap: 8px; padding: 0 14px 14px; }
+@media (max-width: 380px) {
+  .l-nav { gap: 6px; padding-inline: 10px; }
+  .l-nav .tag-box { padding: 0 8px; font-size: 13px; }
+  .l-course > summary { flex-wrap: wrap; gap: 8px; padding: 10px 12px; }
+  .l-c-meta { white-space: normal; }
+}
+.l-c-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 0 14px 14px; }
+.l-c-body > * { min-width: 0; }
 .l-course[hidden], .l-topics li[hidden] { display: none; }
 .l-more { padding-block: 0; }
 .l-det { border: 1.5px solid var(--ink); background: var(--paper); margin-top: 10px; }
@@ -194,7 +207,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 /* ── Desktop: Hero mit 3D-Szene ─────────────────────────── */
 @media (min-width: 900px) {
   .l-nav { padding-inline: max(16px, calc((100vw - 1120px) / 2)); }
-  .l-courses { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; align-items: start; }
+  .l-courses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; align-items: start; }
   .l-course { margin-bottom: 0; }
 }
 .l-hero.is3d {
@@ -211,7 +224,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 .l-hero canvas[hidden] { display: none; }
 
 /* Darstellung-Schalter in der Navigation */
-.l-theme { min-height: 38px; padding: 0 12px; border: 1.5px solid var(--ink); background: var(--paper); font: 600 13px/1 var(--grot); white-space: nowrap; }
+.l-theme { min-height: 44px; min-width: 44px; padding: 0 12px; border: 1.5px solid var(--ink); background: var(--paper); font: 600 13px/1 var(--grot); white-space: nowrap; }
 .l-nav .l-theme { margin-left: auto; }
 .l-nav .l-theme + .tag-box.ink { margin-left: 0; }
 @media (min-width: 820px) { .l-nav .l-theme { margin-left: 0; } }

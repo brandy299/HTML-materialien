@@ -1,0 +1,43 @@
+Was zuerst raus muss
+====================
+
+GPU · Lagerung
+Was geht zuerst raus?
+FIFO und FEFO in einer Minute.
+
+01 · Die Frage
+Zwei Lieferungen Kleber.
+Eine alte, eine neue.
+Welche nimmst du zuerst?
+
+02 · FIFO
+FIFO: first in, first out.
+Wer zuerst kam, geht zuerst.
+Rechenschema
+älterer Eingang: 15
++ neuerer Eingang: 20
+= Anfangsbestand: 35
+
+03 · Entnahme
+20 Stück werden entnommen.
+Rechenschema
+aus dem älteren: 15
++ aus dem neueren: 5
+= Entnahme: 20
+Erst alt aufbrauchen.
+
+04 · FEFO
+FEFO: first expired, first out.
+Tinte hat ein Haltbarkeitsdatum.
+Charge 1 · kam früher: MHD Dezember
+Charge 2 · kam später: MHD Oktober
+Charge 2 geht zuerst.
+
+05 · Kurz testen
+Bei FEFO zählt das …
+A) Eingangsdatum
+B) Haltbarkeitsdatum
+C) Preisschild
+Antwort: Haltbarkeitsdatum
+
+Jetzt selbst entnehmen.

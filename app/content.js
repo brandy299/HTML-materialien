@@ -211,6 +211,8 @@ window.LERNRAUM = {
     Englisch: "Englisch",
     VW: "Volkswirtschaftslehre"
   },
+  // Meine Klasse: Kurse mit Kürzel (z. B. „PBP · HS1“) gelten für mehrere Klassen (Kürzel → Klassen)
+  klassenAlias: { HS1: ["HS1X", "HS1Z"] },
   subjects: [],
   // Übersetzungen der Kursinhalte: app/uebersetzungen/<kurs-id>.<sprache>.js (siehe app/AGENT-ANLEITUNG.md)
   translations: []
