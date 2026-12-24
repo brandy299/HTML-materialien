@@ -91,6 +91,13 @@ function checkStep(where, st, topic) {
       if (!Array.isArray(st.slides) || !st.slides.length) err(where, "slides ist leer");
       else st.slides.forEach((sl, k) => {
         if (!str(sl.title)) err(`${where} Folie ${k + 1}`, "Folie ohne title");
+        /* Lesbarkeit (Zielgruppe: niedriges Leseniveau): lange Sätze melden – nur Hinweis, kein Fehler */
+        {
+          const plain = String(sl.body || "").replace(/<figure class="dia[\s\S]*?<\/figure>/g, " ").replace(/<\/(li|p|dd|dt|h\d|td|div)>|<br\s*\/?>/gi, ". ").replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/gi, " ");
+          const sents = plain.split(/(?<=[.!?:])\s+/).map((x) => x.trim().split(/\s+/).filter((w) => /[A-Za-zÄÖÜäöüß]/.test(w)).length).filter(Boolean);
+          const long = sents.filter((n) => n > 25).length, avg = sents.length ? sents.reduce((a, b) => a + b, 0) / sents.length : 0;
+          if (sents.length >= 2 && (avg > 16 || long >= 2)) warn(`${where} Folie ${k + 1}`, `Lesbarkeit: Ø ${avg.toFixed(0)} Wörter pro Satz, ${long} Sätze über 25 Wörter – Ziel: kurze Sätze (≤ 15 Wörter)`);
+        }
         if (/<(svg|img|canvas)\b/i.test(String(sl.body || "").replace(/<figure class="dia[\s\S]*?<\/figure>/g, ""))) warn(`${where} Folie ${k + 1}`, "eigene Grafik – bitte die Bausteine zeitstrahl() / ablauf() / sechseck() nutzen oder ein Issue mit Label design anlegen");
       });
       break;
@@ -364,6 +371,23 @@ for (const [file, subjects] of Object.entries(subjectsByFile)) {
       }
       if (!t.help && !t.exam && !t.steps.every((x) => x.type === "cards")) warn(WT, "kein Merkkasten (help) für den ?-Knopf");
       t.steps.forEach((st, k) => checkStep(`${WT} Schritt ${k + 1}`, st, t));
+      if (t.gen !== undefined) {
+        /* Generierte Klausur: viele Varianten durchspielen. Aufbau und Punkte müssen immer gleich sein (ausführlich: node app/tools/test-klausur-gen.js) */
+        if (typeof t.gen !== "function") err(WT, "gen muss eine Funktion gen(seed) → { steps, situation } sein");
+        else if (!t.exam) err(WT, "gen gibt es nur zusammen mit exam");
+        else {
+          const sig = (steps) => steps.map((x) => `${x.type}:${x.points}`).join(",");
+          for (let seed = 0; seed < 300; seed++) {
+            const before = errors.length;
+            let g;
+            try { g = t.gen(seed); } catch (e) { err(WT, `gen(${seed}) wirft einen Fehler: ${e.message}`); break; }
+            if (!g || !Array.isArray(g.steps) || !g.steps.length) { err(WT, `gen(${seed}) liefert keine steps`); break; }
+            if (sig(g.steps) !== sig(t.steps)) err(`${WT} Variante ${seed}`, "Aufgaben oder Punkte weichen von der Grundvariante ab");
+            g.steps.forEach((st, k) => checkStep(`${WT} Variante ${seed} Schritt ${k + 1}`, st, t));
+            if (errors.length > before) break;
+          }
+        }
+      }
       if (t.exam) {
         if (!Number.isInteger(t.exam.minutes)) err(WT, "exam.minutes fehlt");
         if (t.exam.guided !== undefined && typeof t.exam.guided !== "boolean") err(WT, "exam.guided muss true/false sein");

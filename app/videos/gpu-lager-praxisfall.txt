@@ -1,0 +1,38 @@
+Was zuerst? Der Kontrollgang
+============================
+
+GPU · Lagerung
+Viele Probleme. Was zuerst?
+Der Kontrollgang in einer Minute.
+
+01 · Der Fall
+Ein Rundgang im Lager.
+Kiste vor dem Notausgang · Wasser tropft aufs Papier · Ordner ohne Etikett
+Alles gleichzeitig? Nein.
+
+02 · Die Reihenfolge
+1 · Gefahr beseitigen: Menschen schützen
+2 · Ware schützen: trocken, sauber
+3 · Ordnung sichern: Bestand nachvollziehbar
+
+03 · Gut begründen
+Ursache nennen.
+Dann die Maßnahme.
+Dann die verhinderte Folge.
+
+04 · Die Lagerkarte
+Lagerkarte
+Anfangsbestand: 20
++ Zugang laut Lieferschein: 10
+− Abgang laut Kommissionierliste: 6
+= Endbestand: 24
+Kein Beleg: keine Buchung.
+
+05 · Kurz testen
+Was machst du zuerst?
+A) Etiketten kleben
+B) Gefahr beseitigen
+C) Bestand zählen
+Antwort: Gefahr beseitigen
+
+Jetzt selbst entscheiden.

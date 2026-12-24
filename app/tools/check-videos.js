@@ -52,5 +52,24 @@ for (const id of srcs) {
   if (has.includes("jpg") && fs.statSync(path.join(DIR, id + ".jpg")).size > MAX_JPG) err("Vorschaubild größer als 300 KB");
 }
 for (const id of outs) if (!srcs.includes(id)) err(`${id}: Ergebnisdateien ohne Quelle (app/videos/src/${id}.js fehlt)`);
+/* Transkript-Übersetzungen (app/videos/i18n/<id>.js, erzeugt mit node app/tools/texte-video.js) */
+const trDir = path.join(DIR, "i18n");
+if (fs.existsSync(trDir)) for (const f of fs.readdirSync(trDir).filter((x) => x.endsWith(".js"))) {
+  const id = f.slice(0, -3); let L;
+  if (!srcs.includes(id)) { err(`i18n/${f}: Übersetzung ohne Video-Quelle`); continue; }
+  const vm = require("vm"), ctx = { LV: { i18n(i, d) { L = d; } } };
+  try { vm.runInNewContext(fs.readFileSync(path.join(trDir, f), "utf8"), ctx); } catch (e) { err(`i18n/${f}: ${e.message}`); continue; }
+  const txtF = path.join(DIR, id + ".txt");
+  const de = fs.existsSync(txtF) ? new Set(fs.readFileSync(txtF, "utf8").split("\n").map((l) => l.replace(/\s+/g, " ").trim()).filter(Boolean)) : null;
+  for (const lang of ["en", "ar"]) {
+    const d = (L && L[lang]) || {}, keys = Object.keys(d);
+    if (!L || !L[lang]) { err(`i18n/${f}: Sprache ${lang} fehlt`); continue; }
+    if (de) {
+      const stale = keys.filter((k) => !de.has(k)), todo = [...de].filter((x) => !/^=+$/.test(x) && !d[x]);
+      if (stale.length) note(`i18n/${f} [${lang}]: ${stale.length} veraltete Zeile(n) (Text im Video geändert → node app/tools/texte-video.js ${id})`);
+      if (todo.length) note(`i18n/${f} [${lang}]: ${todo.length} Zeile(n) noch nicht übersetzt`);
+    }
+  }
+}
 console.log(`\n${n} Video(s) geprüft · ${errors} Fehler · ${warn} Hinweise`);
 process.exit(errors ? 1 : 0);

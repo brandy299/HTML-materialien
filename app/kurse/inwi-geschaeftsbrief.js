@@ -260,16 +260,6 @@ LERNRAUM.subjects.push({
             { front: "Anlagenvermerk", back: "Zone 9, letzte Zeile: z. B. „Anlagen: Bedarfsmeldung“ – nur wenn wirklich etwas beiliegt." }
           ]
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann die neun Zonen eines Geschäftsbriefs benennen.",
-            "Ich kann erklären, warum es die DIN 5008 gibt.",
-            "Ich kann sagen, was ins Anschriftfeld gehört.",
-            "Ich kann die Regeln für Betreff, Anrede und Gruß nennen."
-          ]
-        }
       ]
     },
 
@@ -400,17 +390,6 @@ LERNRAUM.subjects.push({
           hints: ["Formatiere von oben nach unten – wie der Brief aufgebaut ist.", "Datum: kurz und rechts. Betreff: fett und ohne Punkt."],
           explain: "Form zuerst: Ränder, Schrift, dann die Feinheiten."
         },
-        {
-          type: "selfcheck",
-          title: "Kann-Liste",
-          items: [
-            "Ich kann die Seitenränder in Word einstellen (Layout → Seitenränder).",
-            "Ich kann Zeilen markieren und Schriftart, Schriftgrad und Fett ändern.",
-            "Ich kann das Datum rechtsbündig ausrichten (Strg+R).",
-            "Ich kann Leerzeilen an den richtigen Stellen einfügen (Enter).",
-            "Ich kann den Brief in Word selbstständig formatieren."
-          ]
-        }
       ]
     },
 
@@ -591,16 +570,6 @@ LERNRAUM.subjects.push({
           hints: ["Es geht um Einheitlichkeit – nicht um Schönheit.", "Was kann die Post maschinell lesen?"],
           explain: "Der Empfänger findet jede Information an der erwarteten Stelle – das spart Zeit und wirkt professionell."
         },
-        {
-          type: "selfcheck",
-          title: "Klausurcheck",
-          items: [
-            "Ich kann typische DIN-5008-Fehler erkennen und verbessern.",
-            "Ich kann erklären, warum es die DIN 5008 gibt.",
-            "Ich kann mein Ergebnis mit der Checkliste kontrollieren.",
-            "Ich bin bereit für die Klausur."
-          ]
-        }
       ]
     }
   ]

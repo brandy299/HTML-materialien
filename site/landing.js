@@ -109,8 +109,9 @@
   const items = sorted.map((c) => {
     const tops = topicsOf(c);
     const done = tops.filter((t) => doneTopic(c, t)).length;
+    const fachTag = c.course && c.course.startsWith(c.fach) ? c.course : `${c.fach}${c.course ? " · " + c.course : ""}`;
     const el = h(`<details class="l-course">
-      <summary><span class="l-c-main"><span class="l-fach">${esc(c.fach)}${c.course ? " · " + esc(c.course) : ""}${badge(c) ? ` <span class="l-badge">${badge(c)}</span>` : ""}</span>
+      <summary><span class="l-c-main"><span class="l-fach">${esc(fachTag)}${badge(c) ? ` <span class="l-badge">${badge(c)}</span>` : ""}</span>
         <span class="l-c-title">${esc(c.name)}</span></span>
         <span class="l-c-meta">${done ? done + "/" : ""}${tops.length} Themen</span></summary>
       <div class="l-c-body">

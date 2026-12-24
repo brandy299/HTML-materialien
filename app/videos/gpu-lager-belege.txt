@@ -1,0 +1,38 @@
+Jede Bewegung nur einmal buchen
+===============================
+
+GPU · Warenverkehr
+Welcher Beleg bucht was?
+Belege im Lager in einer Minute.
+
+01 · Zugang
+Die Lieferung kommt an.
+Geprüft? Dann bucht der Lieferschein.
+Der Bestand steigt: Zugang.
+
+02 · Abgang
+Kommissionierliste: löst die Entnahme aus
+Entnahmeschein: belegt sie
+Zwei Belege. Ein Abgang.
+
+03 · Die Falle
+Die Rechnung fordert zur Zahlung auf.
+Sie ist kein Lagerbeleg.
+Sie ändert den Bestand nicht.
+
+04 · Die Lagerkartei
+Lagerkartei
+Anfangsbestand: 30
++ Lieferschein: 20
+− Entnahme (einmal!): 12
+= Endbestand: 38
+Mit Datum, Beleg und Menge.
+
+05 · Kurz testen
+Was ändert den Bestand nicht?
+A) Lieferschein
+B) Rechnung
+C) Entnahmeschein
+Antwort: Rechnung
+
+Jetzt selbst buchen.
