@@ -46,7 +46,7 @@ stehen in `app/README.md`. Kurzüberblick:
 | Typ | Wofür |
 |---|---|
 | `slides` | Einstieg/Erklärung als Folien zum Wischen (3–7 Folien, kurze Sätze) |
-| `quiz` | Multiple Choice, genau eine richtige Antwort, mit `explain` |
+| `quiz` | Multiple Choice, genau eine richtige Antwort, mit `explain`. Die App **mischt die Antworten** bei jeder Anzeige: nie auf „Antwort A“ oder „die obere“ verweisen. „Keine davon“/„Alle genannten“ bleiben automatisch unten. Feste Reihenfolge nur mit `fixed: true` an der Frage. Richtige Antwort nicht auffällig länger als die Ablenker machen (der Check meldet es) |
 | `sort` | Aussagen Kategorien zuordnen (2–4 Kategorien) |
 | `cloze` | Lückentext mit Wortbank und 2–3 Ablenkern |
 | `calc` | Rechenschema mit Zahlenfeld (Zahlen als ganze Zahlen) |

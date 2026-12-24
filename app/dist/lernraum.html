@@ -29587,14 +29587,24 @@ window.LERNRAUM_I18N = {
       requestAnimationFrame(update);
     },
 
-    /* Multiple Choice */
+    /* Multiple Choice – Antworten werden bei jeder Anzeige gemischt (q.fixed: true = feste Reihenfolge).
+       „Keine davon“, „Alle genannten“ … bleiben automatisch ganz unten. */
     quiz(step, ctx) {
+      const PIN_LAST = /^(keine davon|keine der (genannten|obigen)|nichts davon|alle (genannten|obigen|drei|davon)|beides? (ist )?(richtig|falsch)|alle antworten)/i;
+      const orderOf = (q) => {
+        const idx = q.options.map((_, i) => i);
+        if (q.fixed) return idx;
+        const pinned = idx.filter((i) => PIN_LAST.test(String(q.options[i]).trim()));
+        return shuffle(idx.filter((i) => !pinned.includes(i))).concat(pinned);
+      };
       const qs = step.questions;
       let k = 0, correct = 0;
       const wrong = [];
       const show = () => {
         const q = qs[k];
         let sel = -1;
+        const order = orderOf(q);          /* order[Position] = Nummer in q.options */
+        const pos = (i) => order.indexOf(i);
         ctx.hintsFor = () => [].concat(q.hint || [], q.hints || []);
         ctx.hintKey = () => String(k);
         ctx.setProgress(k / qs.length);
@@ -29604,10 +29614,11 @@ window.LERNRAUM_I18N = {
           <div class="options"></div>
         </div>`);
         const opts = node.querySelector(".options");
-        q.options.forEach((o, j) => {
+        order.forEach((oi, j) => {
+          const o = q.options[oi];
           const b = h(`<button class="option"><span class="key">${"ABCDEF"[j]}</span><span>${esc(o)}</span></button>`);
           b.onclick = () => {
-            sel = j;
+            sel = oi;
             opts.querySelectorAll(".option").forEach((x, m) => x.classList.toggle("sel", m === j));
             buzz(8);
             ctx.action(tr(ctx.exam ? "Antwort speichern" : "Prüfen"), check);
@@ -29629,11 +29640,11 @@ window.LERNRAUM_I18N = {
           opts.classList.add("locked");
           const buttons = opts.querySelectorAll(".option");
           buttons.forEach((b) => b.classList.remove("sel"));
-          buttons[q.answer].classList.add("right");
-          if (!ok) buttons[sel].classList.add("wrong");
+          buttons[pos(q.answer)].classList.add("right");
+          if (!ok) buttons[pos(sel)].classList.add("wrong");
           node.append(term([
             ["p", "$ prüfe …"],
-            ["", ok ? `› <span class="ok">${tr("richtig.")}</span> ${esc(q.explain || "")}` : `› <span class="no">${tr("stimmt nicht.")}</span> <span>${tr("Richtig ist {x}.", { x: "ABCDEF"[q.answer] })}</span> ${esc(q.explain || "")}`]
+            ["", ok ? `› <span class="ok">${tr("richtig.")}</span> ${esc(q.explain || "")}` : `› <span class="no">${tr("stimmt nicht.")}</span> <span>${tr("Richtig ist {x}.", { x: "ABCDEF"[pos(q.answer)] })}</span> ${esc(q.explain || "")}`]
           ]));
           buzz(ok ? 20 : [30, 40, 30]);
           ctx.setProgress((k + 1) / qs.length);
