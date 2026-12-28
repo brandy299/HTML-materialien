@@ -560,6 +560,7 @@
     [/^#\/wdh$/, () => viewFehler({ wdh: true }), null],
     [/^#\/sichern$/, () => viewBackup(), "profil"],
     [/^#\/qr$/, viewQR, null],
+    [/^#\/qr\/druck$/, viewQRPrint, null],
     [/^#\/f\/([\w-]+)$/, viewSubject, "home"],
     [/^#\/f\/([\w-]+)\/ordner\/([\w-]+)$/, viewFolder, "home"],
     [/^#\/f\/([\w-]+)\/([\w-]+)$/, viewTopic, null],
@@ -571,7 +572,15 @@
 
   function render() {
     if (cleanup) { cleanup(); cleanup = null; }
-    const hash = location.hash || "#/";
+    let hash = location.hash || "#/";
+    /* Klassen-Link (QR-Code, #/k/HS1X): stellt die Klasse ein und führt zur Startseite mit „Jetzt dran“ */
+    const km = hash.match(/^#\/k\/([^/]+)$/);
+    if (km) {
+      let k = ""; try { k = decodeURIComponent(km[1]).toUpperCase(); } catch { /* ungültiger Link */ }
+      history.replaceState(null, "", location.pathname + location.search + "#/");
+      hash = "#/";
+      if (allKlassen().includes(k)) { store.set("klasse", k); setTimeout(() => toast("› " + tr("Deine Klasse ist {k}", { k })), 400); }
+    }
     if (!firstName() && hash !== "#/sichern" && hash !== "#/lehrer") return mount(viewWelcome(), null);
     // Wer per Link/QR in einen Kurs kommt, bekommt dessen Fach automatisch zu „Meine Fächer“
     const deep = hash.match(/^#\/f\/([\w-]+)/), ds = deep && findSubject(deep[1]);
@@ -3626,15 +3635,20 @@
     const v = h(`<main class="view">
       <div class="topstrip"><a class="icon-btn" href="#/" aria-label="Zurück">${ICON.back}</a><span class="tag-box ink"><span class="sq"></span>Für Lehrkräfte</span></div>
       <h1 class="display" style="margin-top:24px">QR-Codes.<small>Für jede Übung und jedes Material. Tippe auf den QR-Knopf, dann auf „Beamer-Ansicht“ – die Schüler scannen mit der Handykamera und landen direkt in der Übung.</small></h1>
+      <p class="section-head">Klassen</p>
+      <div class="list mat-list" id="klassen-qr"></div>
       <div id="list"></div>
     </main>`);
     const list = v.querySelector("#list");
+    const kq = v.querySelector("#klassen-qr");
+    kq.append(h(`<a class="list-row" href="#/qr/druck"><span>Druckblatt: alle Klassen auf einer Seite</span><span class="v">→</span></a>`));
     const addRow = (box, title, sub, url) => {
       const row = h(`<div class="list-row mat-row"><span class="mat-open"><span>${esc(title)}</span></span>
         <button class="icon-btn small" aria-label="QR-Code für ${esc(title)}">${ICON.qr}</button></div>`);
       row.querySelector("button").onclick = () => openQR(title, url, sub);
       box.append(row);
     };
+    allKlassen().forEach((k) => addRow(kq, `Klasse ${k}`, "Stellt die Klasse ein und öffnet „Jetzt dran“", appUrl(`#/k/${k}`)));
     allSubjects().forEach((s) => {
       list.append(h(`<p class="section-head">${esc(s.fach || "")} · ${esc(s.materials ? "Materialien" : s.course || s.name)}</p>`));
       const box = h(`<div class="list mat-list"></div>`);
@@ -3642,6 +3656,25 @@
       s.topics.forEach((t) => addRow(box, t.title, `${s.course || s.fach} · ${t.kicker || t.group || ""}`, t.href ? matUrl(t.href) : appUrl(`#/f/${s.id}/${t.id}`)));
       list.append(box);
     });
+    return v;
+  }
+
+  /* Druckblatt: ein QR-Code je Klasse, Graustufen, eine A4-Seite. Der Link enthält nur das Klassenkürzel, keine Personendaten. */
+  function viewQRPrint() {
+    const ks = allKlassen();
+    const v = h(`<main class="view print-view">
+      <div class="topstrip no-print"><a class="icon-btn" href="#/qr" aria-label="Zurück">${ICON.back}</a><span class="tag-box ink"><span class="sq"></span>Druckblatt</span></div>
+      <h1 class="display no-print" style="margin-top:24px">Klassen-QR.<small>Ausdrucken, aufhängen oder am Beamer zeigen. Wer scannt, bekommt seine Klasse gespeichert und landet bei „Jetzt dran“. Es werden keine Daten übertragen.</small></h1>
+      <p class="no-print"><button class="btn pink" id="prn">Drucken ${ICON.arrow}</button></p>
+      <section class="print-sheet">
+        <header class="ps-head"><p class="ps-title">Lernraum</p><p class="ps-sub">Mit der Handykamera scannen, deine Klasse ist gespeichert.</p></header>
+        <div class="ps-grid"></div>
+        <footer class="ps-foot">${esc(appUrl("").replace(/^https?:\/\//, "").replace(/#.*$/, ""))}</footer>
+      </section>
+    </main>`);
+    const grid = v.querySelector(".ps-grid");
+    ks.forEach((k) => grid.append(h(`<figure class="ps-card"><div class="qr-box">${qrSvg(appUrl(`#/k/${k}`))}</div><figcaption>${esc(k)}</figcaption></figure>`)));
+    v.querySelector("#prn").onclick = () => window.print();
     return v;
   }
 

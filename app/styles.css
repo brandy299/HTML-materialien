@@ -1593,3 +1593,28 @@ body.sim-win { --sim-blue: #0067c0; --sim-blue-soft: #dbeafa; --sim-sel: #cce4f7
 .topic-win .meta { font-family: var(--grot, "Archivo", system-ui, sans-serif); font-size: 13.5px; line-height: 1.45; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+
+/* ── Druckblatt Klassen-QR (#/qr/druck) ─────────────────────── */
+.print-sheet { background: #fff; color: #000; border: 2px solid var(--ink); padding: 18px 16px; margin-top: 8px; }
+.ps-title { font: 800 28px/1.1 var(--display, inherit); margin: 0; }
+.ps-sub { margin: 4px 0 14px; font-size: 15px; }
+.ps-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.ps-card { margin: 0; text-align: center; break-inside: avoid; }
+.ps-card .qr-box { box-shadow: none; border: 2px solid #000; max-width: none; }
+.ps-card figcaption { font: 800 26px/1.2 var(--display, inherit); margin-top: 6px; }
+.ps-foot { margin-top: 12px; font: 500 12px/1.3 var(--mono); text-align: center; }
+@media print {
+  html { filter: grayscale(1); }
+  body { background: #fff !important; }
+  .tabbar, .no-print, .toast, .dock { display: none !important; }
+  .print-view { padding: 0 !important; margin: 0 !important; max-width: none !important; min-height: 0 !important; height: auto !important; }
+  .ps-card .qr-box { max-width: 48mm; margin: 0 auto; }
+  html, body, #app, body > div { min-height: 0 !important; height: auto !important; margin: 0 !important; }
+  .print-sheet { border: 0; padding: 0; }
+  .ps-grid { grid-template-columns: repeat(3, 1fr); gap: 7mm; }
+  .ps-title { font-size: 34pt; }
+  .ps-sub { font-size: 14pt; }
+  .ps-card figcaption { font-size: 28pt; }
+  @page { size: A4; margin: 15mm; }
+}
