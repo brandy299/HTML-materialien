@@ -844,8 +844,13 @@
      Klasse = Kürzel im Kursnamen („GPU · HS1Y“ → HS1Y, „VW · HHOF/KAOA“ → HHOF und KAOA).
      DATA.klassenAlias: Kürzel → Klassen, wenn ein Kurs für mehrere Klassen gilt (HS1 → HS1X, HS1Z).
      Zusätzlich möglich: `klassen: ["HS1X"]` direkt am Kurs. Speicher: lernraum.klasse (Text oder null). */
+  /* Klassenplan (app/klassen.js): Kurse je Klasse in fester Reihenfolge. Rückfall für Kurse ohne Eintrag: Kürzel im Kursnamen. */
+  const PLAN = window.LERNRAUM_KLASSEN || {};
+  const planned = (id) => Object.values(PLAN).some((p) => (p.kurse || []).includes(id));
   const klassenOf = (x) => {
     if (x.materials) return [];
+    const fromPlan = Object.keys(PLAN).filter((k) => (PLAN[k].kurse || []).includes(x.id));
+    if (planned(x.id)) return fromPlan;
     const alias = DATA.klassenAlias || {};
     const out = [...(x.klassen || [])];
     String(x.course || "").split(/[·\/]/).map((z) => z.trim()).forEach((z) => {
@@ -856,16 +861,32 @@
   };
   const allKlassen = () => [...new Set(allSubjects().flatMap(klassenOf))].sort((a, b) => a.localeCompare(b, "de"));
   const myKlasse = () => { const k = store.get("klasse", null); return typeof k === "string" && allKlassen().includes(k) ? k : null; };
-  const klasseCourses = (k) => allSubjects().filter((x) => klassenOf(x).includes(k));
+  const klasseCourses = (k) => {
+    const mine = allSubjects().filter((x) => klassenOf(x).includes(k));
+    const order = (PLAN[k] && PLAN[k].kurse) || [];
+    const pos = (x) => { const i = order.indexOf(x.id); return i < 0 ? 999 : i; };
+    return mine.sort((a, b) => pos(a) - pos(b));
+  };
+  /* „Jetzt dran“: Vorgabe der Lehrkraft (klassen.js → jetzt), sonst zuletzt bearbeitet bzw. erstes offenes Thema in Planreihenfolge */
+  function klasseTarget(k, mine) {
+    const j = k && PLAN[k] && PLAN[k].jetzt;
+    if (j) {
+      const s = mine.find((x) => x.id === j.kurs), t = s && s.topics.find((x) => x.id === j.thema);
+      if (s && t && t.steps.length && progress.ratio(s, t) < 1) return { s, t, fresh: !progress.all()[s.id + "/" + t.id], jetzt: true };
+    }
+    return resumeTarget(mine);
+  }
   const courseRatio = (x) => { const t = courseTopics(x).filter((t) => t.steps.length); return t.length ? t.reduce((a, b) => a + progress.ratio(x, b), 0) / t.length : 0; };
   const daysTo = (d) => { const t = new Date(d + "T00:00:00"); return isNaN(t) ? NaN : Math.round((t - new Date().setHours(0, 0, 0, 0)) / 864e5); };
   /* Klausur-Hinweis: nächster Kurs der Klasse mit Klausurtermin in den nächsten 28 Tagen → Direktlink zum Training */
-  function klausurHint(courses) {
-    const soon = courses.filter((x) => x.klausur && daysTo(x.klausur) >= 0 && daysTo(x.klausur) <= 28)
-      .sort((a, b) => daysTo(a.klausur) - daysTo(b.klausur))[0];
-    if (!soon) return "";
-    const n = daysTo(soon.klausur), tops = courseTopics(soon);
-    const to = tops.find((t) => t.id === soon.klausurLink) || tops.find((t) => t.drill) || tops.find((t) => t.exam && t.exam.guided) || tops.find((t) => t.exam);
+  function klausurHint(courses, klasse) {
+    const dates = courses.filter((x) => x.klausur).map((x) => ({ x, datum: x.klausur, thema: x.klausurLink }));
+    ((klasse && PLAN[klasse] && PLAN[klasse].klausuren) || []).forEach((e) => { const x = courses.find((c) => c.id === e.kurs); if (x) dates.push({ x, datum: e.datum, thema: e.thema }); });
+    const best = dates.filter((e) => daysTo(e.datum) >= 0 && daysTo(e.datum) <= 28).sort((a, b) => daysTo(a.datum) - daysTo(b.datum))[0];
+    if (!best) return "";
+    const soon = best.x;
+    const n = daysTo(best.datum), tops = courseTopics(soon);
+    const to = tops.find((t) => t.id === best.thema) || tops.find((t) => t.drill) || tops.find((t) => t.exam && t.exam.guided) || tops.find((t) => t.exam);
     const when = n === 0 ? tr("heute") : n === 1 ? tr("morgen") : tr("in {n} Tagen", { n });
     return `<a class="action-strip urgent ka-strip" href="#/f/${soon.id}${to ? "/" + to.id : ""}">
       <span class="as-body"><span class="as-kick">${tr("Nächste KA")} · ${esc(soon.fach || soon.name)} · ${when}</span>
@@ -929,7 +950,7 @@
       const st = target.t.steps[i];
       const pct = target.t.steps.length ? Math.round(100 * progress.count(target.s, target.t) / target.t.steps.length) : 0;
       return `<p class="kick">${tr("Hallo {n}", { n: esc(name) })}${count ? " · " + count : ""}</p>
-        <${tag} class="say"><span>${tr(target.fresh ? "Starte mit:" : "Weiter mit:")}</span> ${esc(target.t.title)}</${tag}>
+        <${tag} class="say"><span>${tr(target.jetzt ? "Jetzt dran:" : target.fresh ? "Starte mit:" : "Weiter mit:")}</span> ${esc(target.t.title)}</${tag}>
         <p class="sub">${esc(target.s.course || target.s.name)}${st ? " · " + tr("Schritt {a} von {b}", { a: i + 1, b: target.t.steps.length }) : ""}</p>
         ${!target.fresh && pct > 0 ? `<div class="hero-prog" aria-hidden="true"><i style="width:${pct}%"></i></div>` : ""}
         <div class="actions"><a class="btn pink" href="#/f/${target.s.id}/${target.t.id}/${i}"><span>${tr(target.fresh ? "Starten" : "Weitermachen")}</span> ${ICON.arrow}</a></div>`;
@@ -964,7 +985,7 @@
     const filtered = fachs.length < allFachs().length;
     const courses = allSubjects().filter((x) => !x.materials && fachs.includes(x.fach || x.name));
     const klasse = myKlasse(), mine = klasse ? klasseCourses(klasse) : [];
-    const target = resumeTarget(mine.length ? mine : courses);
+    const target = mine.length ? klasseTarget(klasse, mine) : resumeTarget(courses);
     const v = h(`<main class="view home-view">
       <section class="hero">
         <canvas aria-hidden="true"></canvas>
@@ -1004,11 +1025,19 @@
     if (klasse && mine.length) {
       kbox.append(h(`<header class="fach-head klasse-head"><div><p class="fh-kick">${tr("Meine Klasse")}</p>
         <h2 class="fh-title">${esc(klasse)}</h2></div><a class="u-link" href="#/klasse">${tr("Klasse ändern")}</a></header>`));
-      const hint = klausurHint(mine);
+      const hint = klausurHint(mine, klasse);
       if (hint) kbox.append(h(hint));
+      /* Reihenfolge laut Klassenplan, der Kurs von „Jetzt dran“ zuerst; ab 3 Kursen der Rest eingeklappt */
+      const first = target && mine.find((x) => x.id === target.s.id);
+      const ordered = first ? [first, ...mine.filter((x) => x !== first)] : mine;
       const grid = h(`<div class="topics"></div>`);
-      mine.sort((a, b) => String(b.updated || b.added || "").localeCompare(String(a.updated || a.added || ""))).forEach((x) => grid.append(subjectWin(x, true)));
+      ordered.slice(0, 2).forEach((x) => grid.append(subjectWin(x, true)));
       kbox.append(grid);
+      if (ordered.length > 2) {
+        const more = h(`<details class="alle klasse-mehr"><summary class="alle-sum"><span>${tr("Weitere Kurse deiner Klasse")}</span><span class="v">${ordered.length - 2}</span></summary><div class="topics"></div></details>`);
+        ordered.slice(2).forEach((x) => more.querySelector(".topics").append(subjectWin(x, true)));
+        kbox.append(more);
+      }
     } else {
       kbox.append(h(`<div class="win klasse-ask"><div class="bar"><span class="d"></span>${tr("Meine Klasse")}</div>
         <div class="body"><p class="say" style="margin:0 0 4px;font-weight:800">${tr("In welcher Klasse bist du?")}</p>

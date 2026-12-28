@@ -180,3 +180,8 @@ gibt es pro Kurs und Sprache eine Datei `app/uebersetzungen/<kurs-id>.<en|ar>.js
 
 `CLAUDE.md`, `docs/`, `.github/`, `app/tools/`, `app/app.js`, `app/styles.css`, `app/vendor/`, andere Kursdateien, `app/kurse/materialien.js` (wird erzeugt),
 die Startseite `index.html` und `site/` (sie liest die Kurse automatisch aus `app/index.html`).
+
+
+## Klassenzuordnung
+
+Welche Klasse einen Kurs sieht, steht in `app/klassen.js` (Creative Director pflegt die Datei, Content-Branches dürfen sie nicht ändern). Neuen Kurs bitte im PR-Text nennen, mit Klasse(n); bis zum Eintrag gilt das Kürzel im Kursnamen (`course: "PBP · HS1Y"`). Siehe `docs/BEIPACKZETTEL-KLASSENPLAN.md`.

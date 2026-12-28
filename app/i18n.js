@@ -61,7 +61,7 @@ window.LERNRAUM_I18N = {
     "{n} Kurs": "{n} course", "{n} Kurse": "{n} courses", "Materialien": "Materials", "Klasse": "Class",
     "✓ mein Fach": "✓ my subject", "antippen": "tap", "Deine Fächer sind gespeichert": "Your subjects are saved", "Du siehst alle Fächer": "You see all subjects",
 
-    "Hallo {n}": "Hi {n}", "Starte mit:": "Start with:", "Weiter mit:": "Continue with:", "Schritt {a} von {b}": "Step {a} of {b}",
+    "Hallo {n}": "Hi {n}", "Starte mit:": "Start with:", "Jetzt dran:": "Up now:", "Weitere Kurse deiner Klasse": "More courses for your class", "Weiter mit:": "Continue with:", "Schritt {a} von {b}": "Step {a} of {b}",
     "Starten": "Start", "Weitermachen": "Continue", "Alles erledigt.": "All done.", "Wiederhole die Lernkarten vor der Klausur.": "Review the flashcards before your exam.",
     "Wähle dein Fach.": "Choose your subject.",
     "Deine Fächer, deine Kurse – gemacht fürs Handy.": "Your subjects, your courses – made for your phone.",
@@ -202,7 +202,7 @@ window.LERNRAUM_I18N = {
     "{n} Kurs": "{n} دورة", "{n} Kurse": "{n} دورات", "Materialien": "مواد", "Klasse": "الصف",
     "✓ mein Fach": "✓ مادتي", "antippen": "اضغط", "Deine Fächer sind gespeichert": "تم حفظ موادك", "Du siehst alle Fächer": "ترى كل المواد",
 
-    "Hallo {n}": "مرحبًا {n}", "Starte mit:": "ابدأ بـ:", "Weiter mit:": "تابع:", "Schritt {a} von {b}": "الخطوة {a} من {b}",
+    "Hallo {n}": "مرحبًا {n}", "Starte mit:": "ابدأ بـ:", "Jetzt dran:": "الآن:", "Weitere Kurse deiner Klasse": "مقررات أخرى لصفّك", "Weiter mit:": "تابع:", "Schritt {a} von {b}": "الخطوة {a} من {b}",
     "Starten": "ابدأ", "Weitermachen": "تابع", "Alles erledigt.": "أنجزت كل شيء.", "Wiederhole die Lernkarten vor der Klausur.": "راجع البطاقات التعليمية قبل الامتحان.",
     "Wähle dein Fach.": "اختر مادتك.",
     "Deine Fächer, deine Kurse – gemacht fürs Handy.": "موادك ودوراتك – مصمّمة للهاتف.",
