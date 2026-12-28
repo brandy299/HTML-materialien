@@ -56,6 +56,7 @@ const run = (file) => {
   catch (e) { err(file, "JavaScript-Fehler: " + e.message); return false; }
 };
 run("content.js");
+run("klassen.js");
 const subjectsByFile = {};
 for (const f of listed) {
   const before = (ctx.LERNRAUM && ctx.LERNRAUM.subjects.length) || 0;
@@ -459,6 +460,32 @@ for (const f of trListed) {
       if (neu.length) warn(W, `${neu.length} neue Kurstexte fehlen in der Pflicht-Übersetzung – node app/tools/texte.js ${T.course} ${T.lang} ausführen und übersetzen`);
     }
   });
+}
+
+/* ── 4a. Klassenplan (app/klassen.js) ───────────────────────── */
+{
+  const plan = ctx.LERNRAUM_KLASSEN || {};
+  const subj = new Map(Object.values(subjectsByFile).flat().map((x) => [x.id, x]));
+  const inPlan = new Set();
+  Object.entries(plan).forEach(([k, p]) => {
+    const w = `klassen.js ${k}`;
+    if (!/^[A-ZÄÖÜ0-9]{2,6}$/.test(k)) err(w, "Klassenname: Großbuchstaben und Ziffern, z. B. HS1X");
+    if (!Array.isArray(p.kurse) || !p.kurse.length) return err(w, "kurse muss eine Liste von Kurs-IDs sein");
+    if (new Set(p.kurse).size !== p.kurse.length) err(w, "ein Kurs steht doppelt in kurse");
+    p.kurse.forEach((id) => { inPlan.add(id); if (!subj.has(id)) err(w, `Kurs „${id}“ gibt es nicht`); });
+    if (p.jetzt) {
+      const s = subj.get(p.jetzt.kurs), t = s && s.topics.find((x) => x.id === p.jetzt.thema);
+      if (!p.kurse.includes(p.jetzt.kurs)) err(w, "jetzt.kurs steht nicht in kurse");
+      else if (!t) err(w, `jetzt: Thema „${p.jetzt.thema}“ gibt es in „${p.jetzt.kurs}“ nicht`);
+    }
+    (p.klausuren || []).forEach((e) => {
+      if (!p.kurse.includes(e.kurs)) err(w, `klausuren: Kurs „${e.kurs}“ steht nicht in kurse`);
+      if (!DATE.test(e.datum || "") || isNaN(new Date(e.datum))) err(w, `klausuren: datum „${e.datum}“ muss JJJJ-MM-TT sein`);
+      const s = subj.get(e.kurs);
+      if (e.thema && s && !s.topics.some((x) => x.id === e.thema)) err(w, `klausuren: Thema „${e.thema}“ gibt es nicht`);
+    });
+  });
+  subj.forEach((s, id) => { if (!s.materials && !inPlan.has(id)) warn(`Kurs ${id}`, "steht in keiner Klasse in app/klassen.js (erscheint nur unter „Alle Fächer“ bzw. über das Kürzel im Kursnamen)"); });
 }
 
 /* ── 4b. Quiz: Antwortmuster (richtige Antwort erratbar?) ─────
